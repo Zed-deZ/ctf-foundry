@@ -1,17 +1,19 @@
 import json
-import os
+import re
 import shlex
 import tempfile
+import time
 import unittest
 from dataclasses import asdict
 from pathlib import Path
 from unittest.mock import patch
 
 from foundry import runtime
-from foundry.contracts import ROOT, Rejected, parse, validate
+from foundry.contracts import ROOT, Rejected, parse, sha, validate
 from foundry.files import File, read_file
 from foundry.limits import Limits, MIB
 from foundry.sandbox import Sandbox
+from foundry.service import Service
 from foundry.toolchain import install_wheels
 from tests.probes import record
 
@@ -53,8 +55,10 @@ class ToolImage(unittest.TestCase):
                                 f'-ex "break main" -ex run -ex continue --args ./status {path}')
                 self.assertIn("Breakpoint 1, main", debug)
                 self.assertIn("exited normally", debug)
-                self.assertIn('"no_host_file":1', debug)
+                self.assertEqual(json.loads(next(v for v in debug.splitlines() if v.startswith("{"))),
+                                 result)
                 trace = checked(self, term, f"strace -e write -o writes ./status {path} && cat writes")
+                self.assertEqual(json.loads(trace.splitlines()[0]), result)
                 self.assertIn("write(1,", trace)
                 self.assertIn("exited with 0", trace)
                 versions = {tool: checked(self, term, tool + " --version").splitlines()[0]
@@ -67,11 +71,13 @@ class ToolImage(unittest.TestCase):
             self.box.run({}, ["strace", "/bin/true"], readonly=True)
         record("native", runtime_sha256=self.box.runtime_sha256, versions=versions,
                output_format="ELF64", compiled_checks=result,
-               gdb_breakpoint="main", strace_observation="write(1, ...)", nonterminal_trace_denied=True)
+               gdb_breakpoint=next(v for v in debug.splitlines() if "Breakpoint 1, main" in v).split(" (")[0],
+               strace_observation=next(v for v in trace.splitlines() if v.startswith("write(1,")),
+               nonterminal_trace_denied=True)
 
     def test_restricted_python_libraries_run_from_read_only_image(self):
         code = """
-import errno, importlib.util, json, os, sys
+import errno, importlib.util, json, os
 import capstone, elftools, pwnlib
 from elftools.elf.elffile import ELFFile
 from pwnlib.util.packing import p16, u16
@@ -101,6 +107,16 @@ print(json.dumps({"pwntools":pwnlib.__version__, "pyelftools":elftools.__version
                                     "capstone": "5.0.3", "elf_bits": 64})
         record("python_tools", observed=observed, write_errno="EROFS", packaging="allowlist")
 
+    def test_cold_offline_build_matches_reviewed_image(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp, "image")
+            runtime.build(root)
+            observed = runtime.manifest(root)
+            self.assertEqual(observed, parse(runtime.LOCK.read_bytes()))
+            self.assertEqual(observed["runtime_sha256"], self.box.runtime_sha256)
+        record("rebuild", clean_image_sha256=observed["runtime_sha256"],
+               wheels_lock_sha256=observed["wheels_lock_sha256"], tools_checked=len(observed["tools"]))
+
     def test_corrupted_tool_and_wheel_are_rejected_offline(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -120,9 +136,8 @@ print(json.dumps({"pwntools":pwnlib.__version__, "pyelftools":elftools.__version
 class ResourceLimits(unittest.TestCase):
     def test_schema_defaults_bounds_and_types(self):
         self.assertNotIn("runtime", validate("metadata", META))
-        defaults = {key: val["default"] for key, val in
-                    parse((ROOT / "contracts/metadata.schema.json").read_bytes())
-                    ["properties"]["runtime"]["properties"].items()}
+        schema = parse((ROOT / "contracts/metadata.schema.json").read_bytes())
+        defaults = {k: v["default"] for k, v in schema["properties"]["runtime"]["properties"].items()}
         self.assertEqual(defaults, asdict(Limits()))
         self.assertEqual(defaults, dict(timeout_seconds=10, memory_mib=256, file_mib=16, snapshot_mib=16))
         for key, low, high in [("timeout_seconds", 0.1, 120), ("memory_mib", 32, 2048),
@@ -136,6 +151,22 @@ class ResourceLimits(unittest.TestCase):
         for spec in ({"extra": 1}, {"file_mib": 1.5}, {"timeout_seconds": 0.09}):
             with self.assertRaises(Rejected):
                 validate("metadata", dict(META, runtime=spec))
+
+    def test_documented_metadata_fragment_and_defaults(self):
+        doc = (ROOT / "contracts/PACKAGE.md").read_text()
+        snippets = [json.loads(s) for s in re.findall(r"```json\n(.*?)\n```", doc, re.DOTALL)]
+        options, = [s for s in snippets if "runtime" in s and "service" in s]
+        meta = validate("metadata", {**META, **options})
+        self.assertEqual(meta["schema_version"], 1)
+        self.assertEqual(asdict(Limits(**meta["runtime"])), options["runtime"])
+        service = Service.load(meta["service"], None)
+        self.assertEqual(service.sha256, sha((PROBES / "health.py").read_bytes()))
+        self.assertEqual(service.executable, "health")
+        schema = parse((ROOT / "contracts/metadata.schema.json").read_bytes())
+        for key, item in schema["properties"]["runtime"]["properties"].items():
+            row, = [line for line in doc.splitlines() if line.startswith(f"| `{key}` |")]
+            self.assertIn(f'{item["minimum"]}–{item["maximum"]}', row)
+            self.assertEqual(row.split("|")[3].strip(), str(item["default"]))
 
     def test_limits_reach_kernel_and_terminal_and_bound_snapshots(self):
         limits = Limits(timeout_seconds=1, memory_mib=96, file_mib=1, snapshot_mib=1)
@@ -163,11 +194,15 @@ print(json.dumps(observed))
                                     "memory_error": "ENOMEM", "file_error": "EFBIG"})
         with box.terminal({}) as term:
             self.assertEqual(json.loads(checked(self, term, shlex.join([*PYTHON, code]))), observed)
+            start = time.monotonic()
             with self.assertRaisesRegex(Rejected, "deadline"):
                 term.command("sleep 4")
+            terminal_elapsed = time.monotonic() - start
             self.assertFalse(term.path.exists())
+        start = time.monotonic()
         with self.assertRaisesRegex(Rejected, "deadline"):
             box.run({}, ["sleep", "4"])
+        elapsed = time.monotonic() - start
         with self.assertRaisesRegex(Rejected, "individual file"):
             box.run({"large": File(bytes(MIB + 1))}, ["true"])
         with self.assertRaisesRegex(Rejected, "snapshot"):
@@ -181,7 +216,8 @@ print(json.dumps(observed))
             with self.assertRaisesRegex(Rejected, "oversized"):
                 term.finish()
         record("limits", requested=asdict(limits), observed=observed,
-               deadlines=["run", "command"], snapshot_boundary_bytes=MIB,
+               deadline_seconds={"run": round(elapsed, 3), "command": round(terminal_elapsed, 3)},
+               snapshot_boundary_bytes=len(files["a"].data),
                oversized_rejected=["input", "build_output", "terminal_output"])
 
     def test_snapshot_can_exceed_old_limit_only_when_declared(self):

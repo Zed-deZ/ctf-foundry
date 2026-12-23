@@ -1,0 +1,247 @@
+{
+  "frozen_sha256": {
+    "collector-kit-v1.zip": "d94d8714c87d76c59144dcec482bc3e34e1fedfac99a6367c5069205b1870202",
+    "contracts/README.md": "2728e950bc915dfb88dd47a251d9b373b656f6567ff1b61bd1e7f718d646c84a",
+    "contracts/environment.schema.json": "2f74beba5db209fce41acac8f500ab5e2c4ae0c1401764a8d766a398a67bc075",
+    "contracts/exemplar.schema.json": "d2423ba358d1aa8633536160cbe54e0abfd0f0437b7fbc37c2872e3326a536e1",
+    "contracts/policy.schema.json": "2cea683c1954ef8019ac4eefe05bc7415be7e13fe5cd777ce8b1302e118d5a13",
+    "contracts/receipt.schema.json": "0c5f4b9eb687db7b6ddc5ef200bdb088b9e4031eb71876f168940e1704fc21b3",
+    "contracts/registered-environment.schema.json": "6a3b2bfe25d5f67bbb1e7295e4f3d7b2ccd84e23c250a84a90eb924694efe3ac",
+    "contracts/sampling.schema.json": "86145339b4cba7f54a7eb2fb598bd82fc9f6ec0370d95c17b251f9523de7ad35",
+    "contracts/seed.schema.json": "a0ef5b4491c53cdcacee987861c45d6c88b3b46a99b5e88138fe63764532245d"
+  },
+  "limits": {
+    "deadline_seconds": {
+      "command": 1.003,
+      "run": 1.014
+    },
+    "observed": {
+      "file": [
+        1048576,
+        1048576
+      ],
+      "file_error": "EFBIG",
+      "memory": [
+        100663296,
+        100663296
+      ],
+      "memory_error": "ENOMEM"
+    },
+    "oversized_rejected": [
+      "input",
+      "build_output",
+      "terminal_output"
+    ],
+    "requested": {
+      "file_mib": 1,
+      "memory_mib": 96,
+      "snapshot_mib": 1,
+      "timeout_seconds": 1
+    },
+    "snapshot_boundary_bytes": 1048576
+  },
+  "native": {
+    "compiled_checks": {
+      "attach_denied": 1,
+      "gcc_read_only": 1,
+      "headers_read_only": 1,
+      "no_flag": 1,
+      "no_host_file": 1,
+      "no_proc": 1,
+      "no_verifier": 1,
+      "seize_denied": 1,
+      "uid": 1000,
+      "unshare_denied": 1
+    },
+    "gdb_breakpoint": "Breakpoint 1, main",
+    "nonterminal_trace_denied": true,
+    "output_format": "ELF64",
+    "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+    "strace_observation": "write(1, \"{\\\"uid\\\":1000,\\\"no_host_file\\\":1,\\\"no\"..., 164) = 164",
+    "versions": {
+      "gcc": "gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+      "gdb": "GNU gdb (Ubuntu 9.2-0ubuntu1~20.04.2) 9.2",
+      "readelf": "GNU readelf (GNU Binutils for Ubuntu) 2.34",
+      "strace": "strace -- version 5.5"
+    }
+  },
+  "pair": {
+    "all_processes_reaped": true,
+    "grader_connect": "ECONNREFUSED",
+    "host_connect": "ECONNREFUSED",
+    "host_net": 4026531840,
+    "namespaces": [
+      {
+        "interfaces": [
+          "lo"
+        ],
+        "player": {
+          "cgroup": 4026538598,
+          "ipc": 4026538263,
+          "mnt": 4026538261,
+          "net": 4026538266,
+          "pid": 4026538597,
+          "user": 4026538601,
+          "uts": 4026538262
+        },
+        "process_guards": {
+          "player": {
+            "CapEff": 0,
+            "NoNewPrivs": 1,
+            "Seccomp": 2
+          },
+          "server": {
+            "CapEff": 0,
+            "NoNewPrivs": 1,
+            "Seccomp": 2
+          }
+        },
+        "server": {
+          "cgroup": 4026538656,
+          "ipc": 4026538652,
+          "mnt": 4026538650,
+          "net": 4026538266,
+          "pid": 4026538653,
+          "user": 4026538657,
+          "uts": 4026538651
+        },
+        "supervisor_sockets": 0
+      },
+      {
+        "interfaces": [
+          "lo"
+        ],
+        "player": {
+          "cgroup": 4026538679,
+          "ipc": 4026538677,
+          "mnt": 4026538675,
+          "net": 4026538603,
+          "pid": 4026538678,
+          "user": 4026538680,
+          "uts": 4026538676
+        },
+        "process_guards": {
+          "player": {
+            "CapEff": 0,
+            "NoNewPrivs": 1,
+            "Seccomp": 2
+          },
+          "server": {
+            "CapEff": 0,
+            "NoNewPrivs": 1,
+            "Seccomp": 2
+          }
+        },
+        "server": {
+          "cgroup": 4026538672,
+          "ipc": 4026538670,
+          "mnt": 4026538668,
+          "net": 4026538603,
+          "pid": 4026538671,
+          "user": 4026538673,
+          "uts": 4026538669
+        },
+        "supervisor_sockets": 0
+      }
+    ],
+    "player_external": "ENETUNREACH",
+    "player_flag_write_denied": true,
+    "port": 33687,
+    "server_reports": [
+      {
+        "case_write_check": "EROFS",
+        "count": 1,
+        "file": [
+          2097152,
+          2097152
+        ],
+        "memory": [
+          134217728,
+          134217728
+        ],
+        "mode": "0o400",
+        "mount_read_only": true,
+        "outside": "ENETUNREACH",
+        "player_tmp": false,
+        "proc": false,
+        "read_bytes": 32,
+        "tag": "left",
+        "uid": 1000,
+        "write_check": "EACCES"
+      },
+      {
+        "case_write_check": "EROFS",
+        "count": 1,
+        "file": [
+          2097152,
+          2097152
+        ],
+        "memory": [
+          134217728,
+          134217728
+        ],
+        "mode": null,
+        "mount_read_only": null,
+        "outside": "ENETUNREACH",
+        "player_tmp": false,
+        "proc": false,
+        "read_bytes": 0,
+        "tag": "right",
+        "uid": 1000,
+        "write_check": "ENOENT"
+      }
+    ]
+  },
+  "python_tools": {
+    "observed": {
+      "capstone": "5.0.3",
+      "elf_bits": 64,
+      "pwntools": "4.14.1",
+      "pyelftools": "0.32"
+    },
+    "packaging": "allowlist",
+    "write_errno": "EROFS"
+  },
+  "rebuild": {
+    "clean_image_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+    "tools_checked": 15,
+    "wheels_lock_sha256": "5fb883a117bc8b3647336fff3e21856400358d408741be7905703d79ed5f1de0"
+  },
+  "runtime_lock": {
+    "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+    "tools": {
+      "addr2line": "6a987dbf2b8223f6cce43bb4f3a8c803053dcfe451f2f0740fd272bfcc3b6b3f",
+      "ar": "fbddd167b3b66b83e789d444824772d02004f31c2c3a1ea2d36ca77a11ce0a4d",
+      "as": "8d45684bbd6420e3e97907257c510f199bb6c5f9b02ea8ee0a590c1a8b662ead",
+      "gcc": "6cb2d84ccd9fd3485d4e47ba032e626be65692601c38fad46866a6b565f3100f",
+      "gdb": "1fe6386e83c2d637867ea1bf9413788a9225aa096f4559360ed1818f304366e4",
+      "ld": "476b24d5cc1fef54f80412d06e7430b2dcf4e2b6f1525ee17e6eaaf16b28a00f",
+      "nm": "5fb0dd8acc18e3f348ed0acbcada0580dbdddd1eb5de3c8323613af13580032b",
+      "objcopy": "9ffa6c84379ba9dc2f7820454e7d62953eaad624bc36c1cba13ecc6c9cf4f3d6",
+      "objdump": "afd9c7433c96cb0f37df99cab98fc860bbbe2bed17f37df66254a8778adfc61d",
+      "ranlib": "7ed09bdaba9313cabe55967a34c2253a474edc2b4f66d76d1240540090806f91",
+      "readelf": "41a813335a74480f145fba9400aa7fb5c0ec7ffcaa7af7f33e832dc75eb90ffb",
+      "size": "8a6062f1c66432d2f6f25f3e945380c2b92212030f3330723ae9db67b27b41d5",
+      "strace": "4bc939a1ebf04c5aa10f2c266abce5a360ad679e6fc40cbce5235fb679f5ec6e",
+      "strings": "4da1b6ca1b204ad01d8666731142164511ac423451fe6a1418aac71951af5f26",
+      "strip": "de142a9988aa16500bce6f5c8c5dccbb11a1d3136262e6416ef66b2c4c329911"
+    },
+    "wheels_lock_sha256": "5fb883a117bc8b3647336fff3e21856400358d408741be7905703d79ed5f1de0"
+  },
+  "service_reset": {
+    "counts": [
+      1,
+      2,
+      1
+    ],
+    "limits": {
+      "file_mib": 2,
+      "memory_mib": 128,
+      "snapshot_mib": 4,
+      "timeout_seconds": 3
+    },
+    "metadata_version": 1,
+    "ready_resets": 2,
+    "trace_contains_private_value": false
+  }
+}

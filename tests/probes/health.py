@@ -43,6 +43,7 @@ def serve():
                     "tag": Path("probe-tag").read_text(),
                     "mode": oct(stat.S_IMODE(path.stat().st_mode)) if path.exists() else None,
                     "read_bytes": len(path.read_bytes()) if path.exists() else 0,
+                    "mount_read_only": bool(os.statvfs(path).f_flag & os.ST_RDONLY) if path.exists() else None,
                     "write_check": write_check(path),
                     "case_write_check": write_check(Path("probe-tag")),
                     "player_tmp": Path("/tmp/player-only").exists(),

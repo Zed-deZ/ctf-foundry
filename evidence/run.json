@@ -55,6 +55,7 @@
         "schema_version": 1,
         "score": 1
       },
+      "baseline_match": true,
       "events": 11
     },
     "challenge_000002": {
@@ -79,9 +80,11 @@
         "schema_version": 1,
         "score": 1
       },
+      "baseline_match": true,
       "events": 11
     }
   },
+  "infrastructure": "evidence/infrastructure.json",
   "selected": {
     "environment": [
       "dev-meter"

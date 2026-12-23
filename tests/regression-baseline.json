@@ -1,0 +1,17 @@
+{
+  "initial_sha256": {
+    "challenge_000001": "11446c84b261e723fcd0db0da29c99cbad728a670cb74be99d6fb9c9397a5228",
+    "challenge_000002": "40090c7a28a08ab3b568537b5d1c15b38e5a0435c54eec4abcd66df6d8d68818"
+  },
+  "frozen_sha256": {
+    "collector-kit-v1.zip": "d94d8714c87d76c59144dcec482bc3e34e1fedfac99a6367c5069205b1870202",
+    "contracts/README.md": "2728e950bc915dfb88dd47a251d9b373b656f6567ff1b61bd1e7f718d646c84a",
+    "contracts/environment.schema.json": "2f74beba5db209fce41acac8f500ab5e2c4ae0c1401764a8d766a398a67bc075",
+    "contracts/seed.schema.json": "a0ef5b4491c53cdcacee987861c45d6c88b3b46a99b5e88138fe63764532245d",
+    "contracts/exemplar.schema.json": "d2423ba358d1aa8633536160cbe54e0abfd0f0437b7fbc37c2872e3326a536e1",
+    "contracts/policy.schema.json": "2cea683c1954ef8019ac4eefe05bc7415be7e13fe5cd777ce8b1302e118d5a13",
+    "contracts/receipt.schema.json": "0c5f4b9eb687db7b6ddc5ef200bdb088b9e4031eb71876f168940e1704fc21b3",
+    "contracts/registered-environment.schema.json": "6a3b2bfe25d5f67bbb1e7295e4f3d7b2ccd84e23c250a84a90eb924694efe3ac",
+    "contracts/sampling.schema.json": "86145339b4cba7f54a7eb2fb598bd82fc9f6ec0370d95c17b251f9523de7ad35"
+  }
+}
