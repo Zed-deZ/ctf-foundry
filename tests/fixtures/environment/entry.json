@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "dev-meter",
+  "pool": "environment",
+  "split": "dev",
+  "source": {
+    "group": "local-demo",
+    "uri": "urn:demo:meter",
+    "license": "self-authored"
+  },
+  "directions": [
+    "records"
+  ],
+  "kind": "software",
+  "software": {
+    "name": "meter",
+    "version": "1.0.0"
+  },
+  "assets": [
+    {
+      "path": "meter.py",
+      "sha256": "a6e71e6fcaf6984dd0a2c495083182bfd435f2c0ac1790515ae341ea25917049"
+    }
+  ],
+  "recipe": {
+    "profile": "offline-v1",
+    "build": [
+      [
+        "python3",
+        "-ISB",
+        "-c",
+        "from pathlib import Path; Path(\"app.py\").write_text(Path(\"meter.py\").read_text().replace(\"@VERSION@\", \"1.0.0\"))"
+      ],
+      [
+        "python3",
+        "-ISB",
+        "-c",
+        "import py_compile; py_compile.compile(\"app.py\", \"app.pyc\", doraise=True, invalidation_mode=py_compile.PycInvalidationMode.CHECKED_HASH)"
+      ]
+    ],
+    "run": [
+      "python3",
+      "-ISB",
+      "app.pyc"
+    ]
+  },
+  "verification": {
+    "status": "pending"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "schema_version": 1, "id": "challenge_000001", "split": "dev",
+  "directions": ["records"], "profile": "offline-v1",
+  "public_files": ["ledger.csv"], "verifier": "stdio-v1"
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "local-demo": {
+      "split": "dev",
+      "prefix": "urn:demo:"
+    }
+  },
+  "probes": {
+    "dev-meter": {
+      "software": {
+        "name": "meter",
+        "version": "1.0.0"
+      },
+      "input_sha256": "2f2940a3f71afcc74602f8d454418e601d174ffc4faa8971548eb340d61c4839",
+      "artifact": "app.py",
+      "artifact_sha256": "6533ff72533e9c9592c2e1ef67646223398395600d7fb88fcd78e8f38db80b87",
+      "run_stdout": "meter 1.0.0\n",
+      "verify": [
+        "python3",
+        "-ISB",
+        "-c",
+        "from pathlib import Path; print(int(Path(\"last.txt\").read_text()) * 2)"
+      ],
+      "verify_stdout": "42\n"
+    }
+  }
+}

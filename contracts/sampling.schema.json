@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:v1:sampling",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "counts",
+    "directions"
+  ],
+  "properties": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment",
+        "seed",
+        "exemplar"
+      ],
+      "properties": {
+        "environment": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "exemplar": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      }
+    },
+    "directions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[\\w.+-]+$"
+      }
+    }
+  }
+}

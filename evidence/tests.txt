@@ -1,0 +1,32 @@
+test_dockerfile_and_public_leak_checks (tests.test_challenge.PackageTests) ... ok
+test_extra_file_and_missing_control_fail (tests.test_challenge.PackageTests) ... ok
+test_live_reset_removes_processes_and_restores_files (tests.test_challenge.PackageTests) ... ok
+test_nondeterministic_builder_fails (tests.test_challenge.PackageTests) ... ok
+test_solver_protocol_and_private_grader (tests.test_challenge.PackageTests) ... ok
+test_two_full_loops_and_complete_private_traces (tests.test_challenge.PackageTests) ... ok
+test_verifier_errors_fail_closed (tests.test_challenge.PackageTests) ... ok
+test_all_schemas_compile (tests.test_registry.Ingestion) ... ok
+test_ambiguous_policy_scopes (tests.test_registry.Ingestion) ... ok
+test_concurrent_registry (tests.test_registry.Ingestion) ... ok
+test_cross_split_group_asset_and_content (tests.test_registry.Ingestion) ... ok
+test_duplicate_ids_canonical_source_and_content (tests.test_registry.Ingestion) ... ok
+test_each_sandbox_stage_can_veto (tests.test_registry.Ingestion) ... ok
+test_leaks_in_every_pool (tests.test_registry.Ingestion) ... ok
+test_pinned_assets_and_forged_status (tests.test_registry.Ingestion) ... ok
+test_sampling_is_atomic_configured_and_scoped (tests.test_registry.Ingestion) ... ok
+test_scan_assets_after_manifest_check (tests.test_registry.Ingestion) ... ok
+test_strict_json_and_unknown_keys (tests.test_registry.Ingestion) ... ok
+test_train_and_eval_can_coexist_without_mixing (tests.test_registry.Ingestion) ... ok
+test_unapproved_condition_fails_closed (tests.test_registry.Ingestion) ... ok
+test_deadline_and_size_limit_release_workdir (tests.test_sandbox.Isolation) ... ok
+test_links_and_special_files_rejected_on_exit (tests.test_sandbox.Isolation) ... ok
+test_minimal_filesystem_environment_and_seccomp (tests.test_sandbox.Isolation) ... ok
+test_network_namespaces_are_independent_and_offline (tests.test_sandbox.Isolation) ... ok
+test_no_host_fallback (tests.test_sandbox.Isolation) ... ok
+test_read_only_boundary_and_private_payload (tests.test_sandbox.Isolation) ... ok
+test_two_live_sessions_are_disjoint_and_persistent (tests.test_sandbox.Isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 19.288s
+
+OK

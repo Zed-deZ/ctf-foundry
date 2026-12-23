@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "dev-example",
+  "pool": "exemplar",
+  "split": "dev",
+  "source": {"group":"local-demo","uri":"urn:demo:example","license":"self-authored"},
+  "directions": ["records"],
+  "statement": "清点仓库昨天收到的包裹。请提交签收数量，交接记录在 /case。"
+}

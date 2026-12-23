@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:v1:trajectory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "attempt",
+    "challenge",
+    "split",
+    "actor",
+    "seq",
+    "elapsed_ns",
+    "event",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "type": "integer"
+    },
+    "attempt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "challenge": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "eval",
+        "dev"
+      ]
+    },
+    "actor": {
+      "type": "string",
+      "enum": [
+        "reference",
+        "solver"
+      ]
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "elapsed_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "build",
+        "reset",
+        "start",
+        "command",
+        "submission",
+        "verdict",
+        "error",
+        "destroy"
+      ]
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

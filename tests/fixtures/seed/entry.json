@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "dev-aggregate",
+  "pool": "seed",
+  "split": "dev",
+  "source": {"group":"local-demo","uri":"urn:demo:aggregation","license":"self-authored"},
+  "directions": ["records"],
+  "type": "mechanism",
+  "fields": {
+    "title": "每日汇总",
+    "summary": "分散在若干文件中的记录可能属于同一个业务日。",
+    "entities": ["记录", "日期"],
+    "relations": ["每条记录对应一个日期"]
+  }
+}

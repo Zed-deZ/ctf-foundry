@@ -1,0 +1,96 @@
+{
+  "python": "3.9.5",
+  "bubblewrap": "bubblewrap 0.4.0",
+  "runtime": {
+    "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f"
+  },
+  "split": "dev",
+  "ingestion": [
+    {
+      "id": "dev-meter",
+      "receipt": {
+        "build_sha256": "1aa962b47c88fb151c35e9212e8f1c86ebf57872078a41e356610d600f4063a0",
+        "entry_id": "dev-meter",
+        "input_sha256": "2f2940a3f71afcc74602f8d454418e601d174ffc4faa8971548eb340d61c4839",
+        "probe_sha256": "a57cce00c1ab6ff368ec3ecca55889c182cefa14b4da4bcd7d15a0e875ddf6d5",
+        "run_sha256": "c137c1d247a030d95a66accf817edcb4dd12c480ed8632c160d8670011f9883e",
+        "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+        "schema_version": 1,
+        "status": "verified",
+        "verify_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+      },
+      "split": "dev"
+    },
+    {
+      "id": "dev-example",
+      "receipt": null,
+      "split": "dev"
+    },
+    {
+      "id": "dev-aggregate",
+      "receipt": null,
+      "split": "dev"
+    }
+  ],
+  "challenges": {
+    "challenge_000001": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "11446c84b261e723fcd0db0da29c99cbad728a670cb74be99d6fb9c9397a5228",
+      "limits": {
+        "file_mib": 16,
+        "memory_mib": 256,
+        "snapshot_mib": 16,
+        "timeout_seconds": 10
+      },
+      "reset_sha256": "11446c84b261e723fcd0db0da29c99cbad728a670cb74be99d6fb9c9397a5228",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "trace": "evidence/challenge_000001.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "events": 11
+    },
+    "challenge_000002": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "40090c7a28a08ab3b568537b5d1c15b38e5a0435c54eec4abcd66df6d8d68818",
+      "limits": {
+        "file_mib": 16,
+        "memory_mib": 256,
+        "snapshot_mib": 16,
+        "timeout_seconds": 10
+      },
+      "reset_sha256": "40090c7a28a08ab3b568537b5d1c15b38e5a0435c54eec4abcd66df6d8d68818",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "trace": "evidence/challenge_000002.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "events": 11
+    }
+  },
+  "selected": {
+    "environment": [
+      "dev-meter"
+    ],
+    "exemplar": [
+      "dev-example"
+    ],
+    "seed": [
+      "dev-aggregate"
+    ]
+  }
+}
