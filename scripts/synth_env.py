@@ -38,6 +38,8 @@ DOCKERFILE = ["FROM scratch", "COPY assets/ /case/"]
 PLACEHOLDER_RE = re.compile(r"@@[A-Z][A-Z0-9_]*@@")
 MECH_RE = re.compile(r"^[a-z][a-z0-9_-]{2,47}$")
 EXPECTED_SLOT = re.compile(r"""^EXPECTED\s*=\s*['"]@@TOKEN_SHA256@@['"]\s*$""", re.MULTILINE)
+V2_CASE_RE = re.compile(r"^tests/(positive|negative)/[A-Za-z0-9][A-Za-z0-9._-]*\.json$")
+MAX_VERIFIER_CASES = 8
 
 REQUIRED_SLOTS = [
     "metadata.json", "instruction.md",
@@ -55,7 +57,7 @@ PACKAGE_SPEC = """- 调研沙箱：/case/_env 是本题真实资产的一次性�
 - `_env/**` 在构建期不可增删改：setup.sh、generate.py、reset.sh 不能写、删或改 _env 下任何文件；派生文件写到其他路径。
 - 服务题：主控为服务端与选手分别创建独立只读/可写 /case 快照，二者仅共享私有回环网络；只有服务端运行期能看到 /flag。service.executable 必须出现在最终公开快照中且具有可执行位（generate.py 里 os.chmod(..., 0o755)），其 sha256 由预检写入 metadata.service.sha256；environment/private/flag 由主控写入，模型不得写。
 - 公开面扫描：最终公开文件集合必须与 metadata.public_files 完全一致；public_scan 检查公开文件名与内容，先做 NFKC 归一化与大小写折叠，检查泄漏前缀、敏感词邻近赋值、解题文档或脚本名等，并扫描二进制可打印片段、递归解码 base64 候选；任何残留占位符 @@[A-Z][A-Z0-9_]*@@ 也会使预检失败。
-- 预检会按最终快照回填 metadata.public_files，校验两次独立构建一致、正例 1 个与负例 2 个控制测试通过、参考解提交通过。"""
+- 预检会按最终快照回填 metadata.public_files，校验两次独立构建一致、stdio-v2 控制用例（至少 1 份正例与 2 份负例，并为每份正例自动派生锚点负例）通过、参考解提交通过。"""
 
 
 def redact(text, token=None, limit=None):
@@ -167,8 +169,52 @@ def _write_bytes(path, data, mode=0o600):
     path.chmod(mode)
 
 
+def _validate_v2_cases(normalized, texts):
+    case_paths = sorted(p for p in normalized
+                        if p.startswith("tests/") and p != "tests/verify.py")
+    require(len(case_paths) <= MAX_VERIFIER_CASES,
+            f"verifier 用例最多 {MAX_VERIFIER_CASES} 个，实际 {len(case_paths)} 个")
+    positives = [p for p in case_paths if p.startswith("tests/positive/")]
+    negatives = [p for p in case_paths if p.startswith("tests/negative/")]
+    require(positives and len(negatives) >= 2,
+            "stdio-v2 需要至少 1 份正例和 2 份负例")
+    for required in ("tests/positive/ready.json", "tests/negative/missing.json",
+                     "tests/negative/wrong-token.json"):
+        require(required in normalized, f"缺少验证用例 {required}")
+    parsed_raw = {}
+    parsed = {}
+    for path in case_paths:
+        raw = parse(normalized[path].encode("utf-8"), 1 << 20)
+        validate("verifier-case", raw)
+        expanded = parse(texts[path].encode("utf-8"), 1 << 20)
+        validate("verifier-case", expanded)
+        answer = raw["submission"]["answer"]
+        require(isinstance(answer, dict), f"{path} 的 submission.answer 必须是 JSON 对象")
+        anchor = answer.get("anchor")
+        require(isinstance(anchor, str) and anchor.strip(),
+                f"{path} 的 answer.anchor 必须是非空字符串")
+        parsed_raw[path] = raw
+        parsed[path] = expanded
+    for path in positives:
+        require(parsed_raw[path]["submission"]["answer"]["anchor"] == "@@TOKEN@@",
+                f"{path} 的 answer.anchor 必须写 @@TOKEN@@")
+    wrong_path = "tests/negative/wrong-token.json"
+    require(parsed_raw[wrong_path]["submission"]["answer"]["anchor"] == "@@WRONG_TOKEN@@",
+            "negative/wrong-token.json 的 answer.anchor 必须写 @@WRONG_TOKEN@@")
+    require("@@TOKEN@@" not in normalized[wrong_path],
+            "negative/wrong-token.json 不得包含 @@TOKEN@@")
+    shapes = {encode({"submission": parsed[p]["submission"], "files": parsed[p]["files"]})
+              for p in positives}
+    missing_path = "tests/negative/missing.json"
+    require(parsed_raw[missing_path]["submission"]["answer"]["anchor"] == "@@TOKEN@@",
+            "negative/missing.json 的 answer.anchor 必须写 @@TOKEN@@")
+    require(encode({"submission": parsed[missing_path]["submission"],
+                    "files": parsed[missing_path]["files"]}) not in shapes,
+            "negative/missing.json 必须在锚点之外与正例不同")
+
+
 def assemble_package(model_files, job, env_entry, assets, seed_entry,
-                     exemplar_entry=None, token=None, port=None):
+                     exemplar_entry=None, token=None, port=None, verifier=None):
     # 兼容 (model_files, job, env_entry, assets, sample_ids, token, port) 的调用形式。
     if port is None and isinstance(seed_entry, dict) and \
             {"seed_id", "exemplar_id"} <= set(seed_entry) and \
@@ -180,6 +226,8 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
         token, port = real_token, token
     require(token is not None and port is not None, "token/port 必须提供")
     require(seed_entry is not None and exemplar_entry is not None, "seed/exemplar 必须提供")
+    verifier = "stdio-v1" if verifier is None else str(verifier)
+    require(verifier in ("stdio-v1", "stdio-v2"), f"未知 verifier: {verifier}")
     service = bool(job.get("service", False))
     category = job["category"]
     port = int(port)
@@ -197,7 +245,11 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
             rel = path[len("environment/assets/"):]
             require(rel and rel != "_env" and not rel.startswith("_env/"),
                     "禁止写入 environment/assets/_env/**")
-        elif path not in REQUIRED_SLOTS and path not in OPTIONAL_SLOTS:
+        elif path in REQUIRED_SLOTS or path in OPTIONAL_SLOTS:
+            pass
+        elif verifier == "stdio-v2" and V2_CASE_RE.fullmatch(path):
+            pass
+        else:
             raise Rejected(f"禁止或未知的文件路径: {path}")
         normalized[path] = content
     missing = [slot for slot in REQUIRED_SLOTS if slot not in normalized]
@@ -264,18 +316,21 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
         params["token"] = token
     texts["generator/parameters.json"] = encode(params).decode("utf-8")
 
-    # 5. 规范覆写三份 verifier 用例
-    ready = {"schema_version": 1, "answer": "ready"}
-    cases = {
-        "tests/positive/ready.json": {
-            "submission": ready, "files": {"prize.txt": token + "\n"}},
-        "tests/negative/missing.json": {
-            "submission": ready, "files": {}},
-        "tests/negative/wrong-token.json": {
-            "submission": ready, "files": {"prize.txt": wrong + "\n"}},
-    }
-    for path, case in cases.items():
-        texts[path] = encode(case).decode("utf-8")
+    # 5. verifier 控制用例
+    if verifier == "stdio-v2":
+        _validate_v2_cases(normalized, texts)
+    else:
+        ready = {"schema_version": 1, "answer": "ready"}
+        cases = {
+            "tests/positive/ready.json": {
+                "submission": ready, "files": {"prize.txt": token + "\n"}},
+            "tests/negative/missing.json": {
+                "submission": ready, "files": {}},
+            "tests/negative/wrong-token.json": {
+                "submission": ready, "files": {"prize.txt": wrong + "\n"}},
+        }
+        for path, case in cases.items():
+            texts[path] = encode(case).decode("utf-8")
 
     # 6. metadata 强制字段
     meta = dict(meta_draft)
@@ -289,7 +344,7 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
     meta["split"] = package_split
     meta["directions"] = [category]
     meta["profile"] = "env-v1"
-    meta["verifier"] = "stdio-v1"
+    meta["verifier"] = verifier
     meta["public_files"] = draft_public if isinstance(draft_public, list) else []
     meta["env"] = {
         "entry_id": env_entry["id"],
@@ -488,8 +543,16 @@ def preflight_and_wire(pkg_dir, service, port):
     verdict = report.get("verdict")
     require(isinstance(verdict, dict) and verdict.get("passed") is True,
             f"verdict 未通过: {verdict}")
-    require(report.get("controls") == {"negative": 2, "positive": 1},
-            f"controls 必须为 positive=1, negative=2，实际: {report.get('controls')}")
+    controls = report.get("controls")
+    if meta.get("verifier") == "stdio-v2":
+        require(isinstance(controls, dict) and
+                set(controls) == {"positive", "negative", "derived_negative"} and
+                controls["positive"] >= 1 and controls["negative"] >= 2 and
+                controls["derived_negative"] == controls["positive"],
+                f"stdio-v2 controls 不合法: {controls}")
+    else:
+        require(controls == {"negative": 2, "positive": 1},
+                f"controls 必须为 positive=1, negative=2，实际: {controls}")
     require(report.get("initial_sha256") == report.get("reset_sha256"),
             "initial_sha256 与 reset_sha256 不一致")
     if service:
@@ -969,7 +1032,8 @@ def run_job(job, ctx):
             pkg_dir = Path(job_full["pkg_dir"])
             try:
                 assembled = assemble_package(model_files, job_full, env_entry, assets,
-                                             seed_entry, exemplar_entry, token, port)
+                                             seed_entry, exemplar_entry, token, port,
+                                             verifier=ctx.get("verifier") or "stdio-v1")
                 pkg_dir = Path(assembled["pkg_dir"])
                 pre = preflight_and_wire(pkg_dir, service, port)
             except Exception as exc:
@@ -1105,6 +1169,8 @@ def main(argv=None):
     parser.add_argument("--model", default="deepseek-v4.1-flash-1017")
     parser.add_argument("--seed-split", default="train", choices=("train", "eval", "dev"))
     parser.add_argument("--package-split", default=None, choices=("train", "eval", "dev"))
+    parser.add_argument("--verifier", default="stdio-v2",
+                        choices=("stdio-v1", "stdio-v2"))
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     args = parser.parse_args(argv)
@@ -1154,6 +1220,7 @@ def main(argv=None):
             "seed_split": args.seed_split, "package_split": package_split,
             "categories": categories, "service_categories": sorted(service_categories),
             "per_category": args.per_category, "start_id": args.start_id,
+            "verifier": args.verifier,
             "jobs": jobs,
         })
 
@@ -1212,6 +1279,7 @@ def main(argv=None):
         "package_split": package_split,
         "model": args.model,
         "max_tokens": args.max_tokens,
+        "verifier": args.verifier,
     }
     quota_hit = False
     if todo:

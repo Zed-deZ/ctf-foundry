@@ -1,6 +1,6 @@
 # env 题交付/判分契约草案：verifier `stdio-v2`
 
-状态：草案（仅讨论用，未实施）
+状态：已实施（2026-12-24；第 10 节四项决定已落地，实现见 `contracts/PACKAGE.md`、`contracts/metadata.schema.json`、`foundry/challenge.py`、`scripts/synth_env.py`、`scripts/verify.py`、`prompts/env_agent.txt` 与 `tests/test_env_v1.py`）
 范围：`profile: env-v1` 题包，替换现行 `verifier: stdio-v1` 的固定交付约定。
 不变：环境池注入、`_env` 不可变、确定性构建、`public_scan`、只读沙箱判分、
 1 份以上正例 + 2 份以上负例的控制用例机制、参考解验收（`acceptance`）、

@@ -177,6 +177,107 @@ main()
     return files
 
 
+def offline_v2_model_files(mech=OFFLINE_MECH):
+    files = offline_model_files(mech)
+    files["metadata.json"] = json.dumps({
+        "schema_version": 1,
+        "id": "@@ID@@",
+        "split": "train",
+        "directions": ["@@DIRECTION@@"],
+        "profile": "env-v1",
+        "verifier": "stdio-v2",
+        "public_files": ["derived.json"],
+        "runtime": {"timeout_seconds": 4, "memory_mib": 128,
+                    "file_mib": 2, "snapshot_mib": 4},
+        "provenance": {"mechanism_family": mech},
+    }, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    files["instruction.md"] = (
+        "# 加权掩码表恢复\n\n"
+        "`/case/derived.json` 记录了一张加权掩码表，其权重来自 `/case/_env/records.csv`。"
+        "根据表中的掩码、常量与权重顺序，可以逐字节还原被掩码的文本。\n\n"
+        "请从公开文件还原完整令牌，并统计 `/case/_env/records.csv` 的数据行数与权重总和。"
+        "最终只向标准输出打印一行提交 JSON：\n\n"
+        '`{"schema_version":1,"answer":{"anchor":"<还原出的完整令牌>",'
+        '"record_count":<数据行数的整数>,"weight_sum":<weight 列整数总和的整数>}}`\n'
+    )
+    files["solution/solve.sh"] = '''#!/bin/bash
+set -eu
+python3 -ISB - <<'PY'
+import csv
+import json
+from pathlib import Path
+
+data = json.loads(Path("/case/derived.json").read_text(encoding="utf-8"))
+with open("/case/_env/records.csv", newline="") as handle:
+    rows = list(csv.DictReader(handle))
+weights = [int(row["weight"]) for row in rows]
+mask = list(data["mask"])
+for i in range(len(mask)):
+    key = ((data["shift"] + (weights[i % len(weights)] * data["multiplier"])
+            % data["modulus"]) * data["rounds"]) & 0xff
+    mask[i] ^= key
+text = bytes(mask).decode("utf-8")
+print(json.dumps({"schema_version": 1, "answer": {
+    "anchor": text, "record_count": len(rows), "weight_sum": sum(weights)}}))
+PY
+'''
+    files["tests/verify.py"] = '''import csv
+import hashlib
+import json
+import sys
+
+EXPECTED = "@@TOKEN_SHA256@@"
+
+
+def main():
+    ok = False
+    code = "error"
+    try:
+        submission = json.load(sys.stdin)
+        if (isinstance(submission, dict) and submission.get("schema_version") == 1
+                and isinstance(submission.get("answer"), dict)):
+            answer = submission["answer"]
+            anchor = answer.get("anchor")
+            if isinstance(anchor, str) and hashlib.sha256(
+                    anchor.strip().encode("utf-8")).hexdigest() == EXPECTED:
+                with open("/case/_env/records.csv", newline="") as handle:
+                    weights = [int(row["weight"]) for row in csv.DictReader(handle)]
+                if (answer.get("record_count") == len(weights)
+                        and answer.get("weight_sum") == sum(weights)):
+                    ok = True
+                    code = "ok"
+                else:
+                    code = "bad_fields"
+            else:
+                code = "bad_anchor"
+        else:
+            code = "bad_shape"
+    except Exception:
+        ok = False
+        code = "error"
+    print(json.dumps({"schema_version": 1, "passed": ok, "score": int(ok), "code": code}))
+
+
+main()
+'''
+    files["tests/positive/ready.json"] = json.dumps({
+        "submission": {"schema_version": 1, "answer": {
+            "anchor": "@@TOKEN@@", "record_count": 3, "weight_sum": 15}},
+        "files": {},
+    }, sort_keys=True) + "\n"
+    files["tests/negative/missing.json"] = json.dumps({
+        "submission": {"schema_version": 1, "answer": {
+            "anchor": "@@TOKEN@@", "record_count": 3, "weight_sum": 0}},
+        "files": {},
+    }, sort_keys=True) + "\n"
+    files["tests/negative/wrong-token.json"] = json.dumps({
+        "submission": {"schema_version": 1, "answer": {
+            "anchor": "@@WRONG_TOKEN@@", "record_count": 3, "weight_sum": 15}},
+        "files": {},
+    }, sort_keys=True) + "\n"
+    return files
+
+
 def service_model_files(mech=SERVICE_MECH):
     files = {}
     files["metadata.json"] = json.dumps({
@@ -379,6 +480,15 @@ class SchemaTests(unittest.TestCase):
         good = validate("metadata", dict(candidate, env=self.env, provenance=self.prov))
         self.assertEqual(good["profile"], "env-v1")
         self.assertEqual(good["env"]["asset_root"], "_env")
+
+    def test_metadata_verifier_enum_accepts_v1_and_v2(self):
+        base = dict(self.base, profile="env-v1", env=self.env, provenance=self.prov)
+        self.assertEqual(validate("metadata", dict(base, verifier="stdio-v1"))["verifier"],
+                         "stdio-v1")
+        self.assertEqual(validate("metadata", dict(base, verifier="stdio-v2"))["verifier"],
+                         "stdio-v2")
+        with self.assertRaises(Rejected):
+            validate("metadata", dict(base, verifier="stdio-v3"))
 
     def test_invalid_env_and_provenance_shapes_are_rejected(self):
         candidate = dict(self.base, profile="env-v1", env=self.env, provenance=self.prov)
@@ -640,6 +750,73 @@ class PureHelperTests(unittest.TestCase):
                                        EXEMPLAR_ENTRY, KNOWN_TOKEN, job["port"])
         self.assertFalse((Path(tmp.name) / "challenge_930001").exists())
 
+    def test_assemble_v2_cases_validation_and_expansion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets = {"records.csv": File(RECORDS)}
+            base = offline_v2_model_files()
+
+            def assemble(files, name):
+                job = {"id": f"challenge_93001{name}", "category": "crypto",
+                       "service": False, "seed": f"synth-93001{name}", "port": 40110,
+                       "out_dir": str(Path(tmp) / str(name)), "package_split": "train"}
+                return synth_env.assemble_package(
+                    files, job, ENV_ENTRY, assets, SEED_ENTRY, EXEMPLAR_ENTRY,
+                    KNOWN_TOKEN, job["port"], verifier="stdio-v2")
+
+            good = dict(base)
+            alt = json.loads(good["tests/positive/ready.json"])
+            alt["submission"]["answer"]["note"] = "@@ID@@/@@DIRECTION@@"
+            good["tests/positive/alternate.json"] = json.dumps(alt, sort_keys=True) + "\n"
+            extra = json.loads(good["tests/negative/missing.json"])
+            extra["submission"]["answer"]["record_count"] = 99
+            good["tests/negative/bad-count.json"] = json.dumps(extra, sort_keys=True) + "\n"
+            assembled = assemble(good, 0)
+            pkg = Path(assembled["pkg_dir"])
+            meta = parse((pkg / "metadata.json").read_bytes())
+            self.assertEqual(meta["verifier"], "stdio-v2")
+            expanded = json.loads((pkg / "tests/positive/alternate.json").read_text())
+            self.assertEqual(expanded["submission"]["answer"]["anchor"], KNOWN_TOKEN)
+            self.assertEqual(expanded["submission"]["answer"]["note"],
+                             "challenge_930010/crypto")
+            wrong = (pkg / "tests/negative/wrong-token.json").read_text()
+            self.assertNotIn("@@", wrong)
+            self.assertIn("flag{toy_wrong_", wrong)
+            self.assertNotIn(KNOWN_TOKEN, wrong)
+
+            def mutate(path, mutator):
+                cases = dict(base)
+                case = json.loads(cases[path])
+                mutator(case)
+                cases[path] = json.dumps(case, sort_keys=True) + "\n"
+                return cases
+
+            bad = [
+                (mutate("tests/positive/ready.json", lambda c: c["submission"]["answer"].update(
+                    anchor="@@WRONG_TOKEN@@")), "answer.anchor 必须写 @@TOKEN@@"),
+                (mutate("tests/positive/ready.json", lambda c: c["submission"].update(
+                    answer=["ready"])), "JSON 对象"),
+                (mutate("tests/negative/wrong-token.json",
+                        lambda c: c["submission"]["answer"].update(anchor="flag{literal}")),
+                 "WRONG_TOKEN"),
+                (mutate("tests/negative/wrong-token.json",
+                        lambda c: c["submission"]["answer"].update(note="@@TOKEN@@")),
+                 "不得包含 @@TOKEN@@"),
+                (mutate("tests/negative/missing.json",
+                        lambda c: c["submission"]["answer"].update(anchor="@@WRONG_TOKEN@@")),
+                 "missing.json"),
+                (dict(base, **{"tests/negative/missing.json":
+                               base["tests/positive/ready.json"]}),
+                 "必须在锚点之外与正例不同"),
+            ]
+            for i, (cases, pattern) in enumerate(bad, start=1):
+                with self.subTest(pattern=pattern), self.assertRaisesRegex(Rejected, pattern):
+                    assemble(cases, i)
+            too_many = dict(base)
+            for i in range(6):
+                too_many[f"tests/negative/extra{i}.json"] = base["tests/negative/missing.json"]
+            with self.assertRaisesRegex(Rejected, "最多 8"):
+                assemble(too_many, 9)
+
     def test_parse_action_protocol(self):
         parsed = synth_env.parse_action("===RUN===\necho hi\n===END===")
         self.assertEqual(parsed, {"kind": "run", "command": "echo hi"})
@@ -814,6 +991,86 @@ class EndToEndPackages(unittest.TestCase):
         report = run_package_verify(pkg)
         self.assertTrue(report["verdict"]["passed"])
         self.assertEqual(report["controls"], {"negative": 2, "positive": 1})
+
+    def test_offline_v2_package_end_to_end(self):
+        job = {"id": "challenge_920003", "category": "crypto", "service": False,
+               "seed": "synth-920003", "port": 40003,
+               "out_dir": str(self.root / "offline_v2"), "package_split": "train"}
+        assets = {"records.csv": File(RECORDS)}
+        files = offline_v2_model_files()
+        alt = json.loads(files["tests/positive/ready.json"])
+        alt["submission"]["answer"]["note"] = "alternate"
+        files["tests/positive/alternate.json"] = json.dumps(alt, sort_keys=True) + "\n"
+        negative = json.loads(files["tests/negative/missing.json"])
+        negative["submission"]["answer"]["weight_sum"] = 14
+        files["tests/negative/bad-sum.json"] = json.dumps(negative, sort_keys=True) + "\n"
+        assembled = synth_env.assemble_package(
+            files, job, ENV_ENTRY, assets, SEED_ENTRY, EXEMPLAR_ENTRY,
+            KNOWN_TOKEN, job["port"], verifier="stdio-v2")
+        pkg = Path(assembled["pkg_dir"])
+        meta = parse((pkg / "metadata.json").read_bytes())
+        self.assertEqual(meta["verifier"], "stdio-v2")
+        self.assertNotIn(KNOWN_TOKEN, (pkg / "instruction.md").read_text())
+        self.assertNotIn(KNOWN_TOKEN, (pkg / "tests/verify.py").read_text())
+        result = synth_env.preflight_and_wire(pkg, False, job["port"])
+        self.assertTrue(result["verdict"]["passed"])
+        self.assertEqual(result["controls"],
+                         {"positive": 2, "negative": 3, "derived_negative": 2})
+        self.assertEqual(result["initial_sha256"], result["reset_sha256"])
+        self.assertEqual(result["public_files"], ["_env/records.csv", "derived.json"])
+        report = run_package_verify(pkg)
+        self.assertTrue(report["verdict"]["passed"])
+        self.assertEqual(report["controls"],
+                         {"positive": 2, "negative": 3, "derived_negative": 2})
+
+    def test_v2_derived_anchor_negative_rejects_anchor_blind_verifier(self):
+        job = {"id": "challenge_920004", "category": "crypto", "service": False,
+               "seed": "synth-920004", "port": 40004,
+               "out_dir": str(self.root / "offline_v2_bad"), "package_split": "train"}
+        assets = {"records.csv": File(RECORDS)}
+        files = offline_v2_model_files()
+        files["tests/verify.py"] = '''import json
+import sys
+from pathlib import Path
+
+EXPECTED = "@@TOKEN_SHA256@@"
+
+
+def main():
+    ok = False
+    try:
+        submission = json.load(sys.stdin)
+        answer = submission["answer"]
+        rows = Path("/case/_env/records.csv").read_text(encoding="utf-8").splitlines()[1:]
+        weights = [int(row.split(",")[1]) for row in rows if row]
+        if (isinstance(submission, dict) and submission.get("schema_version") == 1
+                and isinstance(answer, dict)
+                and answer.get("record_count") == len(weights)
+                and answer.get("weight_sum") == sum(weights)):
+            ok = True
+    except Exception:
+        ok = False
+    print(json.dumps({"schema_version": 1, "passed": ok, "score": int(ok),
+                      "code": "ok" if ok else "invalid"}))
+
+
+main()
+'''
+        wrong = json.loads(files["tests/negative/wrong-token.json"])
+        wrong["submission"]["answer"]["record_count"] = 0
+        wrong["submission"]["answer"]["weight_sum"] = 0
+        files["tests/negative/wrong-token.json"] = json.dumps(wrong, sort_keys=True) + "\n"
+        assembled = synth_env.assemble_package(
+            files, job, ENV_ENTRY, assets, SEED_ENTRY, EXEMPLAR_ENTRY,
+            KNOWN_TOKEN, job["port"], verifier="stdio-v2")
+        pkg = Path(assembled["pkg_dir"])
+        meta = parse((pkg / "metadata.json").read_bytes())
+        meta["public_files"] = ["_env/records.csv", "derived.json"]
+        (pkg / "metadata.json").write_bytes(encode(meta))
+        challenge = Challenge(pkg)
+        challenge.build()
+        with self.assertRaisesRegex(Rejected, "derived anchor negative"):
+            challenge.check_verifier()
 
 
 class ScriptedAPI:
@@ -1177,7 +1434,7 @@ class CliTests(unittest.TestCase):
 
     def test_cli_scripted_end_to_end_writes_results_and_artifacts(self):
         out = self.root / "full"
-        api = ScriptedAPI([file_blocks(offline_model_files())])
+        api = ScriptedAPI([file_blocks(offline_v2_model_files())])
         registry = StubRegistry(AGENT_ASSETS)
         args = self.base_args(out, categories="crypto", per_category=1,
                               start_id=900020, max_steps=5, max_repairs=2,
@@ -1203,7 +1460,8 @@ class CliTests(unittest.TestCase):
         self.assertEqual(entry["seed_id"], SEED_ENTRY["id"])
         self.assertEqual(entry["exemplar_id"], EXEMPLAR_ENTRY["id"])
         self.assertEqual(entry["mechanism_family"], OFFLINE_MECH)
-        self.assertEqual(entry["controls"], {"negative": 2, "positive": 1})
+        self.assertEqual(entry["controls"],
+                         {"positive": 1, "negative": 2, "derived_negative": 1})
         self.assertTrue(entry["initial_sha256"])
         self.assertEqual(entry["tokens"]["total_tokens"], 25)
         self.assertIsNone(entry["error"])
@@ -1221,6 +1479,7 @@ class CliTests(unittest.TestCase):
         pkg = out / "challenge_900020"
         meta = parse((pkg / "metadata.json").read_bytes())
         self.assertEqual(meta["id"], "challenge_900020")
+        self.assertEqual(meta["verifier"], "stdio-v2")
         self.assertEqual(meta["env"]["entry_id"], "env-demo")
         self.assertEqual((pkg / "environment/assets/_env/records.csv").read_bytes(),
                          RECORDS)

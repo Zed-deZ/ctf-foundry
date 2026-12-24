@@ -1,4 +1,5 @@
 """Section 9 bundle reader, deterministic builder and isolated verifier."""
+import copy
 import shlex
 from dataclasses import asdict
 
@@ -67,12 +68,23 @@ class Challenge:
         require("verify.py" in tests, "missing verifier")
         self.verifier = tests.pop("verify.py")
         self.cases = {"positive": [], "negative": []}
+        self.case_names = {"positive": [], "negative": []}
         for name, file in sorted(tests.items()):
             folder, _, filename = name.partition("/")
             require(folder in self.cases and filename.endswith(".json") and "/" not in filename,
                     "bad verifier test path")
             self.cases[folder].append(validate("verifier-case", parse(file.data)))
+            self.case_names[folder].append(name)
         require(all(self.cases.values()), "both positive and negative cases required")
+        self.verifier_kind = self.meta["verifier"]
+        if self.verifier_kind == "stdio-v2":
+            require(len(self.cases["positive"]) + len(self.cases["negative"]) <= 8,
+                    "too many verifier cases")
+            for required in ("positive/ready.json", "negative/missing.json",
+                             "negative/wrong-token.json"):
+                folder, _, _ = required.partition("/")
+                require(required in self.case_names[folder],
+                        f"missing verifier case {required}")
         self.public = {safe_path(k) for k in self.meta["public_files"]}
         self.sandbox = Sandbox(limits=limits)
         self._initial = None
@@ -127,6 +139,8 @@ class Challenge:
         return result
 
     def check_verifier(self):
+        if self.verifier_kind == "stdio-v2":
+            return self._check_verifier_v2()
         counts = {}
         for label, cases in self.cases.items():
             counts[label] = 0
@@ -137,3 +151,48 @@ class Challenge:
                 require(verdict["passed"] == (label == "positive"), f"failed {label} control")
                 counts[label] += 1
         return counts
+
+    @staticmethod
+    def _case_shape(case):
+        return encode({"submission": case["submission"], "files": case["files"]})
+
+    def _grade_control(self, case):
+        files = self.initial()
+        files.update({safe_path(k): File(v.encode()) for k, v in case["files"].items()})
+        return self.grade(files, case["submission"])
+
+    def _check_verifier_v2(self):
+        positives = self.cases["positive"]
+        negatives = self.cases["negative"]
+        anchors = []
+        shapes = set()
+        for case in positives:
+            answer = case["submission"]["answer"]
+            require(isinstance(answer, dict), "positive control answer must be an object")
+            anchor = answer.get("anchor")
+            require(isinstance(anchor, str) and anchor.strip(),
+                    "positive control answer.anchor must be a non-empty string")
+            require(self._grade_control(case)["passed"], "failed positive control")
+            anchors.append(anchor)
+            shapes.add(self._case_shape(case))
+        for case in negatives:
+            require(not self._grade_control(case)["passed"], "failed negative control")
+        derived = 0
+        for case, anchor in zip(positives, anchors):
+            mutated = copy.deepcopy(case)
+            mutated["submission"]["answer"]["anchor"] = (
+                "flag{toy_wrong_" + sha(anchor.encode("utf-8"))[:16] + "}")
+            require(not self._grade_control(mutated)["passed"],
+                    "derived anchor negative was accepted")
+            derived += 1
+        missing = negatives[self.case_names["negative"].index("negative/missing.json")]
+        missing_answer = missing["submission"]["answer"]
+        require(isinstance(missing_answer, dict),
+                "negative/missing.json answer must be an object")
+        missing_anchor = missing_answer.get("anchor")
+        require(isinstance(missing_anchor, str) and missing_anchor in anchors,
+                "negative/missing.json must keep the positive anchor")
+        require(self._case_shape(missing) not in shapes,
+                "negative/missing.json must differ from the positive control")
+        return {"positive": len(positives), "negative": len(negatives),
+                "derived_negative": derived}

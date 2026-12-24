@@ -62,17 +62,21 @@
 
 ## 四、各槽位硬约束
 
-- `metadata.json` 草稿：包含 `schema_version: 1`、`id`、`split`、`directions: ["$category"]`、`profile: "env-v1"`、`verifier: "stdio-v1"`、`public_files`（可先填暂定值，驱动会按最终快照回填）、可选 `runtime`（`timeout_seconds` 0.1–120、`memory_mib` 32–2048、`file_mib` 1–128、`snapshot_mib` 1–256）；service 模式写 `service: {"executable": "<相对 /case 路径>", "sha256": "@@EXECUTABLE_SHA256@@", "port": $port, "private_flag": true}`；offline 模式不写 `service`。`provenance` 草稿只写 `mechanism_family` 一个字段，命名满足 `^[a-z][a-z0-9_-]{2,47}$$`，要体现载体、缺陷/变换与变体三层边界，不要使用无边界泛名（例如只写一个通用漏洞类别词）；草稿里不要写顶层 `mechanism_family`。驱动会用完整 `env` 与 `provenance` 覆盖。
-- `instruction.md`：写清情境、目标、公开规则、入口文件与提交方式；不写解法步骤；不出现真 token、`flag{` 字面量、外链或 LEAK 禁忌词。
+- `metadata.json` 草稿：包含 `schema_version: 1`、`id`、`split`、`directions: ["$category"]`、`profile: "env-v1"`、`verifier: "stdio-v2"`、`public_files`（可先填暂定值，驱动会按最终快照回填）、可选 `runtime`（`timeout_seconds` 0.1–120、`memory_mib` 32–2048、`file_mib` 1–128、`snapshot_mib` 1–256）；service 模式写 `service: {"executable": "<相对 /case 路径>", "sha256": "@@EXECUTABLE_SHA256@@", "port": $port, "private_flag": true}`；offline 模式不写 `service`。`provenance` 草稿只写 `mechanism_family` 一个字段，命名满足 `^[a-z][a-z0-9_-]{2,47}$$`，要体现载体、缺陷/变换与变体三层边界，不要使用无边界泛名（例如只写一个通用漏洞类别词）；草稿里不要写顶层 `mechanism_family`。驱动会用完整 `env` 与 `provenance` 覆盖。
+- `instruction.md`：写清情境、目标、公开规则、入口文件与**提交格式**：最终提交是单行 JSON `{"schema_version":1,"answer":{"anchor":"<还原出的完整令牌>",...}}`；`answer` 必须是 JSON 对象，固定包含 `anchor` 字段（值必须等于还原出的完整 token 字符串），其余必需字段的名称、类型、格式与精度（大小写、排序、分隔符、数值范围等）逐项列明；若还要求文件产物，写清路径与文本格式。不写解法步骤；不出现真 token、`flag{` 字面量、外链或 LEAK 禁忌词（题面中避免 `answer:`/`answer =` 这类敏感词邻近赋值的写法，用中文叙述更安全）。
 - `environment/Dockerfile`：恰为两行 `FROM scratch` 与 `COPY assets/ /case/`。
 - `environment/setup.sh`、`environment/reset.sh`：由 `bash -eu` 执行。重置脚本清掉构建中间物与 `__pycache__`，但不得删除或改写 `/case/_env/**`、`service.executable` 和任何公开文件。构建与重置必须完全确定性（禁止时间、随机源、未排序遍历；`gcc` 使用固定参数与相对路径）。
 - `generator/parameters.json`：JSON 对象，写你的业务参数键与默认值。离线题写 `"token": "@@TOKEN@@"`；服务题写 `"port": 0` 且不得出现 `token` 键。驱动会按模式覆盖或新增 `token`/整数 `port`。
 - `generator/generate.py`：读取 `/payload/parameters.json`；对 `/case/_env` 只读，派生文件写到其他路径。离线题用 `params["token"]` 构造谜题工件，必须做可被 `solve.sh` 还原的变换，明文 token 与 `flag{...}` 不得出现在任何公开文件或题面中。服务题绝不接触 token；`generate.py` 生成读取 `/flag` 的服务端程序并 `os.chmod(..., 0o755)`。需要导入同目录文件时可用 `sys.path.insert(0, "/case")` 与 `sys.path.insert(0, "/case/_env")`。确定性：只用固定顺序、固定常量，不联网、不读 `/flag`（服务运行期除外）。
 - `generator/validate.py`：只读校验产物结构（不写文件、不接触 token），成功退出码 0。
-- `solution/solve.sh`（可选 `solution/solve.py` 由 `solve.sh` 调用 `python3`）：只读公开文件、`/case/_env`，service 模式经 `localhost:$port` 交互，现场计算答案；严禁写死答案、读 `/flag` 或 `/payload`、引用 `generator/`、出现 token 或 `flag{` 字面量、使用名为 `solve.py`/`exploit.py` 的中间文件（中间文件请放 `/tmp/ref_calc.py`）。结束时把还原结果写入 `/case/prize.txt`（末尾带换行），并只打印一行提交 JSON：`{"schema_version":1,"answer":"ready"}`。
+- `solution/solve.sh`（可选 `solution/solve.py` 由 `solve.sh` 调用 `python3`）：只读公开文件、`/case/_env`，service 模式经 `localhost:$port` 交互，现场计算答案；严禁写死答案、读 `/flag` 或 `/payload`、引用 `generator/`、出现 token 或 `flag{` 字面量、使用名为 `solve.py`/`exploit.py` 的中间文件（中间文件请放 `/tmp/ref_calc.py`）。结束时按题面约定组装 `answer` 对象并只打印一行提交 JSON：`{"schema_version":1,"answer":{"anchor":"<还原出的完整令牌>",...}}`；如题面要求额外文本产物，写到 `/case` 的指定路径。不得把 token 或答案字段打印到 stdout/stderr（除这一行提交 JSON 外不得有其它输出）。
 - `solution/evidence.json`：严格 JSON 对象，只允许 `observations` 与 `expected` 两个顶层键（不得有额外键、注释、尾逗号或重复键）；`observations` 必须是 1–16 条互不重复的非空字符串组成的数组（不能写成单个字符串）；`expected` 必须是 JSON 对象，其中 `expected.token_sha256` 写 `"@@TOKEN_SHA256@@"`（可同时记录其他可核对事实）。示例：`{"observations":["观察到的可核对事实"],"expected":{"token_sha256":"@@TOKEN_SHA256@@"}}`。
-- `tests/verify.py`：从标准输入读一个提交 JSON；必须包含一行常量 `EXPECTED = "@@TOKEN_SHA256@@"`（驱动会校验并替换为真实摘要）。检查 `/case/prize.txt` 存在且不是符号链接，读取文本并 `strip()` 后计算 SHA-256，与 `EXPECTED` 比较；同时检查提交的 `answer == "ready"` 与 `schema_version == 1`。只读、不执行选手文件、不读 `/flag`；通过或拒绝都以 0 退出并只输出一行 verdict JSON：`{"schema_version":1,"passed":true/false,"score":1/0,"code":"ok"/"..."}`；任何异常都必须被捕获并给出拒绝 verdict，不得崩溃或输出多行。
-- 三份 verifier 用例 JSON（驱动会按规范内容覆写，仍须提供）：`tests/positive/ready.json` 使用 ready 提交并带 `files: {"prize.txt": "@@TOKEN@@\n"}`；`tests/negative/missing.json` 使用 ready 提交且 `files: {}`；`tests/negative/wrong-token.json` 使用 ready 提交并带 `files: {"prize.txt": "@@WRONG_TOKEN@@\n"}`。其中 `\n` 需为 JSON 转义换行。
+- `tests/verify.py`：从标准输入读一个提交 JSON；必须包含一行常量 `EXPECTED = "@@TOKEN_SHA256@@"`（驱动会校验并替换为真实摘要）。校验内容：提交的 `schema_version == 1` 且 `answer` 是 JSON 对象；`answer["anchor"]`（可 `strip()`）的 SHA-256 必须等于 `EXPECTED`；并按题面定义校验 `answer` 其余字段和/或 `/case` 文本产物（至少一项独立于锚点的语义事实，不得只比锚点）。只读、不执行选手文件、不读 `/flag`；通过或拒绝都以 0 退出并只输出一行 verdict JSON：`{"schema_version":1,"passed":true/false,"score":1/0,"code":"ok"/"..."}`；任何异常都必须被捕获并给出拒绝 verdict，不得崩溃或输出多行。
+- 三份必填 verifier 用例 JSON（占位符由驱动展开，不再由驱动覆写；三份都必须提供）：
+  - `tests/positive/ready.json`：合法 submission，`answer` 为 JSON 对象且 `answer.anchor` 写 `@@TOKEN@@`，另含题面要求的其他字段；需要文件产物时在 `files` 中给出对应 UTF-8 文本 overlay。
+  - `tests/negative/wrong-token.json`：结构合法，`answer.anchor` 写 `@@WRONG_TOKEN@@`，其余字段/文件与正例一致；该文件内不得再出现 `@@TOKEN@@`。
+  - `tests/negative/missing.json`：`answer.anchor` 写 `@@TOKEN@@`（锚点正确），但至少一个其他必需字段错误/缺失，或必需文件缺失；展开后必须与所有正例都不相同。
+  - 可另加 `tests/positive/*.json`、`tests/negative/*.json` 额外用例（总用例数 ≤ 8）；所有用例的 `submission.answer` 必须是 JSON 对象且 `anchor` 为非空字符串。驱动会机械校验这些规则，并在预检/验收时为每份正例自动派生一份锚点负例（把 `answer.anchor` 换成错误 token）要求 verify.py 拒绝。
 
 ## 五、占位符与 token
 

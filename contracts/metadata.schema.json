@@ -63,8 +63,11 @@
       }
     },
     "verifier": {
-      "const": "stdio-v1",
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "stdio-v1",
+        "stdio-v2"
+      ]
     },
     "runtime": {
       "type": "object",
