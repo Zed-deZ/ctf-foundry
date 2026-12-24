@@ -118,6 +118,17 @@ challenge_000001/
 {"schema_version":1,"passed":false,"score":0.5,"code":"partial"}
 ```
 
+## stdio-v2 判分接口
+
+`metadata.verifier: "stdio-v2"` 用于 `env-v1` 题包，放开答案形态与校验逻辑，同时保留外部 token 锚点、只读判分与控制用例机制。`stdio-v1` 包的行为与上述接口完全不变。
+
+- 约定提交为 `{"schema_version":1,"answer":{"anchor":"<完整令牌>", ...}}`。`answer` 必须是 JSON 对象，固定包含 `anchor` 字段，值为还原出的完整 token 字符串（校验时可 `strip()`）；此外至少包含一项可由公开文件、`/case/_env/**` 或服务交互推导的语义字段，字段名、类型、格式与精度由题面写清。不再强制 `/case/prize.txt`；需要文件产物时在题面写明路径与文本格式，`verify.py` 在只读最终 `/case` 上检查。
+- `solution/solve.sh` 结束时只向标准输出打印一行 submission JSON；中间文件放 `/tmp`，stdout/stderr 不得输出该行之外的调试信息或 token。
+- `tests/verify.py` 仍从标准输入读取 submission，在只读沙箱运行，通过或拒绝都以 0 退出并只输出一行 [verdict](verdict.schema.json)。必须包含一行 `EXPECTED = "@@TOKEN_SHA256@@"`（驱动替换为真 token 摘要），对 `answer["anchor"]`（可 `strip()`）计算 SHA-256 与 `EXPECTED` 比较；同时按题面规则校验其余字段和/或 `/case` 文本产物，至少一项独立于锚点的语义事实，不得只比锚点。不得执行选手文件、不得写文件、不得读取 `/flag`；任何异常须捕获为拒绝 verdict。
+- 三份必填用例（占位符由驱动展开，不再覆写）：`tests/positive/ready.json` 为完整合法 submission 且 `answer.anchor` 写 `@@TOKEN@@`；`tests/negative/wrong-token.json` 的 `answer.anchor` 写 `@@WRONG_TOKEN@@` 且该用例不得再含 `@@TOKEN@@`；`tests/negative/missing.json` 的 `answer.anchor` 写 `@@TOKEN@@`（锚点正确），但至少一个其他必需字段错误/缺失或必需文件缺失，展开后须与所有正例不同。允许另加 `tests/positive/*.json`、`tests/negative/*.json`，总用例数不超过 8；每份正例的 `answer.anchor` 都必须写 `@@TOKEN@@`。
+- 控制测试由 `Challenge.check_verifier` 执行：所有正例必须通过，所有模型负例必须被拒；此外对每份正例现场派生一份锚点负例（复制该正例，仅把 `answer.anchor` 换成 `flag{toy_wrong_<sha256(anchor)[:16]>}`，不落盘）并要求被拒。返回 `{"positive": P, "negative": N, "derived_negative": P}`（要求 `P >= 1`、`N >= 2`、`derived_negative == P`），`scripts/synth_env.py` 预检与 `scripts/verify.py` 按该结构验收。
+- 装配期对全部文件块（含用例 JSON）做字符串占位符替换：`@@TOKEN@@`、`@@TOKEN_SHA256@@`、`@@WRONG_TOKEN@@`、`@@ID@@`、`@@DIRECTION@@`、`@@PORT@@`、`@@EXECUTABLE_SHA256@@`；展开后全包不得残留任何 `@@[A-Z][A-Z0-9_]*@@`。
+
 ## 选手终端协议
 
 由主控启动 `play`。标准输出先写一行 `{"prompt":"..."}`，之后每行输入一个操作并读一行响应。下面三行依次执行命令、重置、提交。
@@ -136,7 +147,7 @@ challenge_000001/
 
 ### 槽位与写作禁区
 
-模型输出 14 个必填文件块（11 个通用槽位加 3 个 verifier 用例）：`metadata.json`、`instruction.md`、`environment/Dockerfile`、`environment/setup.sh`、`environment/reset.sh`、`generator/parameters.json`、`generator/generate.py`、`generator/validate.py`、`solution/solve.sh`、`solution/evidence.json`、`tests/verify.py`、`tests/positive/ready.json`、`tests/negative/missing.json`、`tests/negative/wrong-token.json`。另可有可选的 `solution/solve.py`，以及 `environment/assets/` 下至多 12 个非 `_env` 的自有模板文件。
+模型输出 14 个必填文件块（11 个通用槽位加 3 个 verifier 用例）：`metadata.json`、`instruction.md`、`environment/Dockerfile`、`environment/setup.sh`、`environment/reset.sh`、`generator/parameters.json`、`generator/generate.py`、`generator/validate.py`、`solution/solve.sh`、`solution/evidence.json`、`tests/verify.py`、`tests/positive/ready.json`、`tests/negative/missing.json`、`tests/negative/wrong-token.json`。另可有可选的 `solution/solve.py`，以及 `environment/assets/` 下至多 12 个非 `_env` 的自有模板文件。`verifier: "stdio-v1"` 时三份用例由主控按规范内容覆写；`verifier: "stdio-v2"` 时三份用例由模型撰写，语义与机械校验见上文 stdio-v2 小节，模型还可增加 `tests/positive/*.json`、`tests/negative/*.json`，总用例数不超过 8。
 
 - `environment/assets/_env/**` 只能由主控注入：按 registry 中的原始字节逐字节写入（允许零字节文件，如软件包自带的 `py.typed` 标记，其摘要同样被 manifest 固定）；数量等于 `metadata.env.injected_count`，且 `manifest_sha256 = sha256(contracts.encode({去掉 "_env/" 前缀的相对路径: sha256(字节)}))`。模型不得通过文件块写入 `_env/**`，不得删除或修改；`setup.sh`、`generate.py`、`reset.sh` 也不得增删改 `_env/**`，派生文件写到其他路径。构建时校验初始 manifest，重置后再次校验 `_env/**` 的文件集合与各文件摘要完全一致。
 - 模型禁止写入 `environment/private/**` 与 `trajectories/**`。服务题的 `environment/private/flag` 仅由主控写入（内容为真 token 加换行，独占创建，权限 0400）；离线题不得存在 `environment/private/` 目录。
@@ -158,7 +169,7 @@ challenge_000001/
 
 ### metadata.env 与 metadata.provenance
 
-`metadata.json` 由主控强制字段：`schema_version` 为 1，`profile` 为 `"env-v1"`，`verifier` 为 `"stdio-v1"`，`id`、`split`（`--package-split`，默认同 seed 分区）、`directions`（仅下发方向）、`public_files`（预检按最终快照排序回填），并保留草稿中的 `runtime` 等字段。模型草稿的 `provenance` 只需写 `mechanism_family`，满足 `^[a-z][a-z0-9_-]{2,47}$`，点明载体、缺陷与变体，避免无边界泛名；草稿中的任何顶层 `mechanism_family` 会被移除。主控写入：
+`metadata.json` 由主控强制字段：`schema_version` 为 1，`profile` 为 `"env-v1"`，`verifier` 为批次指定的 `"stdio-v1"` 或 `"stdio-v2"`（`scripts/synth_env.py --verifier`，默认 `stdio-v2`），`id`、`split`（`--package-split`，默认同 seed 分区）、`directions`（仅下发方向）、`public_files`（预检按最终快照排序回填），并保留草稿中的 `runtime` 等字段。模型草稿的 `provenance` 只需写 `mechanism_family`，满足 `^[a-z][a-z0-9_-]{2,47}$`，点明载体、缺陷与变体，避免无边界泛名；草稿中的任何顶层 `mechanism_family` 会被移除。主控写入：
 
 - `env`：`entry_id`（环境条目 ID）、`pool_split`（来源分区）、`kind`（`software` 或 `material`）、`asset_root`（常量 `"_env"`）、`manifest_sha256`（见上）、`injected_count`（注入文件数）。
 - `provenance`：`seed_id`、`exemplar_id`、`mechanism_family`、`design_sha256`（`sha256(contracts.encode({路径: sha256(模型原始文件块 UTF-8 内容)}))`，占位符替换前计算）、`pipeline_version`（`"env-v1.0"`）。
@@ -166,10 +177,11 @@ challenge_000001/
 
 ### 判分接口与 evidence
 
-- 约定提交为 `{"schema_version":1,"answer":"ready"}`，选手最终在 `/case/prize.txt` 写入可还原的 token（末尾可带换行）。`verify.py` 从标准输入读取提交 JSON，检查 `answer == "ready"`，并读取 `/case/prize.txt`（须存在且非符号链接），对其 `strip()` 后计算 SHA-256 与 `EXPECTED` 比较；不得执行选手文件、不得写文件、不得读取 `/flag`。通过或拒绝都以 0 退出并输出一行 verdict 对象（`schema_version`、`passed`、`score`、`code`）。
-- 正例 `tests/positive/ready.json` 为 ready 提交并带 `files: {"prize.txt": "@@TOKEN@@\n"}`；负例 `tests/negative/missing.json` 为 ready 提交且 `files: {}`；负例 `tests/negative/wrong-token.json` 为 ready 提交并带 `files: {"prize.txt": "@@WRONG_TOKEN@@\n"}`。主控会按上述规范内容直接覆写这三份用例。
+- `stdio-v1` 约定提交为 `{"schema_version":1,"answer":"ready"}`，选手最终在 `/case/prize.txt` 写入可还原的 token（末尾可带换行）。`verify.py` 从标准输入读取提交 JSON，检查 `answer == "ready"`，并读取 `/case/prize.txt`（须存在且非符号链接），对其 `strip()` 后计算 SHA-256 与 `EXPECTED` 比较；不得执行选手文件、不得写文件、不得读取 `/flag`。通过或拒绝都以 0 退出并输出一行 verdict 对象（`schema_version`、`passed`、`score`、`code`）。
+- `stdio-v2` 按上文 stdio-v2 小节：提交 `{"schema_version":1,"answer":{"anchor":"<完整令牌>",...}}`，至少一项非锚点语义字段或文件；`verify.py` 同时校验锚点摘要与语义；三份必填用例语义不同，驱动不再覆写。
+- `stdio-v1` 正例 `tests/positive/ready.json` 为 ready 提交并带 `files: {"prize.txt": "@@TOKEN@@\n"}`；负例 `tests/negative/missing.json` 为 ready 提交且 `files: {}`；负例 `tests/negative/wrong-token.json` 为 ready 提交并带 `files: {"prize.txt": "@@WRONG_TOKEN@@\n"}`。主控会按上述规范内容直接覆写这三份用例。`stdio-v2` 的三份必填用例语义见上，文件名相同但由模型撰写并通过机械校验。
 - `solution/evidence.json` 遵循 [evidence](evidence.schema.json)，含 `observations` 与 `expected`；`expected.token_sha256` 写 `@@TOKEN_SHA256@@`，主控会替换为实际摘要。
 
 ### 局部预检与泄漏扫描
 
-主控在沙箱内顺序执行 `setup.sh`、`generate.py`（`/payload` 含 `parameters.json`）与 `reset.sh`，逐步校验 `_env/**` 未被增删改，按最终快照回填 `public_files`，核对服务可执行文件并回填摘要，扫描题包文本中残留的 `@@[A-Z][A-Z0-9_]*@@` 占位符，随后运行 `python3 -m foundry verify`；要求 verdict 通过、控制测试正例 1 负例 2、两次构建摘要一致。公开文件名、文件内容与题面都经过 `public_scan`：先做 NFKC 归一化与大小写折叠，检查泄漏前缀、`flag`/`answer`/`secret`/`solution` 等词邻近赋值或判断词、写解题说明或脚本文件名等；同时扫描二进制可打印片段并递归解码 base64 候选，因此大小写或全角变体、编码后的答案同样会被拒绝。
+主控在沙箱内顺序执行 `setup.sh`、`generate.py`（`/payload` 含 `parameters.json`）与 `reset.sh`，逐步校验 `_env/**` 未被增删改，按最终快照回填 `public_files`，核对服务可执行文件并回填摘要，扫描题包文本中残留的 `@@[A-Z][A-Z0-9_]*@@` 占位符，随后运行 `python3 -m foundry verify`；要求 verdict 通过、控制测试符合所用 verifier 协议（`stdio-v1` 正例 1 负例 2；`stdio-v2` 正例 ≥1、负例 ≥2、自动派生锚点负例数等于正例数）、两次构建摘要一致。公开文件名、文件内容与题面都经过 `public_scan`：先做 NFKC 归一化与大小写折叠，检查泄漏前缀、`flag`/`answer`/`secret`/`solution` 等词邻近赋值或判断词、写解题说明或脚本文件名等；同时扫描二进制可打印片段并递归解码 base64 候选，因此大小写或全角变体、编码后的答案同样会被拒绝。

@@ -75,8 +75,16 @@ for case, expected in baseline["initial_sha256"].items():
     result = cli("verify", Path("tests/packages", case))
     check(result["initial_sha256"] == result["reset_sha256"] == expected, case + " baseline mismatch")
     check(result["runtime_sha256"] == report["runtime"]["runtime_sha256"], "runtime mismatch")
-    check(result["verdict"]["passed"] and result["controls"] == {"negative": 2, "positive": 1},
-          "acceptance failed")
+    verifier = json.loads(Path("tests/packages", case, "metadata.json").read_text()).get("verifier")
+    controls = result["controls"]
+    if verifier == "stdio-v2":
+        ok_controls = (isinstance(controls, dict)
+                       and set(controls) == {"positive", "negative", "derived_negative"}
+                       and controls["positive"] >= 1 and controls["negative"] >= 2
+                       and controls["derived_negative"] == controls["positive"])
+    else:
+        ok_controls = controls == {"negative": 2, "positive": 1}
+    check(result["verdict"]["passed"] and ok_controls, "acceptance failed")
     trace = Path(result["trace"]).read_bytes()
     rows = [json.loads(row) for row in trace.splitlines()]
     check([r["seq"] for r in rows] == list(range(len(rows)))
