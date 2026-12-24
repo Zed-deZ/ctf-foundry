@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "challenge_000005",
+  "split": "dev",
+  "directions": ["web"],
+  "profile": "offline-v1",
+  "public_files": ["vaultd"],
+  "verifier": "stdio-v1",
+  "runtime": {
+    "timeout_seconds": 8,
+    "memory_mib": 256,
+    "file_mib": 4,
+    "snapshot_mib": 8
+  },
+  "service": {
+    "executable": "vaultd",
+    "sha256": "c06dba6d6e5ebbacafc8e50d62ddeffc8db408e7ef4694d0d55888ea8513bf88",
+    "port": 23615,
+    "private_flag": true
+  }
+}

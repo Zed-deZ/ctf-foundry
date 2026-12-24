@@ -1,0 +1,17 @@
+{
+  "observations": [
+    "vaultd 由模板 vaultd.py.in 按 parameters.json 渲染并赋予可执行位；它是标准库 http.server 实现的回环 HTTP 服务，不联网也不写文件。",
+    "路由：/ 返回欢迎文本；/robots.txt 指向 /internal/ 与受保护路径；/internal/server.py.bak 返回自身源码；登录入口只接受 POST 表单。",
+    "登录查询把用户名与口令用 % 拼接进 SQLite 语句：用户名 admin' -- 会注释掉口令条件并返回 admin 角色，服务随后下发会话 Cookie。",
+    "未登录或 guest 会话访问 /vault 返回 403；admin 会话访问 /vault 时服务读取私有 /flag 并返回 TOKEN 行。",
+    "参考解只在内存中保存会话，把 TOKEN 行写入 /case/prize.txt，终端输出仅有提交 JSON；验收脚本核对 answer 与 prize.txt 的 SHA-256。"
+  ],
+  "expected": {
+    "admin_user": "admin",
+    "admin_path": "vault",
+    "login_path": "login",
+    "cookie_name": "sid",
+    "injection_username": "admin' --",
+    "token_sha256": "63d84b448b3cbf8c645a3de9c9125a17620349cdc82192ba0e8f5183881e4f7d"
+  }
+}

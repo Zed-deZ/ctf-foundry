@@ -82,6 +82,99 @@
       },
       "baseline_match": true,
       "events": 11
+    },
+    "challenge_000003": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "7dc103f0f102d2b07e1662896b26a897fc29244b7757d378c5cf8687b605bfee",
+      "limits": {
+        "file_mib": 4,
+        "memory_mib": 256,
+        "snapshot_mib": 8,
+        "timeout_seconds": 8
+      },
+      "reset_sha256": "7dc103f0f102d2b07e1662896b26a897fc29244b7757d378c5cf8687b605bfee",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "service": {
+        "executable": "lantern",
+        "host": "localhost",
+        "port": 23613,
+        "sha256": "fbbc38be879bb1df9049c7b1a96985c00e99455fd95e75bf1df0a4ba922c50bd"
+      },
+      "trace": "evidence/challenge_000003.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "baseline_match": true,
+      "events": 11
+    },
+    "challenge_000004": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "3a590494209690a2b27ad9d8b4c2b17224f6294af9920e939f25831555585474",
+      "limits": {
+        "file_mib": 4,
+        "memory_mib": 256,
+        "snapshot_mib": 8,
+        "timeout_seconds": 8
+      },
+      "reset_sha256": "3a590494209690a2b27ad9d8b4c2b17224f6294af9920e939f25831555585474",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "service": {
+        "executable": "gate",
+        "host": "localhost",
+        "port": 23611,
+        "sha256": "ae8bbeddc3a6dbaf3b2426810f6dfb82808da7079925bf86635e7d3a095fa270"
+      },
+      "trace": "evidence/challenge_000004.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "baseline_match": true,
+      "events": 11
+    },
+    "challenge_000005": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "0df35108cf3c2d3dd76881747d6e441f9e5bd6997f83bb21e3cddb0c5fa44a97",
+      "limits": {
+        "file_mib": 4,
+        "memory_mib": 256,
+        "snapshot_mib": 8,
+        "timeout_seconds": 8
+      },
+      "reset_sha256": "0df35108cf3c2d3dd76881747d6e441f9e5bd6997f83bb21e3cddb0c5fa44a97",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "service": {
+        "executable": "vaultd",
+        "host": "localhost",
+        "port": 23615,
+        "sha256": "c06dba6d6e5ebbacafc8e50d62ddeffc8db408e7ef4694d0d55888ea8513bf88"
+      },
+      "trace": "evidence/challenge_000005.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "baseline_match": true,
+      "events": 11
     }
   },
   "infrastructure": "evidence/infrastructure.json",

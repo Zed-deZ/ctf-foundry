@@ -41,6 +41,6 @@ test_manifest_must_match_and_private_file_cannot_be_replaced (tests.test_service
 test_service_schema_rejects_unknown_or_ambiguous_settings (tests.test_service.ServiceStaging) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 31.448s
+Ran 41 tests in 31.106s
 
 OK
