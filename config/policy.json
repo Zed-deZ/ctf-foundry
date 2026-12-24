@@ -1,5 +1,53 @@
 {
   "probes": {
+    "mat-bottle-templates": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "66924abae6e228268bebc0fad3822d2a4b03475c5d2e55557f2723fb9b436555",
+      "input_sha256": "ede9582967c2efbc32d034ba30c0555d91d25458b732617b0e7362148d3f8052",
+      "run_stdout": "{\"facts\":{\"views/jinja2_base.tpl\":{\"bytes\":43,\"chars\":43,\"extends\":[],\"jblocks\":2,\"lines\":1,\"mtags\":0,\"pct\":0,\"targets\":[],\"vtags\":0},\"views/jinja2_inherit.tpl\":{\"bytes\":64,\"chars\":64,\"extends\":[\"jinja2_base\"],\"jblocks\":3,\"lines\":2,\"mtags\":0,\"pct\":0,\"targets\":[],\"vtags\":0},\"views/jinja2_simple.tpl\":{\"bytes\":17,\"chars\":17,\"extends\":[],\"jblocks\":0,\"lines\":1,\"mtags\":0,\"pct\":0,\"targets\":[],\"vtags\":1},\"views/mako_base.tpl\":{\"bytes\":17,\"chars\":17,\"extends\":[],\"jblocks\":0,\"lines\":1,\"mtags\":1,\"pct\":0,\"targets\":[],\"vtags\":0},\"views/mako_inherit.tpl\":{\"bytes\":42,\"chars\":42,\"extends\":[\"mako_base.tpl\"],\"jblocks\":0,\"lines\":2,\"mtags\":1,\"pct\":0,\"targets\":[],\"vtags\":0},\"views/mako_simple.tpl\":{\"bytes\":17,\"chars\":17,\"extends\":[],\"jblocks\":0,\"lines\":1,\"mtags\":1,\"pct\":0,\"targets\":[],\"vtags\":0},\"views/stpl_include.tpl\":{\"bytes\":46,\"chars\":46,\"extends\":[],\"jblocks\":0,\"lines\":3,\"mtags\":0,\"pct\":1,\"targets\":[\"stpl_simple\"],\"vtags\":0},\"views/stpl_no_vars.tpl\":{\"bytes\":4,\"chars\":4,\"extends\":[],\"jblocks\":0,\"lines\":1,\"mtags\":0,\"pct\":0,\"targets\":[],\"vtags\":0},\"views/stpl_simple.tpl\":{\"bytes\":18,\"chars\":18,\"extends\":[],\"jblocks\":0,\"lines\":1,\"mtags\":0,\"pct\":0,\"targets\":[],\"vtags\":1},\"views/stpl_t2base.tpl\":{\"bytes\":83,\"chars\":83,\"extends\":[],\"jblocks\":0,\"lines\":4,\"mtags\":0,\"pct\":3,\"targets\":[\"stpl_t2inc\"],\"vtags\":1},\"views/stpl_t2inc.tpl\":{\"bytes\":49,\"chars\":49,\"extends\":[],\"jblocks\":0,\"lines\":4,\"mtags\":0,\"pct\":3,\"targets\":[],\"vtags\":1},\"views/stpl_t2main.tpl\":{\"bytes\":151,\"chars\":151,\"extends\":[],\"jblocks\":0,\"lines\":8,\"mtags\":0,\"pct\":6,\"targets\":[\"stpl_t2base\",\"stpl_t2inc\"],\"vtags\":2},\"views/stpl_unicode.tpl\":{\"bytes\":29,\"chars\":27,\"extends\":[],\"jblocks\":0,\"lines\":1,\"mtags\":0,\"pct\":0,\"targets\":[],\"vtags\":2}},\"files\":13,\"manifest\":{\"bytes\":580,\"sha256\":\"ac9bab1ee7f4d3db0e8cd99b411e97ae14e871b5ad5b4e80060c8ed19cd023e2\"},\"mode\":\"bottle_templates\"}\n",
+      "software": {
+        "name": "mat-bottle-templates",
+        "version": "0.13.5"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"83401d633f9b1b46\",\"files\":13,\"manifest16\":\"ac9bab1ee7f4d3db\",\"mode\":\"bottle_templates\",\"ok\":true}\n"
+    },
+    "mat-cbor2-examples": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "ff8fe4684616b4cbaba775260211bfad2db0711845bbd738ae69c2fd3c20e8a8",
+      "input_sha256": "fabf1ef647988ee0c72da61c3efd141f9a8e2d00a23896c26046756bb8209bc9",
+      "run_stdout": "{\"facts\":{\"cbor\":{\"all_text\":true,\"complete\":true,\"consumed\":673,\"count\":19,\"keys\":[\"bytes\",\"decimals\",\"dict_key\",\"floats\",\"fraction\",\"integers\",\"ipaddr\",\"ipnet\",\"regex\",\"simples\",\"specials\",\"strings\",\"tagged\",\"timestamps\",\"tuple_key\",\"uuid\",\"simple_key\",\"tag_as_key\",\"embedded\"],\"len\":673,\"major\":5,\"sha16\":\"469b30723c2b97a8\"},\"json\":{\"count\":19,\"key_match\":true,\"keys\":[\"bytes\",\"decimals\",\"dict_key\",\"embedded\",\"floats\",\"fraction\",\"integers\",\"ipaddr\",\"ipnet\",\"regex\",\"simple_key\",\"simples\",\"specials\",\"strings\",\"tag_as_key\",\"tagged\",\"timestamps\",\"tuple_key\",\"uuid\"],\"list_items\":65}},\"files\":2,\"manifest\":{\"bytes\":3030,\"sha256\":\"dc95a367497a257aae62160e2e0332849833dd74519270e620defecb4f1999a8\"},\"mode\":\"cbor2_examples\"}\n",
+      "software": {
+        "name": "mat-cbor2-examples",
+        "version": "5.6.5"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"31994a98b193ad03\",\"files\":2,\"manifest16\":\"dc95a367497a257a\",\"mode\":\"cbor2_examples\",\"ok\":true}\n"
+    },
+    "mat-chardet-encodings": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "8d88bff69fe7b37277bdd11b1a0cb46d59e6781e16e39570a97d52b3479337b4",
+      "input_sha256": "2d2738f44b2711069d4fa81aec0bc65cc3ff8076d5a6d1ff93129172e91f0604",
+      "run_stdout": "{\"facts\":{\"samples/big5.html\":{\"bom\":\"3c6874\",\"chars\":427,\"codec\":\"big5\",\"nonascii\":343,\"text16\":\"c261e95c7eda7a55\"},\"samples/bom-utf-8.srt\":{\"bom\":\"efbbbf\",\"chars\":856,\"codec\":\"utf-8-sig\",\"nonascii\":0,\"text16\":\"2011a14cd87b990a\"},\"samples/github_bug_9.txt\":{\"bom\":\"546865\",\"chars\":136,\"codec\":\"cp1252\",\"nonascii\":6,\"text16\":\"becc0d78cca2db08\"},\"samples/iso-8859-6.html\":{\"bom\":\"3c6874\",\"chars\":605,\"codec\":\"iso-8859-6\",\"nonascii\":403,\"text16\":\"0fa57c2723cf7c2a\"},\"samples/koi8-r.html\":{\"bom\":\"3c6874\",\"chars\":583,\"codec\":\"koi8-r\",\"nonascii\":424,\"text16\":\"aa2138bf55fe6920\"},\"samples/nobom-utf16be.txt\":{\"bom\":\"004400\",\"chars\":794,\"codec\":\"utf-16-be\",\"nonascii\":0,\"text16\":\"cd5d8b0974d932ff\"},\"samples/nobom-utf16le.txt\":{\"bom\":\"440061\",\"chars\":794,\"codec\":\"utf-16-le\",\"nonascii\":0,\"text16\":\"cd5d8b0974d932ff\"},\"samples/nobom-utf32be.txt\":{\"bom\":\"000000\",\"chars\":794,\"codec\":\"utf-32-be\",\"nonascii\":0,\"text16\":\"cd5d8b0974d932ff\"},\"samples/nobom-utf32le.txt\":{\"bom\":\"440000\",\"chars\":794,\"codec\":\"utf-32-le\",\"nonascii\":0,\"text16\":\"cd5d8b0974d932ff\"},\"samples/shift-jis.html\":{\"bom\":\"3c6874\",\"chars\":560,\"codec\":\"shift_jis\",\"nonascii\":470,\"text16\":\"d4d436eca47db52d\"},\"samples/utf-8.html\":{\"bom\":\"3c6874\",\"chars\":327,\"codec\":\"utf-8\",\"nonascii\":242,\"text16\":\"c6832ac398f1d503\"},\"samples/windows-1256.html\":{\"bom\":\"3c6874\",\"chars\":607,\"codec\":\"cp1256\",\"nonascii\":403,\"text16\":\"ee0a78985bc0237f\"}},\"files\":12,\"manifest\":{\"bytes\":14929,\"sha256\":\"06c03f589770a099fae6d51c79aa4bbc3d40bbeb2715b487387f84b655800b2d\"},\"mode\":\"chardet_encodings\"}\n",
+      "software": {
+        "name": "mat-chardet-encodings",
+        "version": "5.2.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"33bcdcfa5de5e9f6\",\"files\":12,\"manifest16\":\"06c03f589770a099\",\"mode\":\"chardet_encodings\",\"ok\":true}\n"
+    },
     "mat-chinook-database-sqlite-sample": {
       "artifact": "probe.pyc",
       "artifact_sha256": "25927bd95e68e84aa7bf99b6702b8effab91c3c02943761dbef776807dbd7d5d",
@@ -176,6 +224,38 @@
       ],
       "verify_stdout": "{\"bytes\":12895,\"files\":1,\"manifest\":\"e79e9c487e497c12325621ca7f85fd3e4083ff2a2393a56a5c797fb71d61ace7\",\"mode\":\"zoneinfo\",\"sizes\":{\"data\":11,\"metadata\":1},\"top\":[\"data\",\"metadata\"]}\n"
     },
+    "mat-dbfread-tables": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "6e51a8711c714ffcf09cc7b48db25929ddf6c60a16928b115b541f53246a1c01",
+      "input_sha256": "e6b24aa99cf89d0395627273bd045b6839bc760cc0ab365c5e5f0389deac7f41",
+      "run_stdout": "{\"facts\":{\"dbf_identical\":true,\"tables/memotest.FPT\":{\"block_size\":512,\"blocks\":[[1,1,10,\"Alice memo\"],[2,1,8,\"Bob memo\"],[3,1,16,\"Deleted Guy memo\"],[4,1,16,\"Deleted Guy memo\"]],\"next_block\":5},\"tables/memotest.dbf\":{\"date\":[2014,8,2],\"field_term\":13,\"fields\":[[\"NAME\",\"C\",16,0],[\"BIRTHDATE\",\"D\",8,0],[\"MEMO\",\"M\",4,0]],\"header_len\":392,\"record_len\":29,\"records\":3,\"rows\":[[false,\"Alice\",\"19870301\",1],[false,\"Bob\",\"19801112\",2],[true,\"Deleted Guy\",\"19791222\",4]],\"terminator\":\"1a\",\"version\":48},\"tables/no_memofile.dbf\":{\"date\":[2014,8,2],\"field_term\":13,\"fields\":[[\"NAME\",\"C\",16,0],[\"BIRTHDATE\",\"D\",8,0],[\"MEMO\",\"M\",4,0]],\"header_len\":392,\"record_len\":29,\"records\":3,\"rows\":[[false,\"Alice\",\"19870301\",1],[false,\"Bob\",\"19801112\",2],[true,\"Deleted Guy\",\"19791222\",4]],\"terminator\":\"1a\",\"version\":48}},\"files\":3,\"manifest\":{\"bytes\":3520,\"sha256\":\"51baabceb82fbb52835c1a656c30513b045a340b2826c2b54eeae1a56987b8d8\"},\"mode\":\"dbfread_dbase\"}\n",
+      "software": {
+        "name": "mat-dbfread-tables",
+        "version": "2.0.7"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"8b33756b24a6f134\",\"files\":3,\"manifest16\":\"51baabceb82fbb52\",\"mode\":\"dbfread_dbase\",\"ok\":true}\n"
+    },
+    "mat-dnspython-tls": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "5c95e77d597671cdb7b698a4757d2527ac61f8a289e57978443c4342d99ef209",
+      "input_sha256": "ec2ec713acc778a39c44276cb91989fd259f2dcb3ad454671f95a0668b3d30ab",
+      "run_stdout": "{\"facts\":{\"tls/ca.crt\":{\"der_len\":807,\"issuer_cn\":\"dnspython root\",\"kind\":\"cert\",\"label\":\"CERTIFICATE\",\"pem_len\":1147,\"sans\":[],\"sha16\":\"24e322cd7aaac95a\",\"subject_cn\":\"dnspython root\"},\"tls/private.pem\":{\"bits\":2048,\"der_len\":1192,\"e\":65537,\"kind\":\"rsa_key\",\"label\":\"RSA PRIVATE KEY\",\"pem_len\":1679,\"sha16\":\"9a52b69c53471a79\"},\"tls/public.crt\":{\"der_len\":864,\"issuer_cn\":\"dnspython root\",\"kind\":\"cert\",\"label\":\"CERTIFICATE\",\"pem_len\":1224,\"sans\":[\"DNS:localhost\",\"IP:127.0.0.1\",\"IP:0000:0000:0000:0000:0000:0000:0000:0001\"],\"sha16\":\"3f2a1f753e278c85\",\"subject_cn\":\"localhost\"}},\"files\":3,\"manifest\":{\"bytes\":4050,\"sha256\":\"3555b8e0fb9ee21b68bdbfcd0df1f97d2a5d839bb22aa71548f5c58e8774b1bb\"},\"mode\":\"dnspython_tls\"}\n",
+      "software": {
+        "name": "mat-dnspython-tls",
+        "version": "2.7.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"e5e87ef501e85f06\",\"files\":3,\"manifest16\":\"3555b8e0fb9ee21b\",\"mode\":\"dnspython_tls\",\"ok\":true}\n"
+    },
     "mat-file-magic-descriptions": {
       "artifact": "probe.pyc",
       "artifact_sha256": "ceb8d88dcdc68f17b6919f3ac37fab84d6901cb902d95b270486b16f7b610e96",
@@ -191,6 +271,22 @@
         "inspect_material.py"
       ],
       "verify_stdout": "{\"bytes\":215768,\"comments\":2281,\"files\":8,\"lines\":5802,\"manifest\":\"0bec3a5d4eacfeb9e782110943f6e0943222e7a6a2bee2a97034c97079fa9b57\",\"mode\":\"magic\",\"records\":2665}\n"
+    },
+    "mat-hachoir-samples": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "ab155eb9014ba64228d98fc3211540e0177f80ac4a1f2cb0453cde5402f17415",
+      "input_sha256": "327e0cc3419753737dc4a1054b06a162dcc993c5035a6b92347c06a3742d5a36",
+      "run_stdout": "{\"facts\":{\"samples/arp_dns_ping_dns.tcpdump\":{\"capsum\":645,\"format\":\"pcap\",\"linktype\":1,\"magic\":\"d4c3b2a1\",\"packets\":8,\"snaplen\":65535,\"ver\":[2,4]},\"samples/cacert_class3.der\":{\"format\":\"der\",\"seq_len\":1544,\"tag\":\"30\",\"total\":1548},\"samples/green_fire.jpg\":{\"format\":\"jpeg\",\"sof\":{\"comp\":4,\"h\":64,\"len\":20,\"marker\":\"c0\",\"prec\":8,\"w\":64}},\"samples/hotel_california.flac\":{\"format\":\"flac\",\"stream\":{\"bps\":16,\"ch\":2,\"rate\":44100,\"total\":2271716}},\"samples/mbr_linux_and_ext\":{\"format\":\"mbr\",\"parts\":[{\"boot\":0,\"size\":12578832,\"slot\":0,\"start\":63,\"type\":\"83\"},{\"boot\":0,\"size\":65545200,\"slot\":1,\"start\":12578895,\"type\":\"05\"}],\"sig\":\"55aa\"},\"samples/pyc_example_1.5.2_pyc.bin\":{\"format\":\"pyc\",\"magic\":20121,\"magic_hex\":\"4e99\"},\"samples/python.cpython-37.pyc.bin\":{\"format\":\"pyc\",\"magic\":3390,\"magic_hex\":\"0d3e\"},\"samples/small_text.tar\":{\"consumed\":2560,\"entries\":[[\"dummy.txt\",62,\"0\"],[\"subdir/\",0,\"5\"],[\"subdir/another.txt\",70,\"0\"]],\"format\":\"tar\",\"ustar\":true},\"samples/test.txt.gz\":{\"flags\":8,\"fname\":\"test.txt\",\"format\":\"gzip\",\"isize\":99,\"mtime\":1154175644,\"out_len\":99},\"samples/vim.lnk\":{\"clsid\":\"0114020000000000c000000000000046\",\"flags\":\"cb400000\",\"format\":\"lnk\",\"header\":\"4c000000\"}},\"files\":10,\"manifest\":{\"bytes\":50550,\"sha256\":\"8649f42dcd91ac1ec8b6a060fe493ffc3a2d9c11b4c06fd9b1d1cd512debf942\"},\"mode\":\"hachoir_formats\"}\n",
+      "software": {
+        "name": "mat-hachoir-samples",
+        "version": "3.3.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"94a27e619b2e3bc6\",\"files\":10,\"manifest16\":\"8649f42dcd91ac1e\",\"mode\":\"hachoir_formats\",\"ok\":true}\n"
     },
     "mat-iana-tzdata-2024b": {
       "artifact": "probe.pyc",
@@ -256,6 +352,22 @@
       ],
       "verify_stdout": "{\"bytes\":15990,\"cases\":38,\"files\":4,\"groups\":8,\"manifest\":\"31019aaedaffb70762be7994c21b41d6cb6234e4ba0bd350f2beb016e9ca0a95\",\"mode\":\"json_tests\",\"valid_false\":15,\"valid_true\":23}\n"
     },
+    "mat-lark-grammars": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "233747185add63f57ce40406795c9882fde3ad1e0eca1f8e495557b34283c460",
+      "input_sha256": "96ec6e5dc68e31df11b0e00a6a65eb97ed6d1e0fe6d9530316072ed4ba8c8021",
+      "run_stdout": "{\"facts\":{\"examples/csv.lark\":{\"bytes\":374,\"directives\":[\"import\"],\"lines\":14,\"rules\":4,\"terminals\":2},\"examples/json.lark\":{\"bytes\":437,\"directives\":[\"import\"],\"lines\":19,\"rules\":6,\"terminals\":0},\"examples/storage.lark\":{\"bytes\":303,\"directives\":[\"import\"],\"lines\":8,\"rules\":1,\"terminals\":0},\"examples/template_lark.lark\":{\"bytes\":1520,\"directives\":[\"ignore\",\"import\"],\"lines\":56,\"rules\":8,\"terminals\":8},\"examples/verilog.lark\":{\"bytes\":2571,\"directives\":[\"ignore\",\"import\"],\"lines\":135,\"rules\":39,\"terminals\":5},\"grammars/common.lark\":{\"bytes\":885,\"directives\":[],\"lines\":59,\"rules\":0,\"terminals\":27},\"grammars/lark.lark\":{\"bytes\":1541,\"directives\":[\"ignore\",\"import\"],\"lines\":62,\"rules\":17,\"terminals\":8},\"grammars/python.lark\":{\"bytes\":10641,\"directives\":[\"declare\",\"ignore\"],\"lines\":302,\"rules\":136,\"terminals\":17},\"grammars/unicode.lark\":{\"bytes\":96,\"directives\":[],\"lines\":7,\"rules\":0,\"terminals\":2}},\"files\":9,\"manifest\":{\"bytes\":18368,\"sha256\":\"3cbc1182f968880e8236cf3dd71c1cd9d6666b94ee4aff482bf23db3b40508a7\"},\"mode\":\"lark_grammars\"}\n",
+      "software": {
+        "name": "mat-lark-grammars",
+        "version": "1.3.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"4f2ece9093959909\",\"files\":9,\"manifest16\":\"3cbc1182f968880e\",\"mode\":\"lark_grammars\",\"ok\":true}\n"
+    },
     "mat-maxmind-test-databases": {
       "artifact": "probe.pyc",
       "artifact_sha256": "646b7d9a4a53d195c6424f98f0c18eae02cf0b11e524021baf535738ed0b8a24",
@@ -287,6 +399,22 @@
         "inspect_material.py"
       ],
       "verify_stdout": "{\"blocks\":147,\"bytes\":228633,\"decoded_bytes\":156391,\"files\":1,\"labels\":{\"CERTIFICATE\":147},\"manifest\":\"efe41ffa81060a6e3ab4a7dc4a3eab85c0ae7418fb3ef98282cb288015b4a59e\",\"mode\":\"pem\"}\n"
+    },
+    "mat-mutagen-audio": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "3e4f7f173f841c97372ab6b808240961d9e9ea88751397e9262852bac67634f2",
+      "input_sha256": "c054825c160e38dd41446c771c47557861732b006cf8db1e72f2da234e18587f",
+      "run_stdout": "{\"facts\":{\"audio/empty.ogg\":[\"ogg\",0,3,\"3bbfdbb6\",4068,[0,1,2]],\"audio/has-tags.m4a\":[\"m4a\",[24,\"mp42\",[\"mp42\",\"isom\"]],[\"ftyp\",\"mdat\",\"moov\"]],\"audio/id3v23_unsynch.id3\":[\"id3\",3,0,176,\"fffb900c\"],\"audio/no-tags.flac\":[\"flac\",44100,2,16,162496],\"audio/no-tags.m4a\":[\"m4a\",[24,\"mp42\",[\"mp42\",\"isom\"]],[\"ftyp\",\"mdat\",\"mdat\",\"moov\",\"free\"]],\"audio/no-tags.mp3\":[\"mp3\",\"fffb9064\"],\"audio/silence-44-s.flac\":[\"flac\",44100,2,16,162496],\"audio/silence-44-s.mp3\":[\"id3\",3,0,1304,\"fffb1064\"]},\"files\":8,\"manifest\":{\"bytes\":87138,\"sha256\":\"ea441e1f2486d32fe2dddbfc3b9d81631985e765767848b468df056f66177769\"},\"mode\":\"mutagen_audio\"}\n",
+      "software": {
+        "name": "mat-mutagen-audio",
+        "version": "1.47.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"c911b80ac0f9846d\",\"files\":8,\"manifest16\":\"ea441e1f2486d32f\",\"mode\":\"mutagen_audio\",\"ok\":true}\n"
     },
     "mat-nginx-config-templates": {
       "artifact": "probe.pyc",
@@ -352,6 +480,38 @@
       ],
       "verify_stdout": "{\"bytes\":30882,\"comments\":411,\"files\":8,\"lines\":839,\"manifest\":\"552c3cec7ee21d9df1f4fa36654484e43f6e59f1196995d71d5339f219a36b8d\",\"mode\":\"text\",\"nonempty\":755,\"semicolon_lines\":0}\n"
     },
+    "mat-piexif-exif": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "76cc66054b76631deb96c573b57a2e09609c3f61df611157ae8ad0a163643fec",
+      "input_sha256": "dd246d480a78fc660d87a4c5d4a5bf356faad89f8d18221008eb88a9319ad4aa",
+      "run_stdout": "{\"facts\":{\"images/01.jpg\":{\"count\":10,\"datetime\":\"\",\"endian\":\"MM\",\"exif\":true,\"exif_ptr\":185,\"ifd0\":8,\"make\":\"Make\",\"model\":\"XXX-XXX\",\"orient\":0},\"images/02.jpg\":{\"count\":11,\"datetime\":\"2011:01:31 01:48:29\",\"endian\":\"MM\",\"exif\":true,\"exif_ptr\":266,\"ifd0\":8,\"make\":\"CASIO COMPUTER CO.,LTD \",\"model\":\"QV-R51 \",\"orient\":1},\"images/noexif.jpg\":{\"noexif\":true},\"images/r_canon.jpg\":{\"count\":13,\"datetime\":\"2013:12:17 14:04:24\",\"endian\":\"II\",\"exif\":true,\"exif_ptr\":402,\"ifd0\":8,\"make\":\"Canon\",\"model\":\"Canon PowerShot G1 X Mark II\",\"orient\":1},\"images/r_sigma.jpg\":{\"count\":10,\"datetime\":\"2012:12:29 16:25:07\",\"endian\":\"II\",\"exif\":true,\"exif_ptr\":7834,\"ifd0\":8,\"make\":\"SIGMA\",\"model\":\"SIGMA DP3 Merrill\",\"orient\":1}},\"files\":5,\"manifest\":{\"bytes\":47842,\"sha256\":\"17bcf09d2acab1c8e265facf2a6d3a501727ff328f12674e3ff15e4e6a09863f\"},\"mode\":\"piexif_exif\"}\n",
+      "software": {
+        "name": "mat-piexif-exif",
+        "version": "1.1.3"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"798f56f12a3a5785\",\"files\":5,\"manifest16\":\"17bcf09d2acab1c8\",\"mode\":\"piexif_exif\",\"ok\":true}\n"
+    },
+    "mat-ply-basic": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "0ee4b64af3b1d324371ddb6b7f274a73973ed1d29592843be704515382487658",
+      "input_sha256": "4ca9a9455ccaf2a7a172208ac0ac9c7ba58ed94ebfe9214a6a011e19809bb621",
+      "run_stdout": "{\"facts\":{\"basic/dim.bas\":{\"bytes\":224,\"kw\":[3,1,4,4,0,0,0,0,1,0,0,1],\"lines\":14,\"maxline\":999,\"numbered\":14},\"basic/func.bas\":{\"bytes\":73,\"kw\":[1,0,1,1,0,0,0,0,0,0,0,1],\"lines\":5,\"maxline\":50,\"numbered\":5},\"basic/gcd.bas\":{\"bytes\":359,\"kw\":[2,9,0,0,2,2,1,0,0,1,3,1],\"lines\":22,\"maxline\":999,\"numbered\":22},\"basic/gosub.bas\":{\"bytes\":216,\"kw\":[2,6,0,0,1,2,0,0,0,0,0,1],\"lines\":13,\"maxline\":999,\"numbered\":13},\"basic/hello.bas\":{\"bytes\":57,\"kw\":[1,0,0,0,0,0,0,0,0,0,0,1],\"lines\":4,\"maxline\":99,\"numbered\":3},\"basic/linear.bas\":{\"bytes\":420,\"kw\":[2,3,0,0,1,0,1,0,0,2,3,1],\"lines\":17,\"maxline\":90,\"numbered\":17},\"basic/maxsin.bas\":{\"bytes\":217,\"kw\":[2,3,1,1,1,0,1,0,0,1,1,1],\"lines\":12,\"maxline\":110,\"numbered\":12},\"basic/powers.bas\":{\"bytes\":268,\"kw\":[8,0,3,2,0,0,0,0,0,0,0,1],\"lines\":13,\"maxline\":80,\"numbered\":13},\"basic/rand.bas\":{\"bytes\":60,\"kw\":[1,0,1,1,0,0,0,0,0,0,0,1],\"lines\":4,\"maxline\":40,\"numbered\":4},\"basic/sales.bas\":{\"bytes\":375,\"kw\":[1,2,6,5,0,0,0,0,0,2,4,1],\"lines\":20,\"maxline\":300,\"numbered\":20},\"basic/sears.bas\":{\"bytes\":481,\"kw\":[2,7,0,0,1,0,1,0,0,0,0,1],\"lines\":18,\"maxline\":999,\"numbered\":18},\"basic/sqrt1.bas\":{\"bytes\":78,\"kw\":[1,2,0,0,0,0,1,0,0,0,0,1],\"lines\":5,\"maxline\":50,\"numbered\":5},\"basic/sqrt2.bas\":{\"bytes\":56,\"kw\":[1,0,1,1,0,0,0,0,0,0,0,1],\"lines\":4,\"maxline\":40,\"numbered\":4}},\"files\":13,\"manifest\":{\"bytes\":2884,\"sha256\":\"778d2f4a3e3e4dcc8f40893786877da5c36fe44c6630f66c07d8fc40b727e78d\"},\"mode\":\"ply_basic_programs\"}\n",
+      "software": {
+        "name": "mat-ply-basic",
+        "version": "3.11"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"24aa1cec3335cf70\",\"files\":13,\"manifest16\":\"778d2f4a3e3e4dcc\",\"mode\":\"ply_basic_programs\",\"ok\":true}\n"
+    },
     "mat-psl-conformance-tests": {
       "artifact": "probe.pyc",
       "artifact_sha256": "1dbaf7d3de7acb5a7552df35ba524a87cb3edf0e073e6ee96aabda8f611a22dc",
@@ -367,6 +527,54 @@
         "inspect_material.py"
       ],
       "verify_stdout": "{\"bytes\":6628,\"files\":2,\"manifest\":\"0afe7b3ea80ce83f9fa508887924986c0cfe89eaa3f3bafad715025295b5d335\",\"mode\":\"psl\",\"rules\":{\"test_psl.txt\":78,\"tests.txt\":78},\"total_rules\":156}\n"
+    },
+    "mat-puremagic-samples": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "945df0663d2604ee9d72e653dec6f218c65ae03f767c8f3ef69c21b5328ab38d",
+      "input_sha256": "7ba3cd18a516af98f53b6a426ba43fb9007dbc8d0d70e593c1ac632a5b1d0530",
+      "run_stdout": "{\"facts\":{\"samples/archive/test.7z\":\"7z\",\"samples/archive/test.bz2\":\"bz2\",\"samples/archive/test.gz\":\"gz\",\"samples/archive/test.pcapng\":\"pcapng\",\"samples/archive/test.rar\":\"rar\",\"samples/archive/test.xz\":\"xz\",\"samples/archive/test.zip\":\"zip\",\"samples/audio/test.mp3\":\"mp3\",\"samples/audio/test.wav\":\"wav\",\"samples/images/test.bmp\":\"bmp\",\"samples/images/test.gif\":\"gif\",\"samples/images/test.png\":\"png\",\"samples/images/test.tif\":\"tif\",\"samples/images/test.webp\":\"webp\",\"samples/media/test.swf\":\"swf\",\"samples/office/test.docx\":\"docx\",\"samples/video/test.mp4\":\"mp4\"},\"files\":17,\"manifest\":{\"bytes\":108208,\"sha256\":\"3277bd96ff760a2390b24fae1b4b0744877b0e3a07bc2ce9fc1d161816b0b0c3\"},\"mode\":\"puremagic_signatures\"}\n",
+      "software": {
+        "name": "mat-puremagic-samples",
+        "version": "1.28"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"1ed83869c313d590\",\"files\":17,\"manifest16\":\"3277bd96ff760a23\",\"mode\":\"puremagic_signatures\",\"ok\":true}\n"
+    },
+    "mat-pypdf-fixtures": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "28989d2be8aeb4849ee90b287ecffc8fc523671b79be0316774f8523ce34e26a",
+      "input_sha256": "5bc34f7ad60f8b9966eb33e06752a3b0805d7256bb6614785df595645399840f",
+      "run_stdout": "{\"facts\":{\"pdfs/AutoCad_Simple.pdf\":{\"encrypt\":0,\"hdr\":\"1.6\",\"info\":1,\"len\":3015,\"mediabox\":1,\"objs\":10,\"objstm\":0,\"pages\":1,\"title\":1,\"trailer\":1,\"xref\":0},\"pdfs/Sample_Td-matrix.pdf\":{\"encrypt\":0,\"hdr\":\"1.4\",\"info\":1,\"len\":1304,\"mediabox\":1,\"objs\":6,\"objstm\":0,\"pages\":1,\"title\":0,\"trailer\":1,\"xref\":0},\"pdfs/box.pdf\":{\"encrypt\":0,\"hdr\":\"1.5\",\"info\":1,\"len\":5395,\"mediabox\":1,\"objs\":14,\"objstm\":0,\"pages\":1,\"title\":0,\"trailer\":1,\"xref\":0},\"pdfs/issue-297.pdf\":{\"encrypt\":0,\"hdr\":\"1.1\",\"info\":0,\"len\":958,\"mediabox\":1,\"objs\":7,\"objstm\":0,\"pages\":1,\"title\":0,\"trailer\":1,\"xref\":0},\"pdfs/metadata.pdf\":{\"encrypt\":0,\"hdr\":\"1.5\",\"info\":1,\"len\":13294,\"mediabox\":0,\"objs\":6,\"objstm\":1,\"pages\":0,\"title\":1,\"trailer\":0,\"xref\":1},\"pdfs/reportlab-inline-image.pdf\":{\"encrypt\":0,\"hdr\":\"1.3\",\"info\":1,\"len\":1537,\"mediabox\":1,\"objs\":7,\"objstm\":0,\"pages\":1,\"title\":1,\"trailer\":1,\"xref\":0},\"pdfs/toy.pdf\":{\"encrypt\":0,\"hdr\":\"1.4\",\"info\":0,\"len\":1113,\"mediabox\":1,\"objs\":7,\"objstm\":0,\"pages\":1,\"title\":0,\"trailer\":1,\"xref\":0}},\"files\":7,\"manifest\":{\"bytes\":26616,\"sha256\":\"b50c0535f7c7798ef59b7133bf102699089f83c0d24a96ff976965df1d8ce984\"},\"mode\":\"pypdf_documents\"}\n",
+      "software": {
+        "name": "mat-pypdf-fixtures",
+        "version": "5.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"f3f808a91e699463\",\"files\":7,\"manifest16\":\"b50c0535f7c7798e\",\"mode\":\"pypdf_documents\",\"ok\":true}\n"
+    },
+    "mat-pywasm-bytecode": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "9a55e22225fef1d1242d92080c5d178ec157e863af04f634093d2d3c8c7539d9",
+      "input_sha256": "d412b05ff73a7c4369efc41503ecdc66d7cc986b20c19ccfd71e22980be195f8",
+      "run_stdout": "{\"facts\":{\"examples/fibonacci/fibonacci.wasm\":{\"codes\":1,\"exports\":[[\"memory\",2,0],[\"fibonacci\",0,0],[\"__data_end\",3,1],[\"__heap_base\",3,2]],\"funcs\":1,\"magic\":\"0061736d\",\"sections\":[[1,6],[3,2],[4,5],[5,3],[6,25],[7,49],[10,60],[0,56],[0,77],[0,148]],\"types\":1,\"version\":1},\"examples/fibonacci/fibonacci.wat\":{\"bytes\":1000,\"exports\":[\"memory\",\"fibonacci\",\"__data_end\",\"__heap_base\"],\"funcs\":3,\"lines\":42},\"examples/fibonacci_env/fibonacci_env.wasm\":{\"codes\":1,\"exports\":[[\"memory\",2,0],[\"fibonacci\",0,1],[\"__data_end\",3,1],[\"__heap_base\",3,2]],\"funcs\":1,\"magic\":\"0061736d\",\"sections\":[[1,6],[2,22],[3,2],[4,5],[5,3],[6,25],[7,49],[10,12],[0,76],[0,77],[0,148]],\"types\":1,\"version\":1},\"examples/fibonacci_env/fibonacci_env.wat\":{\"bytes\":568,\"exports\":[\"memory\",\"fibonacci\",\"__data_end\",\"__heap_base\"],\"funcs\":4,\"lines\":15},\"examples/pi/pi.wasm\":{\"codes\":2,\"exports\":[[\"memory\",2,0],[\"pi\",0,0],[\"__data_end\",3,1],[\"__heap_base\",3,2]],\"funcs\":2,\"magic\":\"0061736d\",\"sections\":[[1,12],[3,3],[4,5],[5,3],[6,25],[7,42],[10,300],[0,53],[0,77],[0,148]],\"types\":2,\"version\":1},\"examples/pi/pi.wat\":{\"bytes\":2815,\"exports\":[\"memory\",\"pi\",\"__data_end\",\"__heap_base\"],\"funcs\":5,\"lines\":133}},\"files\":6,\"manifest\":{\"bytes\":5997,\"sha256\":\"60e4c4f6beeb9840436e359b87d40f744555626745d985952325aec81fbd7abd\"},\"mode\":\"pywasm_modules\"}\n",
+      "software": {
+        "name": "mat-pywasm-bytecode",
+        "version": "2.2.3"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"78cacd2cc1959705\",\"files\":6,\"manifest16\":\"60e4c4f6beeb9840\",\"mode\":\"pywasm_modules\",\"ok\":true}\n"
     },
     "mat-redis-config-acl": {
       "artifact": "probe.pyc",
@@ -528,6 +736,38 @@
       ],
       "verify_stdout": "{\"bytes\":184280,\"comments\":346,\"field_cells\":4386,\"files\":1,\"lines\":3033,\"manifest\":\"5bc2c4f1848d2b68ff57e5f440ce309e4a0320c72931cce3b7ceaeb8d25d7354\",\"mode\":\"unicode\",\"records\":2193}\n"
     },
+    "mat-urllib3-certs": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "2b8fe3678093eb42d0c0533f45ee1fe36f91b894bcc3ade844f580b6472ec0db",
+      "input_sha256": "db05e0c5966ba1a70c28bc19d594969ba3b3444147bbf4ed4b6c732717b8fefc",
+      "run_stdout": "{\"facts\":{\"certs/cacert.key\":{\"bits\":2048,\"der_len\":1192,\"e\":65537,\"kind\":\"rsa_key\",\"label\":\"RSA PRIVATE KEY\",\"pem_len\":1679,\"sha16\":\"d55e9d9b688c5833\"},\"certs/duplicate_san.pem\":{\"der_len\":886,\"issuer_cn\":\"cryptography.io\",\"kind\":\"cert\",\"label\":\"CERTIFICATE\",\"pem_len\":1257,\"sans\":[\"DNS:cryptography.io\",\"DNS:cryptography.io\"],\"sha16\":\"62b08a72a9d82df1\",\"subject_cn\":\"cryptography.io\"},\"certs/server.key\":{\"bits\":2048,\"der_len\":1193,\"e\":65537,\"kind\":\"rsa_key\",\"label\":\"RSA PRIVATE KEY\",\"pem_len\":1679,\"sha16\":\"2913d00ead4111eb\"}},\"files\":3,\"manifest\":{\"bytes\":4615,\"sha256\":\"c3a9948735f54d428c844fbc4fa186a537cc2e9d8ba3b3ecc15ec7ad2c207d91\"},\"mode\":\"urllib3_certs\"}\n",
+      "software": {
+        "name": "mat-urllib3-certs",
+        "version": "2.2.3"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"9e555fae0c7e47cb\",\"files\":3,\"manifest16\":\"c3a9948735f54d42\",\"mode\":\"urllib3_certs\",\"ok\":true}\n"
+    },
+    "mat-werkzeug-multipart": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "dc3fa43de42ffc31f852cbd5dc1a1a660c169e9cb02ebf3f32b81d0857ac7273",
+      "input_sha256": "76152962e342c109576f74c207d33cbd18bdd0f7d6d181263adc5bc2b558b39d",
+      "run_stdout": "{\"facts\":{\"firefox3-2png1txt\":{\"boundary_len\":57,\"count\":3,\"parts\":[[\"file1\",\"anchor.png\",\"image/png\",523],[\"file2\",\"application_edit.png\",\"image/png\",703],[\"text\",\"\",\"\",12]],\"text_match\":true},\"firefox3-2pnglongtext\":{\"boundary_len\":56,\"count\":3,\"parts\":[[\"file1\",\"accept.png\",\"image/png\",781],[\"file2\",\"add.png\",\"image/png\",733],[\"text\",\"\",\"\",44]],\"text_match\":true},\"ie6-2png1txt\":{\"boundary_len\":40,\"count\":3,\"parts\":[[\"file1\",\"file1.png\",\"image/x-png\",523],[\"file2\",\"file2.png\",\"image/x-png\",703],[\"text\",\"\",\"\",13]],\"text_match\":true},\"opera8-2png1txt\":{\"boundary_len\":32,\"count\":3,\"parts\":[[\"file1\",\"arrow_branch.png\",\"image/png\",582],[\"file2\",\"award_star_bronze_1.png\",\"image/png\",733],[\"text\",\"\",\"\",15]],\"text_match\":true},\"webkit3-2png1txt\":{\"boundary_len\":38,\"count\":3,\"parts\":[[\"file1\",\"gtk-apply.png\",\"image/png\",1002],[\"file2\",\"gtk-no.png\",\"image/png\",952],[\"text\",\"\",\"\",36]],\"text_match\":true}},\"files\":10,\"manifest\":{\"bytes\":9716,\"sha256\":\"f7c33b8e99b98292f9686af3aa33df6506cc9634d520adca1b1e6cefc56320ab\"},\"mode\":\"werkzeug_multipart\"}\n",
+      "software": {
+        "name": "mat-werkzeug-multipart",
+        "version": "3.0.6"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"facts16\":\"fa62de2503823912\",\"files\":10,\"manifest16\":\"f7c33b8e99b98292\",\"mode\":\"werkzeug_multipart\",\"ok\":true}\n"
+    },
     "mat-wireshark-classic-pcap": {
       "artifact": "probe.pyc",
       "artifact_sha256": "d231faabad43e3648793e5de7a1454e9fa99720844589185314544922685b47a",
@@ -688,6 +928,86 @@
       ],
       "verify_stdout": "{\"address\": \"bc1qqqqsyqcyq5rqwzqfpg9scrgwpugpzysn4v0345\", \"program_hex\": \"000102030405060708090a0b0c0d0e0f10111213\", \"version\": 0}\n"
     },
+    "sw-bencodepy-0.9.5": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "621fa966cfceeb3907f8e7169e9a7bf2cdd8149f13be8040947d22020f4ac1e8",
+      "input_sha256": "e260f73429d3fdc49b4d1efaa940783d0dc37d7a1179bf9ecb7091fc58aecbe5",
+      "run_stdout": "{\"bar\":\"spam\",\"enc_hex\":\"64313a61693165313a62323a787965\",\"foo\":42,\"integer\":-7,\"list\":[1,2],\"string\":\"hi\",\"top_keys\":[\"bar\",\"foo\",\"integer\",\"list\",\"string\"]}\n",
+      "software": {
+        "name": "bencodepy",
+        "version": "0.9.5"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"enc_hex\":\"64313a61693165313a62323a787965\",\"ok\":true,\"top_keys\":[\"bar\",\"foo\",\"integer\",\"list\",\"string\"]}\n"
+    },
+    "sw-bitstruct-8.19.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "6b73ce034a0708ac186cd9caed5e1268e7792f56ec927178e5f31b2ebc1bcacf",
+      "input_sha256": "411093d35966ffeae5b2ba34612341022b9ea06f0bb0b839f1adaecda17482c3",
+      "run_stdout": "{\"bit_len\":16,\"packed_hex\":\"a3ff\",\"unpacked\":[10,3,255]}\n",
+      "software": {
+        "name": "bitstruct",
+        "version": "8.19.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"ok\":true,\"packed_hex\":\"a3ff\",\"unpacked\":[10,3,255]}\n"
+    },
+    "sw-cbor-1.0.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "ffaeaac51137f66d08d8d9c7a636e6ef02ef4c82ec3e1911bed2a66d33baf9d4",
+      "input_sha256": "fb6753f45630926e7e421ff3b8607eb3110721ecb72b68c652ad1d9fb8f12130",
+      "run_stdout": "{\"decoded\":{\"a\":1,\"b\":[2,3],\"s\":\"hi\"},\"encoded_hex\":\"a361610161628202036173626869\",\"same\":true}\n",
+      "software": {
+        "name": "cbor",
+        "version": "1.0.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"bytes\":14,\"encoded_hex\":\"a361610161628202036173626869\",\"ok\":true}\n"
+    },
+    "sw-chevron-0.14.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "339a928754b617a263c23a0c72571d3d7314dc5b140f08842a466f7da060f682",
+      "input_sha256": "0ba3269f0d8a9448cd6a54f6e3c67def54ef898e804c6647140ca0f61003bed6",
+      "run_stdout": "{\"length\":22,\"rendered\":\"Hi A&amp;B! <x><y>none\"}\n",
+      "software": {
+        "name": "chevron",
+        "version": "0.14.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"length\":22,\"ok\":true,\"rendered\":\"Hi A&amp;B! <x><y>none\"}\n"
+    },
+    "sw-construct-2.10.70": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "bb9aa5f43ebdde1a4c80546a3026baa91d645d6354265cbaad5f0fabd50f978e",
+      "input_sha256": "a07075fa6e312947415866e83b29ea5882c3b0798f2a527688db20faef0d4fa5",
+      "run_stdout": "{\"built_hex\":\"aa00027879\",\"in_len\":6,\"length\":3,\"magic\":170,\"payload\":\"abc\"}\n",
+      "software": {
+        "name": "construct",
+        "version": "2.10.70"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"built_hex\":\"aa00027879\",\"length\":3,\"magic\":170,\"ok\":true}\n"
+    },
     "sw-crcmod-1.7": {
       "artifact": "app.pyc",
       "artifact_sha256": "b4b44d36dbdeec11fd1a344fcacb7efac6d08c9a5ba38634513176f0c80da685",
@@ -703,6 +1023,54 @@
         "harness.py"
       ],
       "verify_stdout": "{\"crc16\": \"bb3d\", \"crc32\": \"cbf43926\", \"crc32_object\": \"cbf43926\"}\n"
+    },
+    "sw-dbfread-2.0.7": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "b1d5d8472ecb91230e66a2b34a0729b2cc981bd062af068a5799deafcbcef8de",
+      "input_sha256": "8b2842d8a46c22ec2724ffc03a244bb6c11e074c12caa48b6b36f4ae0ae619c5",
+      "run_stdout": "{\"active\":2,\"date\":\"2014-08-02\",\"dbversion\":3,\"deleted\":[{\"BIRTHDATE\":\"1979-12-22\",\"NAME\":\"Deleted Guy\"}],\"encoding\":\"ascii\",\"fields\":[[\"NAME\",\"C\",16,0],[\"BIRTHDATE\",\"D\",8,0]],\"headerlen\":97,\"numrecords\":3,\"recordlen\":25,\"records\":[{\"BIRTHDATE\":\"1987-03-01\",\"NAME\":\"Alice\"},{\"BIRTHDATE\":\"1980-11-12\",\"NAME\":\"Bob\"}]}\n",
+      "software": {
+        "name": "dbfread",
+        "version": "2.0.7"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"active\":2,\"deleted\":1,\"fields\":2,\"numrecords\":3,\"ok\":true}\n"
+    },
+    "sw-esprima-4.0.1": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "604767d2329e343c41f296c43211a1800f5bda1a1671215c92b31cb0e7345a31",
+      "input_sha256": "35fced2922a079ef2896f6a1b53b144ca377b0e245034bfab252173c5b784575",
+      "run_stdout": "{\"body_types\":[\"FunctionDeclaration\",\"VariableDeclaration\"],\"fn_name\":\"add\",\"init_args\":[2,3],\"init_callee\":\"add\",\"init_type\":\"CallExpression\",\"params\":[\"a\",\"b\"],\"return_arg_type\":\"BinaryExpression\",\"return_left\":\"a\",\"return_op\":\"+\",\"return_right\":\"b\",\"return_type\":\"ReturnStatement\",\"var_kind\":\"var\",\"var_name\":\"total\"}\n",
+      "software": {
+        "name": "esprima",
+        "version": "4.0.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"fn_name\":\"add\",\"init_args\":[2,3],\"ok\":true,\"params\":[\"a\",\"b\"],\"var_name\":\"total\"}\n"
+    },
+    "sw-exifread-3.0.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "7f207b9aa8e185e2f601b49935d3fff721038436a2a33be67a2759354ad48ffa",
+      "input_sha256": "5492132e1ffedb0bd063a59f96889369507a03d841358602d78b53b23a0efd50",
+      "run_stdout": "{\"raw_hex\":\"49492a000800000005000001030001000000800200000101030001000000e00100000f010200060000004a0000001001020007000000500000003201020014000000570000000000000043616e6f6e004d6f64656c5800323032343a30313a30322030333a30343a303500\",\"tag_count\":5,\"tags\":{\"Image DateTime\":\"2024:01:02 03:04:05\",\"Image ImageLength\":\"480\",\"Image ImageWidth\":\"640\",\"Image Make\":\"Canon\",\"Image Model\":\"ModelX\"}}\n",
+      "software": {
+        "name": "exifread",
+        "version": "3.0.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"datetime\":\"2024:01:02 03:04:05\",\"height\":\"480\",\"make\":\"Canon\",\"ok\":true,\"tag_count\":5,\"width\":\"640\"}\n"
     },
     "sw-filetype-1.2.0": {
       "artifact": "app.pyc",
@@ -720,6 +1088,86 @@
       ],
       "verify_stdout": "{\"elf\": {\"extension\": \"elf\", \"mime\": \"application/x-executable\"}, \"gif\": {\"extension\": \"gif\", \"mime\": \"image/gif\"}, \"pdf\": {\"extension\": \"pdf\", \"mime\": \"application/pdf\"}, \"png\": {\"extension\": \"png\", \"mime\": \"image/png\"}, \"zip\": {\"extension\": \"zip\", \"mime\": \"application/zip\"}}\n"
     },
+    "sw-h11-0.16.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "6d14cee198b76f96a3f2e004763c77b562c2e950571d1ffe3fcf4c4f2703c0a8",
+      "input_sha256": "1b616555f434178d31866ae59deb2c96e0f18bc638831379533820203cb88848",
+      "run_stdout": "{\"event_types\":[\"Request\",\"EndOfMessage\"],\"header_names\":[\"host\",\"connection\"],\"header_values\":[\"example.com\",\"close\"],\"method\":\"GET\",\"response_wire\":\"HTTP/1.1 200 \\r\\nContent-Type: text/plain\\r\\nContent-Length: 5\\r\\nConnection: close\\r\\n\\r\\nhello\",\"target\":\"/widgets?x=1\"}\n",
+      "software": {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"method\":\"GET\",\"ok\":true,\"target\":\"/widgets?x=1\",\"wire_len\":86}\n"
+    },
+    "sw-hpack-4.1.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "3164a060aea0d1954c4287bd449fa632b0aa18d7d9da298f0e0ffeff56620a42",
+      "input_sha256": "9dbed48c1a3f8d4f5a6c64e6a593198feadca5b7972c1ae581ca3618acf2a521",
+      "run_stdout": "{\"block_len\":28,\"count\":3,\"headers\":[[\":method\",\"GET\"],[\":scheme\",\"http\"],[\"custom-key\",\"custom-header\"]]}\n",
+      "software": {
+        "name": "hpack",
+        "version": "4.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"count\":3,\"headers\":[[\":method\",\"GET\"],[\":scheme\",\"http\"],[\"custom-key\",\"custom-header\"]],\"ok\":true}\n"
+    },
+    "sw-htmlmin-0.1.12": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "86f7d7d9fa2180bdb0747202e9086b79a98918436e8079ebc20a58cee97e6938",
+      "input_sha256": "6221f7a5ad3a716246bf45ca27a8ce620e615fd997c569470b4741d48b247d5c",
+      "run_stdout": "{\"in_len\":92,\"out_html\":\"<html> <body> <div class=x id=y> Hello world </div> </body></html>\",\"out_len\":66}\n",
+      "software": {
+        "name": "htmlmin",
+        "version": "0.1.12"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"events\":7,\"in_len\":92,\"ok\":true,\"out_len\":66}\n"
+    },
+    "sw-idna-3.10": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "678fe8597686b7bed755b5a3201732c96c06fb53c7bfb377098b64ea9827df4e",
+      "input_sha256": "0b9b09c6543bb4beceaf5247c6ecb10b89bb6cd6b77e1d84ba1a2b96f18a35ea",
+      "run_stdout": "{\"decoded\":\"m\\u00fcnchen.example\",\"encoded\":\"xn--mnchen-3ya.example\",\"error\":\"IDNAError\"}\n",
+      "software": {
+        "name": "idna",
+        "version": "3.10"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"decoded\":\"m\\u00fcnchen.example\",\"encoded\":\"xn--mnchen-3ya.example\",\"error\":\"IDNAError\",\"ok\":true}\n"
+    },
+    "sw-intelhex-2.3.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "ad9227181c90d4a8a6f278eb2a4e8938211875ff5bbb833b2900958ca261e1d4",
+      "input_sha256": "6836a5dedc5da4cb7360850c9956153d95298200670b2274d90078d06b0b6575",
+      "run_stdout": "{\"byte0\":1,\"byte7\":8,\"byte_count\":8,\"data_hex\":\"0102030405060708\",\"maxaddr\":7,\"minaddr\":0,\"segments\":[[0,8]]}\n",
+      "software": {
+        "name": "intelhex",
+        "version": "2.3.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"byte_count\":8,\"data_hex\":\"0102030405060708\",\"ok\":true}\n"
+    },
     "sw-itsdangerous-2.2.0": {
       "artifact": "app.pyc",
       "artifact_sha256": "fb7f11a6eb7983fa135b2d3200efce0edac5243a5e5ad5d6cf7c3d28981c0937",
@@ -735,6 +1183,54 @@
         "harness.py"
       ],
       "verify_stdout": "{\"n\": 3, \"token\": \"eyJ1c2VyIjoiYWxpY2UiLCJuIjozfQ.OlPCythRb0te_Z6GFGZIQql8h0M\", \"user\": \"alice\"}\n"
+    },
+    "sw-kaitaistruct-0.11": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "76f82375e82ec99c55c5b14714f86e5e9255e3de114edd715c201c8ddb7aa255",
+      "input_sha256": "12c27202d80010311b8a3b73b6ddb17c453183c8803717275357ab97be9f6e25",
+      "run_stdout": "{\"body\":\"xyz\",\"count\":3,\"in_len\":9,\"magic_hex\":\"4b41\",\"tag\":7,\"tail\":255}\n",
+      "software": {
+        "name": "kaitaistruct",
+        "version": "0.11"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"body\":\"xyz\",\"count\":3,\"magic_hex\":\"4b41\",\"ok\":true}\n"
+    },
+    "sw-macholib-1.16.4": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "ca9092a6331b7776b37c05b5db56f16d942e3cb7dde8bdab7616b0e02276ecb7",
+      "input_sha256": "3f2f33d57299135163b98df8a1cda66d56e13030e90bcc744e3156819ddf0e8d",
+      "run_stdout": "{\"cmd\":27,\"cmdsize\":24,\"cputype\":16777228,\"data_len\":0,\"endian\":\">\",\"filetype\":2,\"filetype_name\":\"execute\",\"header_count\":1,\"magic\":4277009103,\"ncmds\":1,\"raw_hex\":\"feedfacf0100000c0000000000000002000000010000001800000000000000000000001b000000186894c0aec8b74e0ba52930bbeba3703b\",\"sizeofcmds\":24,\"uuid\":\"6894c0aec8b74e0ba52930bbeba3703b\"}\n",
+      "software": {
+        "name": "macholib",
+        "version": "1.16.4"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"cputype\":16777228,\"magic\":4277009103,\"ok\":true,\"size\":56,\"uuid\":\"6894c0aec8b74e0ba52930bbeba3703b\"}\n"
+    },
+    "sw-pdfrw-0.4": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "3363a6d5a9480c6ed36c95306f4e3601429fb51f35a7372f82b9c599f1435f90",
+      "input_sha256": "37253251120aec337dde594788f7fd5553e4c6475245ff98db4bb3d873ebefb2",
+      "run_stdout": "{\"contents\":\"\",\"file_len\":527,\"mediabox\":[\"0\",\"0\",\"200\",\"100\"],\"pages\":1,\"pdf_hex\":\"255044462d312e340a312030206f626a0a3c3c202f54797065202f436174616c6f67202f5061676573203220302052203e3e0a656e646f626a0a322030206f626a0a3c3c202f54797065202f5061676573202f4b696473205b33203020525d202f436f756e742031203e3e0a656e646f626a0a332030206f626a0a3c3c202f54797065202f50616765202f506172656e74203220302052202f4d65646961426f78205b30203020323030203130305d202f436f6e74656e7473203420302052202f5265736f7572636573203c3c203e3e203e3e0a656e646f626a0a342030206f626a0a3c3c202f4c656e6774682030203e3e0a73747265616d0a0a656e6473747265616d0a656e646f626a0a352030206f626a0a3c3c202f5469746c65202850726f62652050444629202f50726f6475636572202870646672772d636865636b29203e3e0a656e646f626a0a787265660a3020360a303030303030303030302036353533352066200a30303030303030303039203030303030206e200a30303030303030303538203030303030206e200a30303030303030313135203030303030206e200a30303030303030323139203030303030206e200a30303030303030323638203030303030206e200a747261696c65720a3c3c202f53697a652036202f526f6f74203120302052202f496e666f203520302052203e3e0a7374617274787265660a3333320a2525454f460a\",\"producer\":\"(pdfrw-check)\",\"size\":\"6\",\"title\":\"(Probe PDF)\",\"trailer_keys\":[\"/Info\",\"/Root\",\"/Size\"]}\n",
+      "software": {
+        "name": "pdfrw",
+        "version": "0.4"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"contents_len\":0,\"file_len\":527,\"ok\":true,\"pages\":1,\"size\":\"6\",\"xref_ok\":true}\n"
     },
     "sw-pefile-2024.8.26": {
       "artifact": "app.pyc",
@@ -752,6 +1248,38 @@
       ],
       "verify_stdout": "{\"entry_point\": \"0x1000\", \"image_base\": \"0x400000\", \"machine\": \"0x14c\", \"sections\": [[\".text\", \"0x1000\", 512]], \"subsystem\": 3}\n"
     },
+    "sw-ply-3.11": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "9112330b2862493ba32047344313db6d0a2ef2c95e1e6f173789b00905dfa7d6",
+      "input_sha256": "dcf64c0726b3ecf2365443a7d396d5715ab7d1cc57dc81996fc47e18667a35d7",
+      "run_stdout": "{\"count\":9,\"tokens\":[[\"NUMBER\",\"12\"],[\"PLUS\",\"+\"],[\"IDENT\",\"abc\"],[\"TIMES\",\"*\"],[\"NUMBER\",\"7\"],[\"PLUS\",\"+\"],[\"LPAREN\",\"(\"],[\"NUMBER\",\"3\"],[\"RPAREN\",\")\"]]}\n",
+      "software": {
+        "name": "ply",
+        "version": "3.11"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"count\":9,\"ok\":true,\"types\":\"NUMBER,PLUS,IDENT,TIMES,NUMBER,PLUS,LPAREN,NUMBER,RPAREN\"}\n"
+    },
+    "sw-puremagic-1.28": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "87884013692257e629abe38405788c399e6cc9c4933fe320bb84ea265a5ad16b",
+      "input_sha256": "bfcf325aea845f1dfc425da3e0d09d1884606308b03d88506a76143f7305d80f",
+      "run_stdout": "{\"count\":17,\"exts\":[\".png\",\".gif\",\".webp\",\".bmp\",\".tif\",\".gz\",\".bz2\",\".xz\",\".zip\",\".7z\",\".rar\",\".mp3\",\".wav\",\".docx\",\".mp4\",\".swf\",\".pcapng\"]}\n",
+      "software": {
+        "name": "puremagic",
+        "version": "1.28"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"count\":17,\"exts\":\".png.gif.webp.bmp.tif.gz.bz2.xz.zip.7z.rar.mp3.wav.docx.mp4.swf.pcapng\",\"ok\":true}\n"
+    },
     "sw-pyaes-1.6.1": {
       "artifact": "app.pyc",
       "artifact_sha256": "d4ad3204d34796f467c0962ea902cec702e4b36f892d34e60822dbef115c4dfe",
@@ -767,6 +1295,22 @@
         "harness.py"
       ],
       "verify_stdout": "{\"ciphertext\": \"ff14dbe405cc0ee24d0de41289f0fc98\", \"match\": true, \"plaintext\": \"0123456789abcdef\"}\n"
+    },
+    "sw-pycipher-0.5.2": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "1c83199f4a23297984cd415a889089069acad38de878ebcca15ed243256d8b71",
+      "input_sha256": "f016300aaeeab06055f517a5df9bb1196f77cc540d9a61580f1da9287e5d98a2",
+      "run_stdout": "{\"affine\":\"RCLLAOAPLX\",\"atbash\":\"SVOOLDLIOW\",\"caesar\":\"KHOORZRUOG\",\"playfair\":\"QYQUDERVAQQW\",\"railfence\":\"WECRLTEERDSOEEFEAOCAIVDEN\",\"vigenere\":\"FHKTKPIVDTEB\"}\n",
+      "software": {
+        "name": "pycipher",
+        "version": "0.5.2"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"affine\":\"RCLLAOAPLX\",\"atbash\":\"SVOOLDLIOW\",\"caesar\":\"KHOORZRUOG\",\"ok\":true,\"playfair\":\"QYQUDERVAQQW\",\"railfence\":\"WECRLTEERDSOEEFEAOCAIVDEN\",\"vigenere\":\"FHKTKPIVDTEB\"}\n"
     },
     "sw-pycodestyle-2.14.0": {
       "artifact": "app.pyc",
@@ -799,6 +1343,22 @@
         "harness.py"
       ],
       "verify_stdout": "{\"count\": 2, \"functions\": [\"add\", \"mul\"]}\n"
+    },
+    "sw-pydes-2.0.1": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "f9a14f0b12470b93678f0a72a58ab3bd2a4769fadb1670f5244061cfb27b5e3f",
+      "input_sha256": "69c60f5a73c8da24b815a6d394035649979587245255dd4a1b4c8fe1501d17ce",
+      "run_stdout": "{\"block_len\":8,\"cipher_hex\":\"8bb47a0cf0a9626d\",\"plain_hex\":\"3031323334353637\",\"roundtrip\":true}\n",
+      "software": {
+        "name": "pydes",
+        "version": "2.0.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"block_len\":8,\"cipher_hex\":\"8bb47a0cf0a9626d\",\"ok\":true}\n"
     },
     "sw-pyjwt-2.10.1": {
       "artifact": "app.pyc",
@@ -912,6 +1472,22 @@
       ],
       "verify_stdout": "{\"fragment\": \"frag\", \"host\": \"example.com\", \"path\": \"/a/c\", \"port\": \"443\", \"query\": \"x=1\", \"scheme\": \"https\", \"valid\": true}\n"
     },
+    "sw-rsa-4.9": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "cd940767a56e8be577b7d3f1d3b2d203d27c7f0122ae140fb1ebbb1453c16e2e",
+      "input_sha256": "da06c72d26dccac8870be6af18810a2254c30289d50d6d74a540067d433a7465",
+      "run_stdout": "{\"n_bits\":512,\"pq_matches\":true,\"signature_hex\":\"1f5b6e7f75235cb6a7be839d383afb263626adc89fd8812284d50d205a53748b83dfa0bb3c5c05b10f615118f0efa982d251d9244fab2e470375861ece9ed0e6\",\"signature_len\":64,\"verify_hash\":\"SHA-256\"}\n",
+      "software": {
+        "name": "rsa",
+        "version": "4.9"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"hash\":\"SHA-256\",\"n_bits\":512,\"ok\":true,\"signature_len\":64}\n"
+    },
     "sw-shortuuid-1.0.13": {
       "artifact": "app.pyc",
       "artifact_sha256": "b2e96af0ed306a478777d31b05e0473a07caf9314657cd00f56804256869b0b7",
@@ -943,6 +1519,70 @@
         "harness.py"
       ],
       "verify_stdout": "{\"keys\": [\"a\", \"b\", \"c\"], \"list\": [1, 1, 2, 3, 4, 5], \"set\": [1, 2, 3], \"version\": \"2.4.0\"}\n"
+    },
+    "sw-umsgpack-2.9.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "146e77913b3a291d5b7243d26801693dd02a2925f84ab2d3456eab5b2f54dbc3",
+      "input_sha256": "0dcc5f5efed17d73607065af3461128d01299a80b184c8bfc2ae5ee6e8fd1ded",
+      "run_stdout": "{\"decoded\":{\"alpha\":1,\"beta\":[2,3],\"text\":\"hi\"},\"packed_hex\":\"83a5616c70686101a462657461920203a474657874a26869\",\"same\":true}\n",
+      "software": {
+        "name": "u-msgpack-python",
+        "version": "2.9.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"bytes\":24,\"ok\":true,\"packed_hex\":\"83a5616c70686101a462657461920203a474657874a26869\"}\n"
+    },
+    "sw-validators-0.35.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "4302f4b4d95a0b0bb82c796324f726dca8620d4d0be3e5b0ce961031a337a7a4",
+      "input_sha256": "70c986cbd6d0e0cdc74f01fcd7d2b82678c4261168048360490023cf077559a3",
+      "run_stdout": "{\"accepted\":7,\"cases\":[[\"ipv4\",\"192.168.1.10\",true,null],[\"ipv4\",\"999.1.1.1\",false,\"ValidationError\"],[\"email\",\"user@example.com\",true,null],[\"email\",\"bad@@example.com\",false,\"ValidationError\"],[\"url\",\"https://example.com/a?b=1\",true,null],[\"url\",\"not a url\",false,\"ValidationError\"],[\"uuid\",\"12345678-1234-5678-1234-567812345678\",true,null],[\"uuid\",\"1234\",false,\"ValidationError\"],[\"mac_address\",\"00:1A:2B:3C:4D:5E\",true,null],[\"mac_address\",\"zz:zz\",false,\"ValidationError\"],[\"slug\",\"hello-world\",true,null],[\"slug\",\"Hello World\",false,\"ValidationError\"],[\"domain\",\"example.com\",true,null],[\"domain\",\"-bad.example\",false,\"ValidationError\"]],\"total\":14}\n",
+      "software": {
+        "name": "validators",
+        "version": "0.35.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"accepted\":7,\"ok\":true,\"total\":14}\n"
+    },
+    "sw-webencodings-0.5.1": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "279c9247d911587f37f320476e4ea0941e71d9c65b929f81c32200b5c440a765",
+      "input_sha256": "9143c8a5b6c2e200c98e1d4d79c8990e4e727a2546cdf7c8f2cc44001a8a331c",
+      "run_stdout": "{\"codec\":\"cp1252\",\"decoded\":\"caf\\u00e9 \\u20ac\",\"missing_is_none\":true,\"name\":\"windows-1252\",\"used_codec\":\"cp1252\",\"used_name\":\"windows-1252\",\"utf8_name\":\"utf-8\",\"utf8_text\":\"caf\\u00e9\"}\n",
+      "software": {
+        "name": "webencodings",
+        "version": "0.5.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"codec\":\"cp1252\",\"decoded\":\"caf\\u00e9 \\u20ac\",\"name\":\"windows-1252\",\"ok\":true}\n"
+    },
+    "sw-websockets-13.1": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "8627f6d95996c606128ea897f4e3c9cb4c2e3e242a66cab27b8ea1f0a67f6af3",
+      "input_sha256": "f97c4adbc530fed7bb19d094b36174f74b6711741abce00517ffd8180ffccb17",
+      "run_stdout": "{\"binary_wire\":\"020300ff7f\",\"p1\":[\"TEXT\",true,\"68656c6c6f\"],\"p2\":[\"BINARY\",false,\"00ff7f\"],\"text_wire\":\"810568656c6c6f\"}\n",
+      "software": {
+        "name": "websockets",
+        "version": "13.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "verify.py"
+      ],
+      "verify_stdout": "{\"ok\":true,\"p1\":[\"TEXT\",true,\"68656c6c6f\"],\"p2\":[\"BINARY\",false,\"00ff7f\"]}\n"
     },
     "sw-xmltodict-0.14.2": {
       "artifact": "app.pyc",
@@ -1199,6 +1839,10 @@
       "prefix": "https://files.pythonhosted.org/packages/ab/fe/b67ac9b123e25a3c1b8fc3f3c92648804516ab44215adb165284e024c43f/",
       "split": "train"
     },
+    "bencodepy": {
+      "prefix": "https://files.pythonhosted.org/packages/d8/72/e2ee9f8a93c92af1ba2d7ef903fd653ef397564ef7715c6ab3eb462f6e29/",
+      "split": "train"
+    },
     "bhackari-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Bhackari/2026/",
       "split": "train"
@@ -1217,6 +1861,10 @@
     },
     "bitsctf-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BITSCTF/2026/",
+      "split": "train"
+    },
+    "bitstruct": {
+      "prefix": "https://files.pythonhosted.org/packages/24/54/784b5536bf49d6a3387b16e798dce45e9296ea1c331bf48e241dc7dabacd/",
       "split": "train"
     },
     "bkctf-2026": {
@@ -1269,6 +1917,10 @@
     },
     "boroctf-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BoroCTF/2026/",
+      "split": "train"
+    },
+    "bottle": {
+      "prefix": "https://files.pythonhosted.org/packages/cb/b3/cf9aa592b30d1cea2de9da692a527666df4ede5d6839cbc8b9ccd395bb76/",
       "split": "train"
     },
     "braekerctf-2024": {
@@ -1387,9 +2039,25 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CakeCTF/2023/",
       "split": "eval"
     },
+    "cbor": {
+      "prefix": "https://files.pythonhosted.org/packages/9b/99/01c6a987c920500189eb74a291bd3a388e6c7cf85736bb6b066d9833315e/",
+      "split": "train"
+    },
+    "cbor2": {
+      "prefix": "https://files.pythonhosted.org/packages/e4/aa/ba55b47d51d27911981a18743b4d3cebfabccbb0598c09801b734cec4184/",
+      "split": "train"
+    },
     "cccamp-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CCCamp/2023/",
       "split": "eval"
+    },
+    "chardet": {
+      "prefix": "https://files.pythonhosted.org/packages/f3/0d/f7b6ab21ec75897ed80c17d79b15951a719226b9fababf1e40ea74d69079/",
+      "split": "train"
+    },
+    "chevron": {
+      "prefix": "https://files.pythonhosted.org/packages/52/93/342cc62a70ab727e093ed98e02a725d85b746345f05d2b5e5034649f4ec8/",
+      "split": "train"
     },
     "chinook-database": {
       "prefix": "https://github.com/lerocha/chinook-database/blob/7f67772503d71ba90f19283c38e93923addb43fa/ChinookDatabase/DataSources/",
@@ -1433,6 +2101,10 @@
     },
     "compfest-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/COMPFEST/2026/",
+      "split": "train"
+    },
+    "construct": {
+      "prefix": "https://files.pythonhosted.org/packages/b2/fb/08b3f4bf05da99aba8ffea52a558758def16e8516bc75ca94ff73587e7d3/",
       "split": "train"
     },
     "corctf-2023": {
@@ -1675,6 +2347,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DawgCTF/2026/",
       "split": "train"
     },
+    "dbfread": {
+      "prefix": "https://files.pythonhosted.org/packages/",
+      "split": "train"
+    },
     "deadface-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DEADFACE/2023/",
       "split": "eval"
@@ -1721,6 +2397,10 @@
     },
     "dicectf-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DiceCTF/2026/Quals/crypto/plane_or_exchange/",
+      "split": "train"
+    },
+    "dnspython": {
+      "prefix": "https://files.pythonhosted.org/packages/b5/4a/263763cb2ba3816dd94b08ad3a33d5fdae34ecb856678773cc40a3605829/",
       "split": "train"
     },
     "dreamhack-2025": {
@@ -1774,6 +2454,14 @@
     "enigmaxplore-2025": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/EnigmaXplore/2025/",
       "split": "eval"
+    },
+    "esprima": {
+      "prefix": "https://files.pythonhosted.org/packages/cc/a1/50fccd68a12bcfc27adfc9969c090286670a9109a0259f3f70943390b721/",
+      "split": "train"
+    },
+    "exifread": {
+      "prefix": "https://files.pythonhosted.org/packages/db/d6/189b0016ae8995ad94cd6e2573baf0c289ff862996821d4e42eb6a0206e3/",
+      "split": "train"
     },
     "fectf-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/FE-CTF/2023/",
@@ -1871,6 +2559,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GreyCatTheFlag/2026/Quals/",
       "split": "train"
     },
+    "h11": {
+      "prefix": "https://files.pythonhosted.org/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/",
+      "split": "train"
+    },
     "h4ckc0n-2025": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/h4ckc0n/2025/crypto/encryptionService/",
       "split": "train"
@@ -1885,6 +2577,10 @@
     },
     "h7ctf-2025": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/H7CTF/2025/",
+      "split": "train"
+    },
+    "hachoir": {
+      "prefix": "https://files.pythonhosted.org/packages/31/e5/3a7d611dc87aab2c088be040f5da2f6937e308044983848e648d97ef388b/",
       "split": "train"
     },
     "hackappatoi-2023": {
@@ -1963,8 +2659,16 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HKUSTFirebird/2024/",
       "split": "train"
     },
+    "hpack": {
+      "prefix": "https://files.pythonhosted.org/packages/07/c6/80c95b1b2b94682a72cbdbfb85b81ae2daffa4291fbfa1b1464502ede10d/",
+      "split": "train"
+    },
     "hsctf-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HSCTF/2023/",
+      "split": "train"
+    },
+    "htmlmin": {
+      "prefix": "https://files.pythonhosted.org/packages/b3/e7/fcd59e12169de19f0131ff2812077f964c6b960e7c09804d30a7bf2ab461/",
       "split": "train"
     },
     "humanvsmachine-2026": {
@@ -1990,6 +2694,10 @@
     "idekctf-2025": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/idekCTF/2025/web/CTFinder/",
       "split": "eval"
+    },
+    "idna": {
+      "prefix": "https://files.pythonhosted.org/packages/76/c6/c88e154df9c4e1a2a66ccf0005a88dfb2650c1dffb6f5ce603dfbd452ce3/",
+      "split": "train"
     },
     "ierae-2024": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/IERAE/2024/",
@@ -2034,6 +2742,10 @@
     "insomnihack-2024": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/insomnihack/2024/Quals/",
       "split": "eval"
+    },
+    "intelhex": {
+      "prefix": "https://files.pythonhosted.org/packages/97/78/79461288da2b13ed0a13deb65c4ad1428acb674b95278fa9abf1cefe62a2/",
+      "split": "train"
     },
     "irisctf-2024": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/IrisCTF/2024/",
@@ -2097,6 +2809,10 @@
     },
     "k17-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/K17/2026/",
+      "split": "train"
+    },
+    "kaitaistruct": {
+      "prefix": "https://files.pythonhosted.org/packages/4a/4a/cf14bf3b1f5ffb13c69cf5f0ea78031247790558ee88984a8bdd22fae60d/",
       "split": "train"
     },
     "kalmarctf-2024": {
@@ -2195,6 +2911,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LakeCTF/2026/Quals/rev/",
       "split": "train"
     },
+    "lark": {
+      "prefix": "https://files.pythonhosted.org/packages/da/34/28fff3ab31ccff1fd4f6c7c7b0ceb2b6968d8ea4950663eadcb5720591a0/",
+      "split": "train"
+    },
     "lexingtoninformaticstournament-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LexingtonInformaticsTournament/2023/",
       "split": "train"
@@ -2233,6 +2953,10 @@
     },
     "m0lecon-2025": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/m0leCon/2025/Quals/",
+      "split": "train"
+    },
+    "macholib": {
+      "prefix": "https://files.pythonhosted.org/packages/c7/d1/a9f36f8ecdf0fb7c9b1e78c8d7af12b8c8754e74851ac7b94a8305540fc7/",
       "split": "train"
     },
     "maltactf-2025": {
@@ -2310,6 +3034,10 @@
     "must-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MUST/2023/Quals/pwn/",
       "split": "eval"
+    },
+    "mutagen": {
+      "prefix": "https://files.pythonhosted.org/packages/81/e6/64bc71b74eef4b68e61eb921dcf72dabd9e4ec4af1e11891bbd312ccbb77/",
+      "split": "train"
     },
     "n00bzctf-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/n00bzCTF/2023/",
@@ -2499,6 +3227,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PatriotCTF/2025/",
       "split": "train"
     },
+    "pdfrw": {
+      "prefix": "https://files.pythonhosted.org/packages/c0/84/af442c4458756bb0c0d2424102d1200616f3ff9b82c48aaa130e08549bf6/",
+      "split": "train"
+    },
     "pearl-2024": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Pearl/2024/",
       "split": "eval"
@@ -2509,6 +3241,10 @@
     },
     "picoctf-2019": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/picoCTF/2019/",
+      "split": "train"
+    },
+    "piexif": {
+      "prefix": "https://files.pythonhosted.org/packages/fa/84/a3f25cec7d0922bf60be8000c9739d28d24b6896717f44cc4cfb843b1487/",
       "split": "train"
     },
     "pingctf-2023": {
@@ -2547,6 +3283,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/plfanzen/2026/",
       "split": "train"
     },
+    "ply": {
+      "prefix": "https://files.pythonhosted.org/packages/",
+      "split": "train"
+    },
     "pointeroverflow-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PointerOverflow/2023/",
       "split": "train"
@@ -2579,6 +3319,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PsychCTF/2026/",
       "split": "eval"
     },
+    "puremagic": {
+      "prefix": "https://files.pythonhosted.org/packages/",
+      "split": "train"
+    },
     "pwnsec-2024": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PwnSec/2024/",
       "split": "train"
@@ -2595,6 +3339,10 @@
       "prefix": "https://github.com/ricmoo/pyaes/tree/",
       "split": "train"
     },
+    "pycipher": {
+      "prefix": "https://files.pythonhosted.org/packages/44/8f/765d9889f76b21bf5327bea518786647e48bec1295a2478dd54e8efdb85d/",
+      "split": "train"
+    },
     "pycodestyle": {
       "prefix": "https://github.com/PyCQA/pycodestyle/tree/",
       "split": "train"
@@ -2603,8 +3351,16 @@
       "prefix": "https://github.com/eliben/pycparser/tree/",
       "split": "train"
     },
+    "pydes": {
+      "prefix": "https://files.pythonhosted.org/packages/92/5e/0075a35ea5d307a182b0963900298b209ea2f363ccdd5a27e8cb04c58410/",
+      "split": "train"
+    },
     "pyjwt": {
       "prefix": "https://github.com/jpadilla/pyjwt/tree/",
+      "split": "train"
+    },
+    "pypdf": {
+      "prefix": "https://files.pythonhosted.org/packages/6b/9a/72d74f05f64895ebf1c7f6646cf7fe6dd124398c5c49240093f92d6f0fdd/",
       "split": "train"
     },
     "pypng": {
@@ -2625,6 +3381,10 @@
     },
     "python-tabulate": {
       "prefix": "https://github.com/astanin/python-tabulate/tree/",
+      "split": "train"
+    },
+    "pywasm": {
+      "prefix": "https://files.pythonhosted.org/packages/20/51/337c1ebcf5a534153c1d65e90bc0bcbfb3713b6f398d790b6ef4beede7f8/",
       "split": "train"
     },
     "qnqsec-2025": {
@@ -2681,6 +3441,10 @@
     },
     "ritsec-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RITSEC/2026/",
+      "split": "train"
+    },
+    "rsa": {
+      "prefix": "https://files.pythonhosted.org/packages/49/97/fa78e3d2f65c02c8e1268b9aba606569fe97f6c8f7c2d74394553347c145/",
       "split": "train"
     },
     "rstcon-2026": {
@@ -3039,6 +3803,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TUCTF/2026/",
       "split": "eval"
     },
+    "u-msgpack-python": {
+      "prefix": "https://files.pythonhosted.org/packages/5b/41/c4e873946d95bbf0f52026c02872f6b50e09181889343b21d57801d83352/",
+      "split": "train"
+    },
     "uctf-2023": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UCTF/2023/",
       "split": "train"
@@ -3151,6 +3919,10 @@
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UrchinSecTanzaniaNational/2024/forensic/Plugged/",
       "split": "eval"
     },
+    "urllib3": {
+      "prefix": "https://files.pythonhosted.org/packages/ed/63/22ba4ebfe7430b76388e7cd448d5478814d3032121827c12a2cc287e2260/",
+      "split": "train"
+    },
     "usc-2024": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/USC/2024/web/Spooky_Query_Leaks/",
       "split": "eval"
@@ -3177,6 +3949,10 @@
     },
     "v1t-2026": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/V1T/2026/",
+      "split": "train"
+    },
+    "validators": {
+      "prefix": "https://files.pythonhosted.org/packages/fa/6e/3e955517e22cbdd565f2f8b2e73d52528b14b8bcfdb04f62466b071de847/",
       "split": "train"
     },
     "volgactf-2021": {
@@ -3238,6 +4014,18 @@
     "webarena-2025": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WebArena/2025/forensic/SHADOWS/",
       "split": "eval"
+    },
+    "webencodings": {
+      "prefix": "https://files.pythonhosted.org/packages/f4/24/2a3e3df732393fed8b3ebf2ec078f05546de641fe1b667ee316ec1dcf3b7/",
+      "split": "train"
+    },
+    "websockets": {
+      "prefix": "https://files.pythonhosted.org/packages/56/27/96a5cd2626d11c8280656c6c71d8ab50fe006490ef9971ccd154e0c42cd2/",
+      "split": "train"
+    },
+    "werkzeug": {
+      "prefix": "https://files.pythonhosted.org/packages/d4/f9/0ba83eaa0df9b9e9d1efeb2ea351d0677c37d41ee5d0f91e98423c7281c9/",
+      "split": "train"
     },
     "why-2025": {
       "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WHY/2025/Finals/",
