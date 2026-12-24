@@ -817,6 +817,73 @@ class PureHelperTests(unittest.TestCase):
             with self.assertRaisesRegex(Rejected, "最多 8"):
                 assemble(too_many, 9)
 
+    def test_assemble_v2_case_normalization_and_detailed_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets = {"records.csv": File(RECORDS)}
+            base = offline_v2_model_files()
+            case_paths = ("tests/positive/ready.json", "tests/negative/missing.json",
+                          "tests/negative/wrong-token.json")
+
+            def assemble(files, name):
+                job = {"id": f"challenge_93002{name}", "category": "crypto",
+                       "service": False, "seed": f"synth-93002{name}", "port": 40111,
+                       "out_dir": str(Path(tmp) / str(name)), "package_split": "train"}
+                return synth_env.assemble_package(
+                    files, job, ENV_ENTRY, assets, SEED_ENTRY, EXEMPLAR_ENTRY,
+                    KNOWN_TOKEN, job["port"], verifier="stdio-v2")
+
+            no_files = dict(base)
+            for path in case_paths:
+                case = json.loads(no_files[path])
+                case.pop("files")
+                no_files[path] = json.dumps(case, sort_keys=True) + "\n"
+            pkg = Path(assemble(no_files, 1)["pkg_dir"])
+            for path in case_paths:
+                self.assertEqual(parse((pkg / path).read_bytes())["files"], {})
+
+            nested = dict(base)
+            for path in case_paths:
+                case = json.loads(nested[path])
+                case["submission"]["files"] = case.pop("files")
+                nested[path] = json.dumps(case, sort_keys=True) + "\n"
+            pkg = Path(assemble(nested, 2)["pkg_dir"])
+            for path in case_paths:
+                saved = parse((pkg / path).read_bytes())
+                self.assertEqual(saved["files"], {})
+                self.assertNotIn("files", saved["submission"])
+
+            def mutate(path, mutator):
+                cases = dict(base)
+                case = json.loads(cases[path])
+                mutator(case)
+                cases[path] = json.dumps(case, sort_keys=True) + "\n"
+                return cases
+
+            bad = [
+                (mutate("tests/positive/ready.json",
+                        lambda c: c.update(files=[])), r"ready\.json.*files 类型必须是 object"),
+                (mutate("tests/negative/missing.json",
+                        lambda c: c.update(note="x")), r"missing\.json.*顶层 不允许的键 note"),
+                (mutate("tests/negative/wrong-token.json",
+                        lambda c: c["submission"].update(extra=1)),
+                 r"wrong-token\.json.*submission 不允许的键 extra"),
+                (dict(base, **{"tests/negative/wrong-token.json":
+                               '{"submission":{"schema_version":1,"answer":'
+                               '{"anchor":"@@WRONG_TOKEN@@"},},"files":{}}\n'}),
+                 r"wrong-token\.json: JSON 解析失败: .*第 1 行"),
+                (dict(base, **{"tests/negative/wrong-token.json":
+                               '{"submission":{"schema_version":1,"answer":'
+                               '{"anchor":"@@WRONG_TOKEN@@"}},"files":{},"files":{}}\n'}),
+                 r"wrong-token\.json: JSON 解析失败: duplicate JSON key"),
+                (dict(base, **{"metadata.json": '{"schema_version": 1,}\n'}),
+                 r"metadata\.json: JSON 解析失败: .*第 1 行"),
+                (dict(base, **{"solution/ref_calc.py": "print(1)\n"}),
+                 r"禁止或未知的文件路径.*solution/ref_calc\.py.*/tmp"),
+            ]
+            for i, (cases, pattern) in enumerate(bad, start=3):
+                with self.subTest(pattern=pattern), self.assertRaisesRegex(Rejected, pattern):
+                    assemble(cases, i)
+
     def test_parse_action_protocol(self):
         parsed = synth_env.parse_action("===RUN===\necho hi\n===END===")
         self.assertEqual(parsed, {"kind": "run", "command": "echo hi"})

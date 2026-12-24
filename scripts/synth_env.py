@@ -26,7 +26,7 @@ for _entry in (str(ROOT), str(SCRIPTS)):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
-from foundry.contracts import Rejected, encode, parse, require, sha, validate  # noqa: E402
+from foundry.contracts import Rejected, encode, parse, require, sha, validate, validator  # noqa: E402
 from foundry.files import File, read_file, safe_path  # noqa: E402
 from foundry.limits import Limits  # noqa: E402
 from foundry.registry import Registry  # noqa: E402
@@ -169,6 +169,82 @@ def _write_bytes(path, data, mode=0o600):
     path.chmod(mode)
 
 
+def _json_error_detail(exc):
+    cause = exc.__cause__
+    if isinstance(cause, UnicodeDecodeError):
+        return f"不是合法 UTF-8（偏移 {cause.start}）"
+    if isinstance(cause, json.JSONDecodeError):
+        return f"{cause.msg}（第 {cause.lineno} 行第 {cause.colno} 列）"
+    if isinstance(cause, Rejected) and str(cause) and str(cause) != "invalid or ambiguous JSON":
+        return str(cause)[:200]
+    text = str(exc)
+    return text[:200] if text and text != "invalid or ambiguous JSON" else "invalid or ambiguous JSON"
+
+
+def _parse_labeled(path, text, limit=1 << 20):
+    try:
+        data = text.encode("utf-8")
+    except UnicodeEncodeError:
+        raise Rejected(f"{path}: JSON 解析失败: 不是合法 UTF-8") from None
+    try:
+        return parse(data, limit)
+    except Rejected as exc:
+        raise Rejected(f"{path}: JSON 解析失败: {_json_error_detail(exc)}") from None
+
+
+def _v2_schema_issue(error):
+    where = ".".join(map(str, error.absolute_path)) or "顶层"
+    schema = error.schema if isinstance(error.schema, dict) else {}
+    kind = error.validator
+    if kind == "required":
+        missing = [str(k) for k in error.validator_value
+                   if not isinstance(error.instance, dict) or k not in error.instance]
+        detail = "缺少必填键 " + ", ".join(missing)
+        if where == "顶层" and "files" in missing:
+            detail += '（无文件产物也须在顶层写 "files": {}）'
+        return where, detail
+    if kind == "additionalProperties":
+        props = schema.get("properties") if isinstance(schema.get("properties"), dict) else {}
+        extra = sorted(str(k) for k in error.instance if k not in props) \
+            if isinstance(error.instance, dict) else []
+        detail = "不允许的键 " + ", ".join(extra)
+        if where == "submission" and "files" in extra:
+            detail += "（files 必须与 submission 同级放在顶层，不能放进 submission）"
+        return where, detail
+    if kind == "type":
+        expected = error.validator_value
+        if isinstance(expected, list):
+            expected = "/".join(map(str, expected))
+        return where, f"类型必须是 {expected}"
+    if kind == "const":
+        return where, f"值必须为 {json.dumps(error.validator_value, ensure_ascii=False)}"
+    if kind in ("maxLength", "maxProperties", "maxItems"):
+        return where, f"超过上限 {error.validator_value}"
+    if kind in ("minLength", "minProperties", "minItems"):
+        return where, f"低于下限 {error.validator_value}"
+    return where, "不符合用例 schema"
+
+
+def _validate_v2_case_schema(path, value):
+    errors = list(validator("verifier-case").iter_errors(value))
+    if not errors:
+        return
+    issues = [f"{where} {detail}" for where, detail in
+              (_v2_schema_issue(error) for error in errors[:4])]
+    more = f"（另有 {len(errors) - 4} 处）" if len(errors) > 4 else ""
+    raise Rejected(f"{path} 用例结构错误: " + "; ".join(issues) + more)
+
+
+def _normalize_v2_case(raw):
+    """缺顶层 files 时补 {}；误把 files 放进 submission 时移到顶层。"""
+    if not isinstance(raw, dict) or "files" in raw:
+        return raw, False
+    submission = raw.get("submission")
+    raw["files"] = submission.pop("files") if isinstance(submission, dict) and \
+        "files" in submission else {}
+    return raw, True
+
+
 def _validate_v2_cases(normalized, texts):
     case_paths = sorted(p for p in normalized
                         if p.startswith("tests/") and p != "tests/verify.py")
@@ -184,10 +260,16 @@ def _validate_v2_cases(normalized, texts):
     parsed_raw = {}
     parsed = {}
     for path in case_paths:
-        raw = parse(normalized[path].encode("utf-8"), 1 << 20)
-        validate("verifier-case", raw)
-        expanded = parse(texts[path].encode("utf-8"), 1 << 20)
-        validate("verifier-case", expanded)
+        raw = _parse_labeled(path, normalized[path])
+        raw, raw_changed = _normalize_v2_case(raw)
+        expanded = _parse_labeled(path, texts[path])
+        expanded, expanded_changed = _normalize_v2_case(expanded)
+        if raw_changed:
+            normalized[path] = encode(raw).decode("utf-8")
+        if raw_changed or expanded_changed:
+            texts[path] = encode(expanded).decode("utf-8")
+        _validate_v2_case_schema(path, raw)
+        _validate_v2_case_schema(path, expanded)
         answer = raw["submission"]["answer"]
         require(isinstance(answer, dict), f"{path} 的 submission.answer 必须是 JSON 对象")
         anchor = answer.get("anchor")
@@ -250,7 +332,10 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
         elif verifier == "stdio-v2" and V2_CASE_RE.fullmatch(path):
             pass
         else:
-            raise Rejected(f"禁止或未知的文件路径: {path}")
+            raise Rejected(
+                f"禁止或未知的文件路径: {path}（只允许 14 个必填槽位、可选 solution/solve.py、"
+                "tests/positive|negative/*.json（stdio-v2 总≤8）与 environment/assets/ 下非 _env 模板（≤12）；"
+                "中间脚本请放 /tmp）")
         normalized[path] = content
     missing = [slot for slot in REQUIRED_SLOTS if slot not in normalized]
     require(not missing, "缺少必填文件块: " + ", ".join(missing))
@@ -284,7 +369,7 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
             "tests/verify.py 的 EXPECTED 常量未按占位符替换")
 
     # 2. metadata 草稿
-    meta_draft = parse(texts["metadata.json"].encode("utf-8"), 1 << 20)
+    meta_draft = _parse_labeled("metadata.json", texts["metadata.json"])
     require(isinstance(meta_draft, dict), "metadata.json 必须是 JSON 对象")
     prov_draft = meta_draft.get("provenance")
     require(isinstance(prov_draft, dict), "metadata 草稿必须包含 provenance.mechanism_family")
@@ -294,12 +379,12 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
 
     # 3. evidence
     try:
-        evidence = parse(texts["solution/evidence.json"].encode("utf-8"), 1 << 20)
+        evidence = _parse_labeled("solution/evidence.json", texts["solution/evidence.json"])
     except Rejected as exc:
         raise Rejected(
             "solution/evidence.json 解析失败（需严格 JSON 对象：observations 为 1–16 条"
             "不重复字符串数组，expected 为对象，不得有注释、尾逗号、重复键或额外顶层键）: "
-            f"{exc}") from exc
+            + str(exc).split("解析失败: ", 1)[-1]) from exc
     require(isinstance(evidence, dict), "evidence.json 必须是 JSON 对象")
     expected = evidence.get("expected")
     require(isinstance(expected, dict), "evidence.expected 必须是 JSON 对象")
@@ -307,7 +392,7 @@ def assemble_package(model_files, job, env_entry, assets, seed_entry,
     texts["solution/evidence.json"] = encode(evidence).decode("utf-8")
 
     # 4. parameters
-    params = parse(texts["generator/parameters.json"].encode("utf-8"), 1 << 20)
+    params = _parse_labeled("generator/parameters.json", texts["generator/parameters.json"])
     require(isinstance(params, dict), "parameters.json 必须是 JSON 对象")
     if service:
         require("token" not in params, "service 题 parameters.json 不得包含 token 键")
