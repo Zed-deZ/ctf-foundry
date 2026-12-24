@@ -1,0 +1,97 @@
+/* Dev-only toy gate. Fixed private file only; no shell, no paths, no network. */
+#define _POSIX_C_SOURCE 200809L
+#include <arpa/inet.h>
+#include <errno.h>
+#include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <unistd.h>
+
+static int client_fd = -1;
+static size_t note_limit = __NOTE_LIMIT__;
+
+static size_t line_in(int fd, char *buf, size_t cap) {
+    size_t n = 0;
+    while (n + 1 < cap) {
+        char c;
+        if (recv(fd, &c, 1, 0) != 1) break;
+        if (c == '\n') break;
+        buf[n++] = c;
+    }
+    buf[n] = '\0';
+    return n;
+}
+
+static size_t read_note(int fd, char *buf, size_t cap) {
+    size_t n = 0;
+    while (n + 1 < cap) {
+        ssize_t got = recv(fd, buf + n, cap - 1 - n, 0);
+        if (got <= 0) break;
+        n += (size_t)got;
+    }
+    return n;
+}
+
+__attribute__((noinline, force_align_arg_pointer))
+void prize(void) {
+    char token[160];
+    FILE *in = fopen("/flag", "r");
+    if (in && fgets(token, sizeof(token), in)) {
+        token[strcspn(token, "\r\n")] = 0;
+        dprintf(client_fd, "WIN %s\n", token);
+    } else {
+        dprintf(client_fd, "WIN ?\n");
+    }
+    if (in) fclose(in);
+    _exit(0);
+}
+
+__attribute__((noinline))
+static void handle(int fd) {
+    client_fd = fd;
+    char tag[64];
+    char note[48];
+    dprintf(fd, "tag> ");
+    if (!line_in(fd, tag, sizeof(tag))) return;
+    dprintf(fd, "__BANNER__ ");
+    dprintf(fd, tag);
+    dprintf(fd, "\nnote> ");
+    if (!read_note(fd, note, note_limit)) return;
+    dprintf(fd, "stored\n");
+}
+
+int main(int argc, char **argv) {
+    if (argc != 2) return 2;
+    char *end = NULL;
+    long port = strtol(argv[1], &end, 10);
+    if (*end || port < 1024 || port > 65535) return 2;
+    signal(SIGPIPE, SIG_IGN);
+    signal(SIGCHLD, SIG_IGN);
+    struct sockaddr_in addr = {.sin_family = AF_INET, .sin_port = htons((uint16_t)port),
+                               .sin_addr.s_addr = htonl(INADDR_LOOPBACK)};
+    int listener = socket(AF_INET, SOCK_STREAM, 0);
+    if (listener < 0 || bind(listener, (struct sockaddr *)&addr, sizeof(addr)) < 0 ||
+        listen(listener, 8) < 0) return 3;
+    for (;;) {
+        int client = accept(listener, NULL, NULL);
+        if (client < 0) {
+            if (errno == EINTR) continue;
+            return 4;
+        }
+        pid_t pid = fork();
+        if (pid == 0) {
+            close(listener);
+            struct timeval idle = {.tv_sec = 2};
+            setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &idle, sizeof(idle));
+            setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &idle, sizeof(idle));
+            handle(client);
+            close(client);
+            _exit(0);
+        }
+        close(client);
+    }
+}

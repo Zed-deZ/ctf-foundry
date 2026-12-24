@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:foundry:v1:verifier-case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "submission",
+    "files"
+  ],
+  "properties": {
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "answer"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "type": "integer"
+        },
+        "answer": {
+          "type": [
+            "object",
+            "string",
+            "number",
+            "array",
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "maxProperties": 16,
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 65536
+      }
+    }
+  }
+}

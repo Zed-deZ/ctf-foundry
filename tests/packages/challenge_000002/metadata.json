@@ -1,0 +1,5 @@
+{
+  "schema_version": 1, "id": "challenge_000002", "split": "dev",
+  "directions": ["projection"], "profile": "offline-v1",
+  "public_files": ["display.json","readings.jsonl"], "verifier": "stdio-v1"
+}

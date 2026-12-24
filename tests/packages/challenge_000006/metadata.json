@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "challenge_000006",
+  "split": "dev",
+  "directions": ["crypto"],
+  "profile": "offline-v1",
+  "public_files": ["rsa.json"],
+  "verifier": "stdio-v1",
+  "runtime": {
+    "timeout_seconds": 8,
+    "memory_mib": 256,
+    "file_mib": 4,
+    "snapshot_mib": 8
+  }
+}

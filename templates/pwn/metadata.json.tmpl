@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "@@ID@@",
+  "split": "dev",
+  "directions": ["@@DIRECTION@@"],
+  "profile": "offline-v1",
+  "public_files": @@PUBLIC_FILES@@,
+  "verifier": "stdio-v1",
+  "runtime": {
+    "timeout_seconds": 8,
+    "memory_mib": 256,
+    "file_mib": 4,
+    "snapshot_mib": 8
+  },
+  "service": {
+    "executable": "@@EXECUTABLE@@",
+    "sha256": "@@EXECUTABLE_SHA256@@",
+    "port": @@PORT@@,
+    "private_flag": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "challenge_000007",
+  "split": "dev",
+  "directions": ["forensics"],
+  "profile": "offline-v1",
+  "public_files": ["audit.log","evidence.img","toyfs.py"],
+  "verifier": "stdio-v1",
+  "runtime": {
+    "timeout_seconds": 8,
+    "memory_mib": 256,
+    "file_mib": 4,
+    "snapshot_mib": 8
+  }
+}

@@ -1,0 +1,3327 @@
+{
+  "probes": {
+    "mat-chinook-database-sqlite-sample": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "25927bd95e68e84aa7bf99b6702b8effab91c3c02943761dbef776807dbd7d5d",
+      "input_sha256": "fe60550c20223a57a94160dff0b44060e54abc1dd92a7917c3b665db56a24074",
+      "run_stdout": "{\"bytes\":1603161,\"files\":2,\"integrity\":\"ok\",\"manifest\":\"52519aefca51a1374a47f13cc399cd93f50dfc193ae0a05e077c488cb143caf0\",\"mode\":\"sqlite_sql\",\"row_counts\":{\"Album\":347,\"Artist\":275,\"Track\":3503},\"sql_create\":11,\"sql_insert\":24,\"sql_lines\":15902,\"table_names\":[\"Album\",\"Artist\",\"Customer\",\"Employee\",\"Genre\",\"Invoice\",\"InvoiceLine\",\"MediaType\",\"Playlist\",\"PlaylistTrack\",\"Track\"],\"tables\":11}\n",
+      "software": {
+        "name": "mat-chinook-database-sqlite-sample",
+        "version": "7f67772503d7"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":1603161,\"files\":2,\"integrity\":\"ok\",\"manifest\":\"52519aefca51a1374a47f13cc399cd93f50dfc193ae0a05e077c488cb143caf0\",\"mode\":\"sqlite_sql\",\"row_counts\":{\"Album\":347,\"Artist\":275,\"Track\":3503},\"sql_create\":11,\"sql_insert\":24,\"sql_lines\":15902,\"table_names\":[\"Album\",\"Artist\",\"Customer\",\"Employee\",\"Genre\",\"Invoice\",\"InvoiceLine\",\"MediaType\",\"Playlist\",\"PlaylistTrack\",\"Track\"],\"tables\":11}\n"
+    },
+    "mat-cpython-test-archives": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "6fa4cf3a58c5b0227c8572ebdeb184da7768af06f7ab475ad53e3c6e684c4931",
+      "input_sha256": "dc9d98829ad34488b4311f90ec5ecf816ea2ef983fe3ed969645c77eace78c2a",
+      "run_stdout": "{\"archives\":{\"testtar.tar\":{\"bytes\":570300,\"files\":26,\"kind\":\"tar\",\"members\":39},\"testtar.tar.xz\":{\"bytes\":0,\"files\":1,\"kind\":\"tar\",\"members\":1},\"zip_cp437_header.zip\":{\"bytes\":10,\"files\":2,\"kind\":\"zip\",\"members\":2},\"zipdir.zip\":{\"bytes\":0,\"files\":1,\"kind\":\"zip\",\"members\":3}},\"bytes\":436016,\"files\":4,\"manifest\":\"9bc2c6b948cc210eb508d3e4db40e930de1143f7009279eaac83bfc1713e5407\",\"mode\":\"archives\",\"total_members\":45}\n",
+      "software": {
+        "name": "mat-cpython-test-archives",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"archives\":{\"testtar.tar\":{\"bytes\":570300,\"files\":26,\"kind\":\"tar\",\"members\":39},\"testtar.tar.xz\":{\"bytes\":0,\"files\":1,\"kind\":\"tar\",\"members\":1},\"zip_cp437_header.zip\":{\"bytes\":10,\"files\":2,\"kind\":\"zip\",\"members\":2},\"zipdir.zip\":{\"bytes\":0,\"files\":1,\"kind\":\"zip\",\"members\":3}},\"bytes\":436016,\"files\":4,\"manifest\":\"9bc2c6b948cc210eb508d3e4db40e930de1143f7009279eaac83bfc1713e5407\",\"mode\":\"archives\",\"total_members\":45}\n"
+    },
+    "mat-cpython-test-audio-formats": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "7962ecbd88023bf698ff05102086f018a54446c878d0a722723629460a2d6136",
+      "input_sha256": "068728bcdc2986dab0fe5835b6f97d1c349eafef607b765cb2ee88f6a6dd44b1",
+      "run_stdout": "{\"bytes\":240576,\"files\":16,\"kinds\":{\"aifc\":2,\"aiff\":4,\"au\":5,\"wav\":5},\"manifest\":\"c9bf491b3dafd54490d832a5eeb6b3a5e8c684d310b990e26a29e010ab86e117\",\"mode\":\"audio\",\"total_frames\":52912}\n",
+      "software": {
+        "name": "mat-cpython-test-audio-formats",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":240576,\"files\":16,\"kinds\":{\"aifc\":2,\"aiff\":4,\"au\":5,\"wav\":5},\"manifest\":\"c9bf491b3dafd54490d832a5eeb6b3a5e8c684d310b990e26a29e010ab86e117\",\"mode\":\"audio\",\"total_frames\":52912}\n"
+    },
+    "mat-cpython-test-certificates": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "12e8ba91296aa2a0a13b99954fe84b06438632521648aeb476cfe2a026925d5b",
+      "input_sha256": "14f409acf2fb0e33e20941b15f7ebc113ed0ccb06520c3a4b13ef8825ff76d85",
+      "run_stdout": "{\"blocks\":11,\"bytes\":44781,\"decoded_bytes\":15411,\"files\":8,\"labels\":{\"CERTIFICATE\":7,\"DH PARAMETERS\":1,\"PRIVATE KEY\":3},\"manifest\":\"07d5c5f0c3aa626b505cdfab246665c2197ba8be601db6ed953600e7622cb45d\",\"mode\":\"pem\"}\n",
+      "software": {
+        "name": "mat-cpython-test-certificates",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"blocks\":11,\"bytes\":44781,\"decoded_bytes\":15411,\"files\":8,\"labels\":{\"CERTIFICATE\":7,\"DH PARAMETERS\":1,\"PRIVATE KEY\":3},\"manifest\":\"07d5c5f0c3aa626b505cdfab246665c2197ba8be601db6ed953600e7622cb45d\",\"mode\":\"pem\"}\n"
+    },
+    "mat-cpython-test-email-msgs-a": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "442ed06fb585dec2133e2b2e83a970fae1cd4d8bf8cb6841575c0dacbfc883e9",
+      "input_sha256": "bb7128139325feeb8052dac27a1c41198da7d90c363c5095ec12acefa2553a7b",
+      "run_stdout": "{\"bytes\":31376,\"files\":24,\"header_fields\":364,\"lines\":969,\"manifest\":\"617cce466f50356b6bd0c988f2ddfd4ab5b12cdc0dea7301e722858a62b03e10\",\"mode\":\"email\",\"nonempty\":743}\n",
+      "software": {
+        "name": "mat-cpython-test-email-msgs-a",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":31376,\"files\":24,\"header_fields\":364,\"lines\":969,\"manifest\":\"617cce466f50356b6bd0c988f2ddfd4ab5b12cdc0dea7301e722858a62b03e10\",\"mode\":\"email\",\"nonempty\":743}\n"
+    },
+    "mat-cpython-test-email-msgs-b": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "6816c4033988a0f2fc617713a08c36669a0935cd8acd5c545ca1b0ab0df1f151",
+      "input_sha256": "3e6adcdb471ccab37d17cd8af6001e2836f94f5419b610954f3420faf07b4422",
+      "run_stdout": "{\"bytes\":29346,\"files\":24,\"header_fields\":491,\"lines\":943,\"manifest\":\"07841c13a4c7381f6b143b5918dda7bdccc1743a86a5ecf99333ebb73a14e22b\",\"mode\":\"email\",\"nonempty\":743}\n",
+      "software": {
+        "name": "mat-cpython-test-email-msgs-b",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":29346,\"files\":24,\"header_fields\":491,\"lines\":943,\"manifest\":\"07841c13a4c7381f6b143b5918dda7bdccc1743a86a5ecf99333ebb73a14e22b\",\"mode\":\"email\",\"nonempty\":743}\n"
+    },
+    "mat-cpython-test-image-formats": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "b3ae40145d8a8de6a1dee14cf7679f20b19f7661ed4b908046fd6bb1a9a4e641",
+      "input_sha256": "84108ce468ecb20c90f99d653d295124d72ff366b3bb0b0cd149f17e87a5fa92",
+      "run_stdout": "{\"bytes\":12444,\"distinct\":13,\"files\":14,\"formatted\":14,\"kinds\":{\"bmp\":1,\"exr\":1,\"gif\":1,\"jpeg\":2,\"pbm\":1,\"pgm\":1,\"png\":1,\"ppm\":1,\"ras\":1,\"sgi\":1,\"tiff\":1,\"webp\":1,\"xbm\":1},\"manifest\":\"de3ca371cd3cbbc6a741060d36eb1be0eda754c5e77047afa616cea7b19cb545\",\"mode\":\"images\"}\n",
+      "software": {
+        "name": "mat-cpython-test-image-formats",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":12444,\"distinct\":13,\"files\":14,\"formatted\":14,\"kinds\":{\"bmp\":1,\"exr\":1,\"gif\":1,\"jpeg\":2,\"pbm\":1,\"pgm\":1,\"png\":1,\"ppm\":1,\"ras\":1,\"sgi\":1,\"tiff\":1,\"webp\":1,\"xbm\":1},\"manifest\":\"de3ca371cd3cbbc6a741060d36eb1be0eda754c5e77047afa616cea7b19cb545\",\"mode\":\"images\"}\n"
+    },
+    "mat-cpython-test-keys-crl": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "27369bb56281fa47fc3f3c186ea2d7a29bad224b3f34fd1b6f9b46d854007d06",
+      "input_sha256": "d65ca13a176cbd5c6af701a6aa808fe9fe1d3beed7c8f33e91daf0a061278bd9",
+      "run_stdout": "{\"blocks\":9,\"bytes\":24021,\"decoded_bytes\":11131,\"files\":5,\"labels\":{\"CERTIFICATE\":4,\"PRIVATE KEY\":4,\"X509 CRL\":1},\"manifest\":\"ffac9f605b1b0d29b647b196f143f854fc60de28cb2f7b36b1b53886add2b7ee\",\"mode\":\"pem\"}\n",
+      "software": {
+        "name": "mat-cpython-test-keys-crl",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"blocks\":9,\"bytes\":24021,\"decoded_bytes\":11131,\"files\":5,\"labels\":{\"CERTIFICATE\":4,\"PRIVATE KEY\":4,\"X509 CRL\":1},\"manifest\":\"ffac9f605b1b0d29b647b196f143f854fc60de28cb2f7b36b1b53886add2b7ee\",\"mode\":\"pem\"}\n"
+    },
+    "mat-cpython-test-sndhdr-formats": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "fe0f1a3db40dcdb619374c6498725cecf98afaa38df2512a5c63b4b42489c532",
+      "input_sha256": "d34cc045caf141ec9d21b987f78ab447d5e28a7588c22a3a4df1c1356f8ee4b8",
+      "run_stdout": "{\"bytes\":900,\"distinct\":8,\"files\":8,\"formatted\":8,\"kinds\":{\"8svx\":1,\"aifc\":1,\"aiff\":1,\"au\":1,\"hcom\":1,\"sndt\":1,\"voc\":1,\"wav\":1},\"manifest\":\"31e0aef5bcf4e98b7f51a743c1e9611e5991b8649ef7be5f7c69697497684c68\",\"mode\":\"sndhdr\"}\n",
+      "software": {
+        "name": "mat-cpython-test-sndhdr-formats",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":900,\"distinct\":8,\"files\":8,\"formatted\":8,\"kinds\":{\"8svx\":1,\"aifc\":1,\"aiff\":1,\"au\":1,\"hcom\":1,\"sndt\":1,\"voc\":1,\"wav\":1},\"manifest\":\"31e0aef5bcf4e98b7f51a743c1e9611e5991b8649ef7be5f7c69697497684c68\",\"mode\":\"sndhdr\"}\n"
+    },
+    "mat-cpython-test-tomllib-valid": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "93221e70e4c5c34fa02fd3bc1252cc0adefe9e71d4a4ac51dce8995190f51a7d",
+      "input_sha256": "e8859677d431eeba8107f73b16628aebf78c47b64eeece325668f488f0c8dd4e",
+      "run_stdout": "{\"bytes\":1655,\"files\":24,\"json_chars\":1044,\"json_keys\":16,\"manifest\":\"c34893f268bbe13a7083f2ddbd03799dcc2dd0e0d50bcd13f37c5ccdd20ce436\",\"mode\":\"toml_pairs\",\"pairs\":12,\"toml_bytes\":531,\"toml_lines\":37}\n",
+      "software": {
+        "name": "mat-cpython-test-tomllib-valid",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":1655,\"files\":24,\"json_chars\":1044,\"json_keys\":16,\"manifest\":\"c34893f268bbe13a7083f2ddbd03799dcc2dd0e0d50bcd13f37c5ccdd20ce436\",\"mode\":\"toml_pairs\",\"pairs\":12,\"toml_bytes\":531,\"toml_lines\":37}\n"
+    },
+    "mat-cpython-test-zoneinfo-data": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "260c61165bb41439f955857999c8e86050e9cf780ba6a5ea4f42eee1f5379bff",
+      "input_sha256": "865e86d17adccc2eaefd0322011c4bd25769cfd827000e23cb1c16e52a43252c",
+      "run_stdout": "{\"bytes\":12895,\"files\":1,\"manifest\":\"e79e9c487e497c12325621ca7f85fd3e4083ff2a2393a56a5c797fb71d61ace7\",\"mode\":\"zoneinfo\",\"sizes\":{\"data\":11,\"metadata\":1},\"top\":[\"data\",\"metadata\"]}\n",
+      "software": {
+        "name": "mat-cpython-test-zoneinfo-data",
+        "version": "2dc476bcb914"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":12895,\"files\":1,\"manifest\":\"e79e9c487e497c12325621ca7f85fd3e4083ff2a2393a56a5c797fb71d61ace7\",\"mode\":\"zoneinfo\",\"sizes\":{\"data\":11,\"metadata\":1},\"top\":[\"data\",\"metadata\"]}\n"
+    },
+    "mat-file-magic-descriptions": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "ceb8d88dcdc68f17b6919f3ac37fab84d6901cb902d95b270486b16f7b610e96",
+      "input_sha256": "f0a5ad8a800043d64938f7b8aa0cbc7a32390db34634f990a056c2fa1a66c715",
+      "run_stdout": "{\"bytes\":215768,\"comments\":2281,\"files\":8,\"lines\":5802,\"manifest\":\"0bec3a5d4eacfeb9e782110943f6e0943222e7a6a2bee2a97034c97079fa9b57\",\"mode\":\"magic\",\"records\":2665}\n",
+      "software": {
+        "name": "mat-file-magic-descriptions",
+        "version": "30349adcf563"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":215768,\"comments\":2281,\"files\":8,\"lines\":5802,\"manifest\":\"0bec3a5d4eacfeb9e782110943f6e0943222e7a6a2bee2a97034c97079fa9b57\",\"mode\":\"magic\",\"records\":2665}\n"
+    },
+    "mat-iana-tzdata-2024b": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "116ca90c960cf6c2c2add2690e09fe592a2ee98214435c5e7c46ad66e3fe12bd",
+      "input_sha256": "ca57b56dd3ca3224e37112f1779d9b53f5b380821493f2c1807ed9f082eb0e41",
+      "run_stdout": "{\"bytes\":459393,\"core_files\":[\"Makefile\",\"africa\",\"antarctica\",\"asia\",\"australasia\",\"backward\",\"etcetera\",\"europe\",\"northamerica\",\"southamerica\",\"zone.tab\"],\"files\":32,\"manifest\":\"5a17a4ac483f9b965f03d611bd0a4caa044baf90a825cff4e6e4a4ebcb78f7ad\",\"members\":32,\"mode\":\"tzdata\",\"unpacked_bytes\":1352916}\n",
+      "software": {
+        "name": "mat-iana-tzdata-2024b",
+        "version": "2024b"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":459393,\"core_files\":[\"Makefile\",\"africa\",\"antarctica\",\"asia\",\"australasia\",\"backward\",\"etcetera\",\"europe\",\"northamerica\",\"southamerica\",\"zone.tab\"],\"files\":32,\"manifest\":\"5a17a4ac483f9b965f03d611bd0a4caa044baf90a825cff4e6e4a4ebcb78f7ad\",\"members\":32,\"mode\":\"tzdata\",\"unpacked_bytes\":1352916}\n"
+    },
+    "mat-jsts-validation-core-tests": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "6fc6c2f936c169ca9fa5af15774c96a7069c69dc0d270ed26d821c2d39ce99eb",
+      "input_sha256": "47e58ae768c479495040d40b930526db1e611c2769359eeacea94aac9cbac5db",
+      "run_stdout": "{\"bytes\":886951,\"cases\":2830,\"files\":69,\"groups\":669,\"manifest\":\"7d18a83a95e47b5a90fd886af692028384d8fc4dbfbde05beed1f3a045f9f974\",\"mode\":\"json_tests\",\"valid_false\":1386,\"valid_true\":1444}\n",
+      "software": {
+        "name": "mat-jsts-validation-core-tests",
+        "version": "5010d028b8ad"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":886951,\"cases\":2830,\"files\":69,\"groups\":669,\"manifest\":\"7d18a83a95e47b5a90fd886af692028384d8fc4dbfbde05beed1f3a045f9f974\",\"mode\":\"json_tests\",\"valid_false\":1386,\"valid_true\":1444}\n"
+    },
+    "mat-jsts-validation-optional-tests": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "d766d92faadb2c5de3feed43e4a927a28fa0a380654cda0f18ed2bf9f6499185",
+      "input_sha256": "711042ed050526711a756d1eb6e5fb9f0cd532d5568f92699f8cd3cd25a23716",
+      "run_stdout": "{\"bytes\":92951,\"cases\":251,\"files\":13,\"groups\":78,\"manifest\":\"df50535097da5a66e4e8001facbe00011d3b66de5e15fbb4a57fd0d1cd88b0ef\",\"mode\":\"json_tests\",\"valid_false\":122,\"valid_true\":129}\n",
+      "software": {
+        "name": "mat-jsts-validation-optional-tests",
+        "version": "5010d028b8ad"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":92951,\"cases\":251,\"files\":13,\"groups\":78,\"manifest\":\"df50535097da5a66e4e8001facbe00011d3b66de5e15fbb4a57fd0d1cd88b0ef\",\"mode\":\"json_tests\",\"valid_false\":122,\"valid_true\":129}\n"
+    },
+    "mat-jsts-validation-proposals-tests": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "833aeb22aca0669269ba6b4dbd4c434f46ea7061d577eedbb5a7dec2f02f4ef5",
+      "input_sha256": "4c682c7d724c4b6284e6d1c951b82e0404ecabe5feb746685fceabea919ed864",
+      "run_stdout": "{\"bytes\":15990,\"cases\":38,\"files\":4,\"groups\":8,\"manifest\":\"31019aaedaffb70762be7994c21b41d6cb6234e4ba0bd350f2beb016e9ca0a95\",\"mode\":\"json_tests\",\"valid_false\":15,\"valid_true\":23}\n",
+      "software": {
+        "name": "mat-jsts-validation-proposals-tests",
+        "version": "5010d028b8ad"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":15990,\"cases\":38,\"files\":4,\"groups\":8,\"manifest\":\"31019aaedaffb70762be7994c21b41d6cb6234e4ba0bd350f2beb016e9ca0a95\",\"mode\":\"json_tests\",\"valid_false\":15,\"valid_true\":23}\n"
+    },
+    "mat-maxmind-test-databases": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "646b7d9a4a53d195c6424f98f0c18eae02cf0b11e524021baf535738ed0b8a24",
+      "input_sha256": "a3d804da5d5c0a4a26025b3b7dd630f072ada2b51d5ba47e3f0ca5453c7a572a",
+      "run_stdout": "{\"bytes\":35687,\"files\":4,\"located\":4,\"manifest\":\"b617101d3d78593b2b04d604c4b17a5a7ced9a84c406ce0b11fa01f328afb688\",\"marker_offsets\":{\"GeoIP2-City-Test.mmdb\":17752,\"GeoLite2-Country-Test.mmdb\":13081,\"MaxMind-DB-test-decoder.mmdb\":2885,\"MaxMind-DB-test-ipv4-24.mmdb\":919},\"mode\":\"maxmind\"}\n",
+      "software": {
+        "name": "mat-maxmind-test-databases",
+        "version": "139cf97d91ce"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":35687,\"files\":4,\"located\":4,\"manifest\":\"b617101d3d78593b2b04d604c4b17a5a7ced9a84c406ce0b11fa01f328afb688\",\"marker_offsets\":{\"GeoIP2-City-Test.mmdb\":17752,\"GeoLite2-Country-Test.mmdb\":13081,\"MaxMind-DB-test-decoder.mmdb\":2885,\"MaxMind-DB-test-ipv4-24.mmdb\":919},\"mode\":\"maxmind\"}\n"
+    },
+    "mat-mozilla-ca-bundle-20240702": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "9baadd2e1bd005b74a8ad1abcee3be8d44adf04ffe491948f4a1d05e9beecf4d",
+      "input_sha256": "046d56c83085d4d247fd791cf7ed146e38d4a39c55ff75948386356da59255af",
+      "run_stdout": "{\"blocks\":147,\"bytes\":228633,\"decoded_bytes\":156391,\"files\":1,\"labels\":{\"CERTIFICATE\":147},\"manifest\":\"efe41ffa81060a6e3ab4a7dc4a3eab85c0ae7418fb3ef98282cb288015b4a59e\",\"mode\":\"pem\"}\n",
+      "software": {
+        "name": "mat-mozilla-ca-bundle-20240702",
+        "version": "2024-07-02"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"blocks\":147,\"bytes\":228633,\"decoded_bytes\":156391,\"files\":1,\"labels\":{\"CERTIFICATE\":147},\"manifest\":\"efe41ffa81060a6e3ab4a7dc4a3eab85c0ae7418fb3ef98282cb288015b4a59e\",\"mode\":\"pem\"}\n"
+    },
+    "mat-nginx-config-templates": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "f2219905c11504b95a01a6281fde044f9960873cdbd6e55cf357fab0be95ed7f",
+      "input_sha256": "9306bd5e1391971d7a54db74a3132defad98b8bf5476904d7ab8fab768bea5e2",
+      "run_stdout": "{\"bytes\":11389,\"comments\":66,\"files\":6,\"lines\":301,\"manifest\":\"289cd8b70226c3399d9184074838416746e25e31536b29ff12ce53b5b6bdfb04\",\"mode\":\"text\",\"nonempty\":246,\"semicolon_lines\":200}\n",
+      "software": {
+        "name": "mat-nginx-config-templates",
+        "version": "37fe98355461"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":11389,\"comments\":66,\"files\":6,\"lines\":301,\"manifest\":\"289cd8b70226c3399d9184074838416746e25e31536b29ff12ce53b5b6bdfb04\",\"mode\":\"text\",\"nonempty\":246,\"semicolon_lines\":200}\n"
+    },
+    "mat-openssh-config-templates": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "e6b1518867dd95c46c2a873a08181d431baa98344e329806067dd73d2989caac",
+      "input_sha256": "a195636941b854a7cf3aecdf830d3cc01afb96585871019dd9dae527c00640ba",
+      "run_stdout": "{\"bytes\":4642,\"comments\":133,\"files\":2,\"lines\":162,\"manifest\":\"322a34b185f2cc076e2aad12f24f61dcc4da66d9dcff8a2a633e5d5b015079cb\",\"mode\":\"text\",\"nonempty\":135,\"semicolon_lines\":0}\n",
+      "software": {
+        "name": "mat-openssh-config-templates",
+        "version": "684995794575"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":4642,\"comments\":133,\"files\":2,\"lines\":162,\"manifest\":\"322a34b185f2cc076e2aad12f24f61dcc4da66d9dcff8a2a633e5d5b015079cb\",\"mode\":\"text\",\"nonempty\":135,\"semicolon_lines\":0}\n"
+    },
+    "mat-openssl-test-certs": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "e5d652044d798b779bcde5efeb317d46dba231e253c06437e0b93dc61adf5e33",
+      "input_sha256": "f07843e1745a347d7aec3876ecbc9d9d6ebbdd17ffb983db004db89bad16248c",
+      "run_stdout": "{\"blocks\":6,\"bytes\":6688,\"decoded_bytes\":4695,\"files\":6,\"labels\":{\"CERTIFICATE\":6},\"manifest\":\"5757452d0b63bb937b299e2d674fb90425ca1189ee74497c7afdc02be9cb5cb4\",\"mode\":\"pem\"}\n",
+      "software": {
+        "name": "mat-openssl-test-certs",
+        "version": "c523121f902f"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"blocks\":6,\"bytes\":6688,\"decoded_bytes\":4695,\"files\":6,\"labels\":{\"CERTIFICATE\":6},\"manifest\":\"5757452d0b63bb937b299e2d674fb90425ca1189ee74497c7afdc02be9cb5cb4\",\"mode\":\"pem\"}\n"
+    },
+    "mat-openvpn-config-samples": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "06b35926027de2b94f8bfeb409575fc154b878cb01c0b9ff27a0502aa69905ff",
+      "input_sha256": "61125ad2d07452a238525d1ec4e92242ab8b3f1e377534ab038d7f9953d5c8ed",
+      "run_stdout": "{\"bytes\":30882,\"comments\":411,\"files\":8,\"lines\":839,\"manifest\":\"552c3cec7ee21d9df1f4fa36654484e43f6e59f1196995d71d5339f219a36b8d\",\"mode\":\"text\",\"nonempty\":755,\"semicolon_lines\":0}\n",
+      "software": {
+        "name": "mat-openvpn-config-samples",
+        "version": "038a94bae57a"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":30882,\"comments\":411,\"files\":8,\"lines\":839,\"manifest\":\"552c3cec7ee21d9df1f4fa36654484e43f6e59f1196995d71d5339f219a36b8d\",\"mode\":\"text\",\"nonempty\":755,\"semicolon_lines\":0}\n"
+    },
+    "mat-psl-conformance-tests": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "1dbaf7d3de7acb5a7552df35ba524a87cb3edf0e073e6ee96aabda8f611a22dc",
+      "input_sha256": "73ee9ee36ceb5cd2ea599dd28d0839ec8d839f83d6f854028f196787dcefd627",
+      "run_stdout": "{\"bytes\":6628,\"files\":2,\"manifest\":\"0afe7b3ea80ce83f9fa508887924986c0cfe89eaa3f3bafad715025295b5d335\",\"mode\":\"psl\",\"rules\":{\"test_psl.txt\":78,\"tests.txt\":78},\"total_rules\":156}\n",
+      "software": {
+        "name": "mat-psl-conformance-tests",
+        "version": "fb7b2f6c14cf"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":6628,\"files\":2,\"manifest\":\"0afe7b3ea80ce83f9fa508887924986c0cfe89eaa3f3bafad715025295b5d335\",\"mode\":\"psl\",\"rules\":{\"test_psl.txt\":78,\"tests.txt\":78},\"total_rules\":156}\n"
+    },
+    "mat-redis-config-acl": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "e000f56f6870165321d1434ab07b83c0da4c622c6492b12a6b95e7012ed35bf1",
+      "input_sha256": "df442da83938f9fbc47e9c869978a62bd4da0b3ba35faf202ab34cba6da84931",
+      "run_stdout": "{\"bytes\":1126,\"comments\":5,\"files\":5,\"lines\":49,\"manifest\":\"f8c83c2b90d64b527517cfaf32cffaecf9e6ea3317f53c1fc8273c9a8f8a7070\",\"mode\":\"text\",\"nonempty\":42,\"semicolon_lines\":0}\n",
+      "software": {
+        "name": "mat-redis-config-acl",
+        "version": "f60370ce28b9"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":1126,\"comments\":5,\"files\":5,\"lines\":49,\"manifest\":\"f8c83c2b90d64b527517cfaf32cffaecf9e6ea3317f53c1fc8273c9a8f8a7070\",\"mode\":\"text\",\"nonempty\":42,\"semicolon_lines\":0}\n"
+    },
+    "mat-redis-rdb-fixtures": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "02bc8010a3c213c2c7df8ff043175f68a8ca70681d732fb39fa7e5e54c7635ad",
+      "input_sha256": "2c4d36409d2c687c051ec7b907064904c4f42cbcd6d21d2f29f9d1f6dce8b353",
+      "run_stdout": "{\"bytes\":3186,\"files\":9,\"manifest\":\"80b75af0311d3fdb30d2c5ef4e28a12e136ba3d608d34dbaa324c0b884234520\",\"mode\":\"redis_rdb\",\"redisfile\":9,\"versions\":[\"0003\",\"0004\",\"0007\",\"0008\",\"0009\",\"0010\"]}\n",
+      "software": {
+        "name": "mat-redis-rdb-fixtures",
+        "version": "f60370ce28b9"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":3186,\"files\":9,\"manifest\":\"80b75af0311d3fdb30d2c5ef4e28a12e136ba3d608d34dbaa324c0b884234520\",\"mode\":\"redis_rdb\",\"redisfile\":9,\"versions\":[\"0003\",\"0004\",\"0007\",\"0008\",\"0009\",\"0010\"]}\n"
+    },
+    "mat-sudo-config-examples": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "61947ba4f8134a700f5cd773b2555b4bc8eb630aa5a56c64d3bb1062262a7f2c",
+      "input_sha256": "8c9dbc6cb9bbc3fae71234a2a5d065313aa03f3c161aad1cd3f91c12deb32752",
+      "run_stdout": "{\"bytes\":18666,\"comments\":374,\"files\":3,\"lines\":521,\"manifest\":\"c792b496d3611812209baa92d9d5eab7205b54e92e7b314fd66676c9fbb76887\",\"mode\":\"text\",\"nonempty\":437,\"semicolon_lines\":1}\n",
+      "software": {
+        "name": "mat-sudo-config-examples",
+        "version": "1600300b770d"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":18666,\"comments\":374,\"files\":3,\"lines\":521,\"manifest\":\"c792b496d3611812209baa92d9d5eab7205b54e92e7b314fd66676c9fbb76887\",\"mode\":\"text\",\"nonempty\":437,\"semicolon_lines\":1}\n"
+    },
+    "mat-unicode-ucd-blocks-15.1.0": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "2adbf32c9594131334da69ae840a33b8e2ef5dde15cffad764ad47d624290478",
+      "input_sha256": "05aafcf78e20f4b2607e7aa27c96928a594fde7f64fd7c129b16b2908c4f8418",
+      "run_stdout": "{\"bytes\":10995,\"comments\":31,\"field_cells\":656,\"files\":1,\"lines\":364,\"manifest\":\"ef3317880d43177add12ca43032f73e1155661925bcaa76d479162bec53a34e1\",\"mode\":\"unicode\",\"records\":328}\n",
+      "software": {
+        "name": "mat-unicode-ucd-blocks-15.1.0",
+        "version": "15.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":10995,\"comments\":31,\"field_cells\":656,\"files\":1,\"lines\":364,\"manifest\":\"ef3317880d43177add12ca43032f73e1155661925bcaa76d479162bec53a34e1\",\"mode\":\"unicode\",\"records\":328}\n"
+    },
+    "mat-unicode-ucd-derivedcoreproperties-15.1.0": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "9fe3bfc621c7ad446ab68057508212a2d9d25c5ccb555ce58e4fdfb6a8ae4085",
+      "input_sha256": "ff7dc69be01146ee88aa1f3a32cc31aa7d01f04696d38a6d4b9dfcd4fcd223c8",
+      "run_stdout": "{\"bytes\":1072686,\"comments\":158,\"field_cells\":25364,\"files\":1,\"lines\":12832,\"manifest\":\"9d77a6c3d69f68c6c4d5b442c61e056183cb3e66306d7f142b5dddb0207a2ac1\",\"mode\":\"unicode\",\"records\":12581}\n",
+      "software": {
+        "name": "mat-unicode-ucd-derivedcoreproperties-15.1.0",
+        "version": "15.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":1072686,\"comments\":158,\"field_cells\":25364,\"files\":1,\"lines\":12832,\"manifest\":\"9d77a6c3d69f68c6c4d5b442c61e056183cb3e66306d7f142b5dddb0207a2ac1\",\"mode\":\"unicode\",\"records\":12581}\n"
+    },
+    "mat-unicode-ucd-derivedgeneralcategory-15.1.0": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "d194f063bfe9409165e70c10174a0b097c2e5c480c8b283d513b9f40a7667bae",
+      "input_sha256": "49cf106c6741b32f4d608a53452f512b6f4fd0f1946c8757534a871e664e4504",
+      "run_stdout": "{\"bytes\":268498,\"comments\":101,\"field_cells\":8018,\"files\":1,\"lines\":4233,\"manifest\":\"f8de2bf299196277c30fcf3cfa83d8420ac6713c8d6a40478420b38f2bec4f0c\",\"mode\":\"unicode\",\"records\":4009}\n",
+      "software": {
+        "name": "mat-unicode-ucd-derivedgeneralcategory-15.1.0",
+        "version": "15.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":268498,\"comments\":101,\"field_cells\":8018,\"files\":1,\"lines\":4233,\"manifest\":\"f8de2bf299196277c30fcf3cfa83d8420ac6713c8d6a40478420b38f2bec4f0c\",\"mode\":\"unicode\",\"records\":4009}\n"
+    },
+    "mat-unicode-ucd-idnatestv2-15.1.0": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "579bfb474c78809cd33c72060d47cc041f07cb55f7f4f5dcbb5271131f02bfba",
+      "input_sha256": "6c39930edf5a67bd878104f71e9a4f1aeb6a68f7cedb3c2638131969b158ed59",
+      "run_stdout": "{\"bytes\":749716,\"comments\":101,\"field_cells\":43855,\"files\":1,\"lines\":6374,\"manifest\":\"339b4fdd807f6426c03d0941dd80497e6e776ee88214febcd8db5112e2a11c2b\",\"mode\":\"unicode\",\"records\":6265}\n",
+      "software": {
+        "name": "mat-unicode-ucd-idnatestv2-15.1.0",
+        "version": "15.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":749716,\"comments\":101,\"field_cells\":43855,\"files\":1,\"lines\":6374,\"manifest\":\"339b4fdd807f6426c03d0941dd80497e6e776ee88214febcd8db5112e2a11c2b\",\"mode\":\"unicode\",\"records\":6265}\n"
+    },
+    "mat-unicode-ucd-namealiases-15.1.0": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "f6f0f34f83e654f568d90eab8ba511883be0a78fb0580df1d69534f0ad056f1d",
+      "input_sha256": "79a3a162fc5e2a0580cf12ad3aaab6e258bb0deb218329fab1cad0a4f539a2de",
+      "run_stdout": "{\"bytes\":16229,\"comments\":86,\"field_cells\":1419,\"files\":1,\"lines\":570,\"manifest\":\"b6c581ddb2e876da8a704dcbade0af4e7f59e1247dee9daefc04fda9f9de06ab\",\"mode\":\"unicode\",\"records\":473}\n",
+      "software": {
+        "name": "mat-unicode-ucd-namealiases-15.1.0",
+        "version": "15.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":16229,\"comments\":86,\"field_cells\":1419,\"files\":1,\"lines\":570,\"manifest\":\"b6c581ddb2e876da8a704dcbade0af4e7f59e1247dee9daefc04fda9f9de06ab\",\"mode\":\"unicode\",\"records\":473}\n"
+    },
+    "mat-unicode-ucd-proplist-15.1.0": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "1c9174562a9eb7bf4fe9a7b540e71faf25a6dadd4b4f399a25c4a5f80480d51b",
+      "input_sha256": "54a89147fea8b4f28648e73b896eba385fabf15abd53e1a20db359b61b5a2d02",
+      "run_stdout": "{\"bytes\":136397,\"comments\":83,\"field_cells\":3264,\"files\":1,\"lines\":1827,\"manifest\":\"61c4e61ec2d77ddf7124344db6d17cddfc07e60ab7320f5c882346f1b9bba7a7\",\"mode\":\"unicode\",\"records\":1632}\n",
+      "software": {
+        "name": "mat-unicode-ucd-proplist-15.1.0",
+        "version": "15.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":136397,\"comments\":83,\"field_cells\":3264,\"files\":1,\"lines\":1827,\"manifest\":\"61c4e61ec2d77ddf7124344db6d17cddfc07e60ab7320f5c882346f1b9bba7a7\",\"mode\":\"unicode\",\"records\":1632}\n"
+    },
+    "mat-unicode-ucd-scripts-15.1.0": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "fd04cccb60099e81e3eabf74a8dea7f702476a66eddc68e2207e24574306e8f1",
+      "input_sha256": "b8736cb121f4cc09ade67e9641365056a40cf97a435ba010b5a6bb6d34acbdfe",
+      "run_stdout": "{\"bytes\":184280,\"comments\":346,\"field_cells\":4386,\"files\":1,\"lines\":3033,\"manifest\":\"5bc2c4f1848d2b68ff57e5f440ce309e4a0320c72931cce3b7ceaeb8d25d7354\",\"mode\":\"unicode\",\"records\":2193}\n",
+      "software": {
+        "name": "mat-unicode-ucd-scripts-15.1.0",
+        "version": "15.1.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":184280,\"comments\":346,\"field_cells\":4386,\"files\":1,\"lines\":3033,\"manifest\":\"5bc2c4f1848d2b68ff57e5f440ce309e4a0320c72931cce3b7ceaeb8d25d7354\",\"mode\":\"unicode\",\"records\":2193}\n"
+    },
+    "mat-wireshark-classic-pcap": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "d231faabad43e3648793e5de7a1454e9fa99720844589185314544922685b47a",
+      "input_sha256": "9389c8c00f171d3408813dee9ada47297f788bda1f5eb0449351899d8c19e377",
+      "run_stdout": "{\"bytes\":2802,\"captures\":{\"arp.pcap\":{\"captured\":30,\"linktype\":107,\"packets\":1},\"dns-ooo.pcap\":{\"captured\":330,\"linktype\":1,\"packets\":4},\"gitOverTCP.pcap\":{\"captured\":494,\"linktype\":1,\"packets\":4},\"http-ooo2.pcap\":{\"captured\":400,\"linktype\":228,\"packets\":7},\"http.pcap\":{\"captured\":207,\"linktype\":1,\"packets\":1},\"ipv6.pcap\":{\"captured\":86,\"linktype\":1,\"packets\":1},\"nfs.pcap\":{\"captured\":362,\"linktype\":10,\"packets\":2},\"ntp.pcap\":{\"captured\":90,\"linktype\":1,\"packets\":1},\"retrans-tls.pcap\":{\"captured\":102,\"linktype\":228,\"packets\":2},\"tftp.pcap\":{\"captured\":77,\"linktype\":6,\"packets\":1}},\"files\":10,\"manifest\":\"53841267f28384ad5147a966481c7be2e789192a612b3e52bfb90532ffabd851\",\"mode\":\"pcap\",\"total_captured\":2178,\"total_packets\":24}\n",
+      "software": {
+        "name": "mat-wireshark-classic-pcap",
+        "version": "91fdcf8e29f8"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":2802,\"captures\":{\"arp.pcap\":{\"captured\":30,\"linktype\":107,\"packets\":1},\"dns-ooo.pcap\":{\"captured\":330,\"linktype\":1,\"packets\":4},\"gitOverTCP.pcap\":{\"captured\":494,\"linktype\":1,\"packets\":4},\"http-ooo2.pcap\":{\"captured\":400,\"linktype\":228,\"packets\":7},\"http.pcap\":{\"captured\":207,\"linktype\":1,\"packets\":1},\"ipv6.pcap\":{\"captured\":86,\"linktype\":1,\"packets\":1},\"nfs.pcap\":{\"captured\":362,\"linktype\":10,\"packets\":2},\"ntp.pcap\":{\"captured\":90,\"linktype\":1,\"packets\":1},\"retrans-tls.pcap\":{\"captured\":102,\"linktype\":228,\"packets\":2},\"tftp.pcap\":{\"captured\":77,\"linktype\":6,\"packets\":1}},\"files\":10,\"manifest\":\"53841267f28384ad5147a966481c7be2e789192a612b3e52bfb90532ffabd851\",\"mode\":\"pcap\",\"total_captured\":2178,\"total_packets\":24}\n"
+    },
+    "mat-wireshark-pcapng": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "0c4506aced4924a68315e34a182c054d2805e95dcabd9ea96bf5267bd1b98079",
+      "input_sha256": "f70d0bfb9b2118755a06d7a1cb59f21ab80ef3487d0733a898bbc52f5b9cf0d0",
+      "run_stdout": "{\"bytes\":789,\"captures\":{\"icmp.pcapng.gz\":{\"blocks\":4,\"interfaces\":1,\"packets\":2,\"sections\":1},\"protobuf_test_default_value.pcapng\":{\"blocks\":4,\"interfaces\":1,\"packets\":1,\"sections\":1}},\"files\":2,\"manifest\":\"6c03fec623ba57e55a2f4c68af2d1ccd75fac0c1b4885a8aaab7936ed7e394a0\",\"mode\":\"pcapng\",\"total_blocks\":8,\"total_packets\":3}\n",
+      "software": {
+        "name": "mat-wireshark-pcapng",
+        "version": "91fdcf8e29f8"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":789,\"captures\":{\"icmp.pcapng.gz\":{\"blocks\":4,\"interfaces\":1,\"packets\":2,\"sections\":1},\"protobuf_test_default_value.pcapng\":{\"blocks\":4,\"interfaces\":1,\"packets\":1,\"sections\":1}},\"files\":2,\"manifest\":\"6c03fec623ba57e55a2f4c68af2d1ccd75fac0c1b4885a8aaab7936ed7e394a0\",\"mode\":\"pcapng\",\"total_blocks\":8,\"total_packets\":3}\n"
+    },
+    "mat-xz-corrupt-streams": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "6d9dc1462e5dc02288f7fdc373ed233a2b8fe803633f372f9831b3ba9491a4e2",
+      "input_sha256": "cffc0e8436d3a5f40ba77ddf2f5d7a70c4228c51211d67a3b36b96c079b1f75a",
+      "run_stdout": "{\"bytes\":648,\"checked\":12,\"files\":12,\"manifest\":\"f41d794e18fec1ed1c42f4730ee54dffcf3f7afb716a84bf14ab1a4946d358c5\",\"mode\":\"xz_bad\",\"rejected\":12}\n",
+      "software": {
+        "name": "mat-xz-corrupt-streams",
+        "version": "3ec664d3f652"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":648,\"checked\":12,\"files\":12,\"manifest\":\"f41d794e18fec1ed1c42f4730ee54dffcf3f7afb716a84bf14ab1a4946d358c5\",\"mode\":\"xz_bad\",\"rejected\":12}\n"
+    },
+    "mat-xz-good-streams": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "bb4cf65bc67ad76347068d698298a6ddc48a356bae85f48524487b2fa69098ff",
+      "input_sha256": "f2895107bf121ff31f7a86e61f37cdebbafca22be437ce7ad4c6cc1f9806ac66",
+      "run_stdout": "{\"bytes\":1616,\"decoded_bytes\":992,\"decoded_files\":12,\"decoded_manifest\":\"410a514174b9339a3843d77a76e65ee3d32ae6efe85f2db683bf042db63e40df\",\"files\":12,\"manifest\":\"db8aef7b8fbce5fcf747249de14331590c816fe1cede1f462f2031d9dd993e0b\",\"mode\":\"xz_good\"}\n",
+      "software": {
+        "name": "mat-xz-good-streams",
+        "version": "3ec664d3f652"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":1616,\"decoded_bytes\":992,\"decoded_files\":12,\"decoded_manifest\":\"410a514174b9339a3843d77a76e65ee3d32ae6efe85f2db683bf042db63e40df\",\"files\":12,\"manifest\":\"db8aef7b8fbce5fcf747249de14331590c816fe1cede1f462f2031d9dd993e0b\",\"mode\":\"xz_good\"}\n"
+    },
+    "mat-yaml-test-suite-cases-a": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "c6b2ed509511553b5ad794484cf512e20bccfb34b3df455b3e9c446899fe6f4a",
+      "input_sha256": "26ec8b67f9839459b0ecfe1ffa10b55677277d65fb9e9cf71482cee6c45e8af8",
+      "run_stdout": "{\"bytes\":59410,\"directives\":0,\"end_markers\":0,\"files\":120,\"files_with_tab\":0,\"lines\":3561,\"manifest\":\"a54ebf0591dd2b32c9c2488f252e66daa3adbed8800522af717a9f6d3fedf809\",\"mode\":\"yaml\",\"nonempty\":3520,\"start_markers\":120}\n",
+      "software": {
+        "name": "mat-yaml-test-suite-cases-a",
+        "version": "da267a5c4782"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":59410,\"directives\":0,\"end_markers\":0,\"files\":120,\"files_with_tab\":0,\"lines\":3561,\"manifest\":\"a54ebf0591dd2b32c9c2488f252e66daa3adbed8800522af717a9f6d3fedf809\",\"mode\":\"yaml\",\"nonempty\":3520,\"start_markers\":120}\n"
+    },
+    "mat-yaml-test-suite-cases-b": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "9bb2eaf4c842787a8aebd35b062f3f0c336945983a0e57a2f2b30fa178d7c573",
+      "input_sha256": "45de75a9258151a4d98986505df15eccb09e60218e353f619ee33251850d3076",
+      "run_stdout": "{\"bytes\":57958,\"directives\":0,\"end_markers\":0,\"files\":120,\"files_with_tab\":0,\"lines\":3628,\"manifest\":\"648a88758c89cb10956e872d2aab7cd6e72c47e5c9e8a2172e609a46153b22da\",\"mode\":\"yaml\",\"nonempty\":3569,\"start_markers\":120}\n",
+      "software": {
+        "name": "mat-yaml-test-suite-cases-b",
+        "version": "da267a5c4782"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":57958,\"directives\":0,\"end_markers\":0,\"files\":120,\"files_with_tab\":0,\"lines\":3628,\"manifest\":\"648a88758c89cb10956e872d2aab7cd6e72c47e5c9e8a2172e609a46153b22da\",\"mode\":\"yaml\",\"nonempty\":3569,\"start_markers\":120}\n"
+    },
+    "mat-yaml-test-suite-cases-c": {
+      "artifact": "probe.pyc",
+      "artifact_sha256": "3914152d0da6db3662e139ad4e352d08b1764c325875fd0bcf29e7420ef0dd3c",
+      "input_sha256": "59aebb15577f96d13577206d6a299cc4eb642040da41d055340539fffdcdff55",
+      "run_stdout": "{\"bytes\":56963,\"directives\":0,\"end_markers\":0,\"files\":111,\"files_with_tab\":0,\"lines\":3583,\"manifest\":\"62dc625e9f4ed382e7dcc847642a7f8988615124f2fec5513296d5931ca75aee\",\"mode\":\"yaml\",\"nonempty\":3526,\"start_markers\":110}\n",
+      "software": {
+        "name": "mat-yaml-test-suite-cases-c",
+        "version": "da267a5c4782"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "inspect_material.py"
+      ],
+      "verify_stdout": "{\"bytes\":56963,\"directives\":0,\"end_markers\":0,\"files\":111,\"files_with_tab\":0,\"lines\":3583,\"manifest\":\"62dc625e9f4ed382e7dcc847642a7f8988615124f2fec5513296d5931ca75aee\",\"mode\":\"yaml\",\"nonempty\":3526,\"start_markers\":110}\n"
+    },
+    "sw-asn1crypto-1.5.1": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "b2e8d2473e2b74d7f9e0eecd6b8d1c56ad2385ee9f086ffd386af3495ba75c77",
+      "input_sha256": "2a2a847ae2012272802dbd995b54663dde1cd9ffa0b810e9ebb1490c843113eb",
+      "run_stdout": "{\"integer_hex\": \"02012a\", \"integer_value\": 42, \"oid_dotted\": \"1.2.840.113549.1.1.1\", \"oid_hex\": \"06092a864886f70d010101\"}\n",
+      "software": {
+        "name": "asn1crypto",
+        "version": "1.5.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"integer_hex\": \"02012a\", \"integer_value\": 42, \"oid_dotted\": \"1.2.840.113549.1.1.1\", \"oid_hex\": \"06092a864886f70d010101\"}\n"
+    },
+    "sw-base58-2.2.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "e981899d006e7f95472c1720afbb50cba72e76c824ab33f33a78e8cfa03df036",
+      "input_sha256": "7567550dfd421715ee92fdb47a43ad20a8db55d080719bec14111925e4606cd3",
+      "run_stdout": "{\"check\": \"3vQB7B6MrGQZaxCuFg4oh\", \"check_roundtrip\": \"hello world\", \"decoded\": \"hello world\", \"encoded\": \"StV1DL6CwTryKyV\"}\n",
+      "software": {
+        "name": "base58",
+        "version": "2.2.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"check\": \"3vQB7B6MrGQZaxCuFg4oh\", \"check_roundtrip\": \"hello world\", \"decoded\": \"hello world\", \"encoded\": \"StV1DL6CwTryKyV\"}\n"
+    },
+    "sw-bech32-1.2.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "91f4fb25e6b77fa3c2a2f4053c53747596eb42a6a479bcefb766b2e2e8637b26",
+      "input_sha256": "d09b457d726be58de95e9f8ba8e7a21f9de52b98a8deecb6698dbd48d0f5829a",
+      "run_stdout": "{\"address\": \"bc1qqqqsyqcyq5rqwzqfpg9scrgwpugpzysn4v0345\", \"program_hex\": \"000102030405060708090a0b0c0d0e0f10111213\", \"version\": 0}\n",
+      "software": {
+        "name": "bech32",
+        "version": "1.2.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"address\": \"bc1qqqqsyqcyq5rqwzqfpg9scrgwpugpzysn4v0345\", \"program_hex\": \"000102030405060708090a0b0c0d0e0f10111213\", \"version\": 0}\n"
+    },
+    "sw-crcmod-1.7": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "b4b44d36dbdeec11fd1a344fcacb7efac6d08c9a5ba38634513176f0c80da685",
+      "input_sha256": "b267ff8a79aeb2570ef67b8273b76d1a576c1954eba6556f9d58a2ab231edc36",
+      "run_stdout": "{\"crc16\": \"bb3d\", \"crc32\": \"cbf43926\", \"crc32_object\": \"cbf43926\"}\n",
+      "software": {
+        "name": "crcmod",
+        "version": "1.7"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"crc16\": \"bb3d\", \"crc32\": \"cbf43926\", \"crc32_object\": \"cbf43926\"}\n"
+    },
+    "sw-filetype-1.2.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "1d08bb645b957ca9f410776bd4b14ec2d9e8a459cf5b00470476e6caf7ef2d58",
+      "input_sha256": "75d48735f2b2fd85ee9c5363b171470c278cae8fdaee6040b7bcb8c94d230f23",
+      "run_stdout": "{\"elf\": {\"extension\": \"elf\", \"mime\": \"application/x-executable\"}, \"gif\": {\"extension\": \"gif\", \"mime\": \"image/gif\"}, \"pdf\": {\"extension\": \"pdf\", \"mime\": \"application/pdf\"}, \"png\": {\"extension\": \"png\", \"mime\": \"image/png\"}, \"zip\": {\"extension\": \"zip\", \"mime\": \"application/zip\"}}\n",
+      "software": {
+        "name": "filetype",
+        "version": "1.2.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"elf\": {\"extension\": \"elf\", \"mime\": \"application/x-executable\"}, \"gif\": {\"extension\": \"gif\", \"mime\": \"image/gif\"}, \"pdf\": {\"extension\": \"pdf\", \"mime\": \"application/pdf\"}, \"png\": {\"extension\": \"png\", \"mime\": \"image/png\"}, \"zip\": {\"extension\": \"zip\", \"mime\": \"application/zip\"}}\n"
+    },
+    "sw-itsdangerous-2.2.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "fb7f11a6eb7983fa135b2d3200efce0edac5243a5e5ad5d6cf7c3d28981c0937",
+      "input_sha256": "a2116f73afcd463660703a608e2a7e32e0378e7211ec6cec7be341168944b263",
+      "run_stdout": "{\"n\": 3, \"token\": \"eyJ1c2VyIjoiYWxpY2UiLCJuIjozfQ.OlPCythRb0te_Z6GFGZIQql8h0M\", \"user\": \"alice\"}\n",
+      "software": {
+        "name": "itsdangerous",
+        "version": "2.2.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"n\": 3, \"token\": \"eyJ1c2VyIjoiYWxpY2UiLCJuIjozfQ.OlPCythRb0te_Z6GFGZIQql8h0M\", \"user\": \"alice\"}\n"
+    },
+    "sw-pefile-2024.8.26": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "7d973cc0392098ea0deedcfd5dfbffd817830a5e64f8f5b5fd42d20fd3365c86",
+      "input_sha256": "fc0efc0d917da19d123f45a6ede7d4de9172ce069259daa3f2561242b3d86e08",
+      "run_stdout": "{\"entry_point\": \"0x1000\", \"image_base\": \"0x400000\", \"machine\": \"0x14c\", \"sections\": [[\".text\", \"0x1000\", 512]], \"subsystem\": 3}\n",
+      "software": {
+        "name": "pefile",
+        "version": "2024.8.26"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"entry_point\": \"0x1000\", \"image_base\": \"0x400000\", \"machine\": \"0x14c\", \"sections\": [[\".text\", \"0x1000\", 512]], \"subsystem\": 3}\n"
+    },
+    "sw-pyaes-1.6.1": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "d4ad3204d34796f467c0962ea902cec702e4b36f892d34e60822dbef115c4dfe",
+      "input_sha256": "01f4c91625c29d8cc1abbd625b6c4531e2c8a5e067b609d2e31be48e1bf1c300",
+      "run_stdout": "{\"ciphertext\": \"ff14dbe405cc0ee24d0de41289f0fc98\", \"match\": true, \"plaintext\": \"0123456789abcdef\"}\n",
+      "software": {
+        "name": "pyaes",
+        "version": "1.6.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"ciphertext\": \"ff14dbe405cc0ee24d0de41289f0fc98\", \"match\": true, \"plaintext\": \"0123456789abcdef\"}\n"
+    },
+    "sw-pycodestyle-2.14.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "92a526c37a49b051acaa63d3149208f645da6c0662a4dd5ccf3332cd7f2c55d7",
+      "input_sha256": "d39c317051ef99eafdad9ae955698124dc9a2f140521e41663e3ef3934a0b482",
+      "run_stdout": "{\"codes\": [\"E225\", \"E231\", \"E271\", \"E302\", \"E401\"], \"issues\": 6, \"version\": \"2.14.0\"}\n",
+      "software": {
+        "name": "pycodestyle",
+        "version": "2.14.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"codes\": [\"E225\", \"E231\", \"E271\", \"E302\", \"E401\"], \"issues\": 6, \"version\": \"2.14.0\"}\n"
+    },
+    "sw-pycparser-2.22": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "024244e55f55fee500535d36b3ae7df0cc98f3f1d27597aaf901a5c0043034ac",
+      "input_sha256": "652febe37f75ca54de7e999910ef816f65baf359b46df5c4056b1316632b7e85",
+      "run_stdout": "{\"count\": 2, \"functions\": [\"add\", \"mul\"]}\n",
+      "software": {
+        "name": "pycparser",
+        "version": "2.22"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"count\": 2, \"functions\": [\"add\", \"mul\"]}\n"
+    },
+    "sw-pyjwt-2.10.1": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "8c6a0ce60ce872efd5ed82085246cc717a2cb93607157ebb2db15544399d2b44",
+      "input_sha256": "e460f8710b1b8caecbbaece7340aaed1d73e98de5a7e109952f7286da4ad2180",
+      "run_stdout": "{\"n\": 3, \"sub\": \"demo\", \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vIiwibiI6M30.yT1_tVOvoBh6J5w9rzKjwNIVReaHVxD40KEQ5amiBBs\"}\n",
+      "software": {
+        "name": "pyjwt",
+        "version": "2.10.1"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"n\": 3, \"sub\": \"demo\", \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vIiwibiI6M30.yT1_tVOvoBh6J5w9rzKjwNIVReaHVxD40KEQ5amiBBs\"}\n"
+    },
+    "sw-pypng-0.20220715.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "e7d9ebaa34c7df0820bb4613b36150809e312081c88fca6b3cd1d5bd1d47d426",
+      "input_sha256": "f254f2aa4876ba6c2fd6c8a083a52447e0c51864246c073cd8f05f5ef150ccf2",
+      "run_stdout": "{\"bytes\": 76, \"height\": 2, \"pixels\": [[255, 0, 0, 255, 0, 255, 0, 255], [0, 0, 255, 255, 255, 255, 255, 0]], \"signature\": \"89504e470d0a1a0a\", \"width\": 2}\n",
+      "software": {
+        "name": "pypng",
+        "version": "0.20220715.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"bytes\": 76, \"height\": 2, \"pixels\": [[255, 0, 0, 255, 0, 255, 0, 255], [0, 0, 255, 255, 255, 255, 255, 0]], \"signature\": \"89504e470d0a1a0a\", \"width\": 2}\n"
+    },
+    "sw-python-json-pointer-3.0.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "7159dfb138de1c0d63fc2693dcde613c975fb8dd06ea424d399713a748ab5518",
+      "input_sha256": "302c985e96ebd948bb8b58b1725ccfb7c2aa421e282da4a410d22f679b76dd4c",
+      "run_stdout": "{\"original\": {\"a\": \"x\", \"b\": \"y\"}, \"parts\": [\"alpha\", \"1\", \"beta\"], \"updated\": {\"a\": \"z\", \"b\": \"y\"}, \"value\": 7}\n",
+      "software": {
+        "name": "jsonpointer",
+        "version": "3.0.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"original\": {\"a\": \"x\", \"b\": \"y\"}, \"parts\": [\"alpha\", \"1\", \"beta\"], \"updated\": {\"a\": \"z\", \"b\": \"y\"}, \"value\": 7}\n"
+    },
+    "sw-python-mnemonic-0.21": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "da3fe0532618ba1d699b150e1682e66732ed23c698a03048b017ab65f983c39f",
+      "input_sha256": "cad5066c2d6685c10150b53fb733727296ad7812b8cc94bbfcf4d84b21387934",
+      "run_stdout": "{\"language\": \"french\", \"seed_prefix\": \"b15ce3e368f5f6ca\", \"valid\": true, \"words\": [\"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abeille\"]}\n",
+      "software": {
+        "name": "mnemonic",
+        "version": "0.21"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"language\": \"french\", \"seed_prefix\": \"b15ce3e368f5f6ca\", \"valid\": true, \"words\": [\"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abaisser\", \"abeille\"]}\n"
+    },
+    "sw-python-six-1.17.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "e79309f96563c28357171723be28400c713a3f342afd030152dbe99b37b8d9ee",
+      "input_sha256": "c4e232e624a4fb0610193c835ed3305b509df0e257aebc98deaf1975371768cb",
+      "run_stdout": "{\"index\": 65, \"python3\": true, \"range\": [0, 1, 2], \"text\": \"ok\", \"version\": \"1.17.0\"}\n",
+      "software": {
+        "name": "six",
+        "version": "1.17.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"index\": 65, \"python3\": true, \"range\": [0, 1, 2], \"text\": \"ok\", \"version\": \"1.17.0\"}\n"
+    },
+    "sw-python-tabulate-0.9.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "11cd51545561f8c4d019a072e27a4b07c526cd524d8ef350b17c59d72f854723",
+      "input_sha256": "f67c6a9984c3785174beeeef2f2b384e3bb3370c09007f287ae5f742bedebe84",
+      "run_stdout": "{\"lines\": 9, \"table\": \"+--------+---------+\\n| name   |   value |\\n+========+=========+\\n| alpha  |       1 |\\n+--------+---------+\\n| beta   |      22 |\\n+--------+---------+\\n| gamma  |     333 |\\n+--------+---------+\"}\n",
+      "software": {
+        "name": "tabulate",
+        "version": "0.9.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"lines\": 9, \"table\": \"+--------+---------+\\n| name   |   value |\\n+========+=========+\\n| alpha  |       1 |\\n+--------+---------+\\n| beta   |      22 |\\n+--------+---------+\\n| gamma  |     333 |\\n+--------+---------+\"}\n"
+    },
+    "sw-rfc3986-2.0.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "83eb3d880b241d1515cd815d8f92d20dbd7e06d8ff31ef8cef092306677cc013",
+      "input_sha256": "49341b6be00341aad3b01c988adc9cbc7bb0ea27a38f2dfc1e0df7c384466ea9",
+      "run_stdout": "{\"fragment\": \"frag\", \"host\": \"example.com\", \"path\": \"/a/c\", \"port\": \"443\", \"query\": \"x=1\", \"scheme\": \"https\", \"valid\": true}\n",
+      "software": {
+        "name": "rfc3986",
+        "version": "2.0.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"fragment\": \"frag\", \"host\": \"example.com\", \"path\": \"/a/c\", \"port\": \"443\", \"query\": \"x=1\", \"scheme\": \"https\", \"valid\": true}\n"
+    },
+    "sw-shortuuid-1.0.13": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "b2e96af0ed306a478777d31b05e0473a07caf9314657cd00f56804256869b0b7",
+      "input_sha256": "78936c1c915bb5caee471954ac41944b00f37a0db2a3d87a783ffb80ea995c59",
+      "run_stdout": "{\"decoded\": \"00112233-4455-6677-8899-aabbccddeeff\", \"encoded\": \"22ghH4zaK3XvUrCp48wnCb\", \"name_uuid\": \"fNN8MfqFnJBY483pNo8hdX\"}\n",
+      "software": {
+        "name": "shortuuid",
+        "version": "1.0.13"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"decoded\": \"00112233-4455-6677-8899-aabbccddeeff\", \"encoded\": \"22ghH4zaK3XvUrCp48wnCb\", \"name_uuid\": \"fNN8MfqFnJBY483pNo8hdX\"}\n"
+    },
+    "sw-sortedcontainers-2.4.0": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "7c074f2c2f0826797c72e6b8a0c6e770648c9f9dd20a22a1430024a91eace345",
+      "input_sha256": "bbb117564ce052da3f4e5d35b4860acb0e519f78bbb5d986f58379870090c61b",
+      "run_stdout": "{\"keys\": [\"a\", \"b\", \"c\"], \"list\": [1, 1, 2, 3, 4, 5], \"set\": [1, 2, 3], \"version\": \"2.4.0\"}\n",
+      "software": {
+        "name": "sortedcontainers",
+        "version": "2.4.0"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"keys\": [\"a\", \"b\", \"c\"], \"list\": [1, 1, 2, 3, 4, 5], \"set\": [1, 2, 3], \"version\": \"2.4.0\"}\n"
+    },
+    "sw-xmltodict-0.14.2": {
+      "artifact": "app.pyc",
+      "artifact_sha256": "786ca879826ad8a216046d3c3f8087655917fa7c08f18bb82e3c991c0295373b",
+      "input_sha256": "309c5311dc835659309f88509a77819c25a8bafabc291a840d267926639dbd91",
+      "run_stdout": "{\"count\": 2, \"ids\": [\"1\", \"2\"], \"texts\": [\"alpha\", \"beta\"]}\n",
+      "software": {
+        "name": "xmltodict",
+        "version": "0.14.2"
+      },
+      "verify": [
+        "python3",
+        "-ISB",
+        "harness.py"
+      ],
+      "verify_stdout": "{\"count\": 2, \"ids\": [\"1\", \"2\"], \"texts\": [\"alpha\", \"beta\"]}\n"
+    }
+  },
+  "schema_version": 1,
+  "sources": {
+    "07ctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/07CTF/2026/",
+      "split": "train"
+    },
+    "0ctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0CTF/2021/Quals/pwn/",
+      "split": "train"
+    },
+    "0ctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0CTF/2023/",
+      "split": "train"
+    },
+    "0ctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0CTF/2024/",
+      "split": "train"
+    },
+    "0ctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0CTF/2025/",
+      "split": "train"
+    },
+    "0x41414141-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0x41414141/2021/",
+      "split": "train"
+    },
+    "0xfun-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0xFUN/2026/",
+      "split": "eval"
+    },
+    "0xl4ugh-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0xL4ugh/2024/",
+      "split": "train"
+    },
+    "0xv01d-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0xV01D/2026/",
+      "split": "eval"
+    },
+    "0xv01d-2026-v2": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/0xV01D/2026-V2/",
+      "split": "eval"
+    },
+    "1337up-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/1337UP/2023/",
+      "split": "train"
+    },
+    "1337up-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/1337UP/2024/",
+      "split": "train"
+    },
+    "47con-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/47CON/2026/rev/GhostInVault/",
+      "split": "eval"
+    },
+    "4ts-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/4TS/2024/",
+      "split": "train"
+    },
+    "africabattlectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AfricabattleCTF/2023/Quals/",
+      "split": "eval"
+    },
+    "africabattlectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AfricabattleCTF/2024/Quals/",
+      "split": "eval"
+    },
+    "airoverflow-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AirOverflow/2024/",
+      "split": "eval"
+    },
+    "aitu-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AITU/2026/Quals/",
+      "split": "eval"
+    },
+    "akasec-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Akasec/2024/",
+      "split": "train"
+    },
+    "alpacahack-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AlpacaHack/2024/",
+      "split": "train"
+    },
+    "amateursctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AmateursCTF/2023/",
+      "split": "train"
+    },
+    "amateursctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AmateursCTF/2024/",
+      "split": "train"
+    },
+    "amateursctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AmateursCTF/2025/web/Orange_Skies/",
+      "split": "train"
+    },
+    "angstromctf-2018": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/angstromCTF/2018/",
+      "split": "train"
+    },
+    "angstromctf-2019": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/angstromCTF/2019/",
+      "split": "train"
+    },
+    "angstromctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/angstromCTF/2021/",
+      "split": "train"
+    },
+    "angstromctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/angstromCTF/2024/misc/",
+      "split": "train"
+    },
+    "apoorvctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ApoorvCTF/2025/",
+      "split": "train"
+    },
+    "apoorvctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ApoorvCTF/2026/",
+      "split": "train"
+    },
+    "ara-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ARA/2026/",
+      "split": "eval"
+    },
+    "asis-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ASIS/2023/",
+      "split": "eval"
+    },
+    "asis-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ASIS/2024/",
+      "split": "eval"
+    },
+    "asis-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ASIS/2025/",
+      "split": "eval"
+    },
+    "asis-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ASIS/2026/Quals/",
+      "split": "eval"
+    },
+    "asn1crypto": {
+      "prefix": "https://files.pythonhosted.org/packages/de/cf/d547feed25b5244fcb9392e288ff9fdc3280b10260362fc45d37a798a6ee/",
+      "split": "train"
+    },
+    "atcwintervibescommunity-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ATCWinterVibesCommunity/2026/",
+      "split": "eval"
+    },
+    "auvergnhack-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Auvergnhack/2025/",
+      "split": "eval"
+    },
+    "axiom-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Axiom/2026/",
+      "split": "eval"
+    },
+    "azureassassinalliance-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/AzureAssassinAlliance/2023/",
+      "split": "eval"
+    },
+    "b01lers-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/b01lers/2021/",
+      "split": "train"
+    },
+    "b01lers-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/b01lers/2024/",
+      "split": "train"
+    },
+    "b01lers-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/b01lers/2025/",
+      "split": "train"
+    },
+    "b01lers-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/b01lers/2026/rev/Favorite_Potato/",
+      "split": "train"
+    },
+    "backdoorctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BackdoorCTF/2023/",
+      "split": "eval"
+    },
+    "backdoorctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BackdoorCTF/2024/",
+      "split": "eval"
+    },
+    "backdoorctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BackdoorCTF/2025/",
+      "split": "eval"
+    },
+    "backdoorctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BackdoorCTF/2026/",
+      "split": "eval"
+    },
+    "balsn-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Balsn/2023/",
+      "split": "eval"
+    },
+    "base58": {
+      "prefix": "https://files.pythonhosted.org/packages/2e/8f/aa482d3d94f23f3401610c5e6dd1087e86839e6e463fd3d4c7b2702e707e/",
+      "split": "train"
+    },
+    "bauhinia-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Bauhinia/2023/web/River_Crab_Extinction/",
+      "split": "eval"
+    },
+    "bcactf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BCACTF/2023/",
+      "split": "train"
+    },
+    "bcactf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BCACTF/2024/",
+      "split": "train"
+    },
+    "bcactf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BCACTF/2025/",
+      "split": "train"
+    },
+    "bdsec-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BDSec/2023/",
+      "split": "eval"
+    },
+    "bdsec-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BDSec/2025/rev/TasmotaHack/",
+      "split": "eval"
+    },
+    "bearcat-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Bearcat/2024/",
+      "split": "train"
+    },
+    "bearcat-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Bearcat/2025/",
+      "split": "train"
+    },
+    "bearcat-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Bearcat/2026/",
+      "split": "train"
+    },
+    "bech32": {
+      "prefix": "https://files.pythonhosted.org/packages/ab/fe/b67ac9b123e25a3c1b8fc3f3c92648804516ab44215adb165284e024c43f/",
+      "split": "train"
+    },
+    "bhackari-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Bhackari/2026/",
+      "split": "train"
+    },
+    "bi0sctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/bi0sCTF/2024/",
+      "split": "eval"
+    },
+    "bitsctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BITSCTF/2024/",
+      "split": "train"
+    },
+    "bitsctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BITSCTF/2025/",
+      "split": "train"
+    },
+    "bitsctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BITSCTF/2026/",
+      "split": "train"
+    },
+    "bkctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BKCTF/2026/",
+      "split": "train"
+    },
+    "bkisc-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BKISC/2026/",
+      "split": "train"
+    },
+    "blitzctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlitzCTF/2025/",
+      "split": "train"
+    },
+    "block-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Block/2023/",
+      "split": "eval"
+    },
+    "block-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Block/2024/",
+      "split": "eval"
+    },
+    "blockharbor-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlockHarbor/2023/",
+      "split": "eval"
+    },
+    "blockharbor-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlockHarbor/2024/",
+      "split": "eval"
+    },
+    "bluearena-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlueArena/2025/",
+      "split": "eval"
+    },
+    "bluehens-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlueHens/2023/",
+      "split": "train"
+    },
+    "bluehens-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlueHens/2024/",
+      "split": "train"
+    },
+    "bluehens-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlueHens/2026/",
+      "split": "train"
+    },
+    "bluewater-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BlueWater/2024/",
+      "split": "eval"
+    },
+    "boroctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BoroCTF/2026/",
+      "split": "train"
+    },
+    "braekerctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BraekerCTF/2024/",
+      "split": "eval"
+    },
+    "breachctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BreachCTF/2025/",
+      "split": "eval"
+    },
+    "breakthesyntax-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BreakTheSyntax/2021/",
+      "split": "eval"
+    },
+    "breakthesyntax-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BreakTheSyntax/2023/",
+      "split": "eval"
+    },
+    "breakthesyntax-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BreakTheSyntax/2024/",
+      "split": "eval"
+    },
+    "brics-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BRICS+/2023/Quals/",
+      "split": "eval"
+    },
+    "brics-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BRICS+/2024/Quals/",
+      "split": "eval"
+    },
+    "broncoctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BroncoCTF/2024/",
+      "split": "eval"
+    },
+    "brunnerctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BrunnerCTF/2025/",
+      "split": "train"
+    },
+    "brunnerctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BrunnerCTF/2026/",
+      "split": "train"
+    },
+    "bsidesalgiers-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesAlgiers/2025/",
+      "split": "eval"
+    },
+    "bsidesalgiers-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesAlgiers/2026/",
+      "split": "eval"
+    },
+    "bsidesmumbai-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesMumbai/2024/",
+      "split": "eval"
+    },
+    "bsidesmumbai-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesMumbai/2025/",
+      "split": "eval"
+    },
+    "bsidessf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesSF/2021/",
+      "split": "train"
+    },
+    "bsidessf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesSF/2024/",
+      "split": "train"
+    },
+    "bsidessf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesSF/2026/",
+      "split": "train"
+    },
+    "bsidestlv-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BSidesTLV/2023/",
+      "split": "eval"
+    },
+    "btctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BTCTF/2024/",
+      "split": "eval"
+    },
+    "buckeyectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BuckeyeCTF/2023/",
+      "split": "train"
+    },
+    "buckeyectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BuckeyeCTF/2024/",
+      "split": "train"
+    },
+    "buckeyectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BuckeyeCTF/2025/",
+      "split": "train"
+    },
+    "bushbash-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BushBash/2026/",
+      "split": "eval"
+    },
+    "bxmctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BxMCTF/2023/",
+      "split": "eval"
+    },
+    "byuctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BYUCTF/2023/",
+      "split": "train"
+    },
+    "byuctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BYUCTF/2024/",
+      "split": "train"
+    },
+    "byuctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BYUCTF/2025/",
+      "split": "train"
+    },
+    "byuctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/BYUCTF/2026/",
+      "split": "train"
+    },
+    "cakectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CakeCTF/2023/",
+      "split": "eval"
+    },
+    "cccamp-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CCCamp/2023/",
+      "split": "eval"
+    },
+    "chinook-database": {
+      "prefix": "https://github.com/lerocha/chinook-database/blob/7f67772503d71ba90f19283c38e93923addb43fa/ChinookDatabase/DataSources/",
+      "split": "train"
+    },
+    "cisa-cybersecurity-advisories": {
+      "prefix": "https://www.cisa.gov/news-events/cybersecurity-advisories/",
+      "split": "train"
+    },
+    "codefest-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Codefest/2025/",
+      "split": "eval"
+    },
+    "codegate-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Codegate/2023/Quals/",
+      "split": "eval"
+    },
+    "codegate-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Codegate/2024/Quals/",
+      "split": "eval"
+    },
+    "codegate-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Codegate/2025/Quals/web/",
+      "split": "eval"
+    },
+    "codegate-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Codegate/2026/Quals/",
+      "split": "eval"
+    },
+    "codevinci-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CodeVinci/2026/",
+      "split": "eval"
+    },
+    "compfest-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/COMPFEST/2023/",
+      "split": "train"
+    },
+    "compfest-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/COMPFEST/2024/",
+      "split": "train"
+    },
+    "compfest-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/COMPFEST/2026/",
+      "split": "train"
+    },
+    "corctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/corCTF/2023/",
+      "split": "train"
+    },
+    "corctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/corCTF/2024/",
+      "split": "train"
+    },
+    "corctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/corCTF/2025/",
+      "split": "train"
+    },
+    "cornctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/cornCTF/2025/",
+      "split": "train"
+    },
+    "cpctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CPCTF/2024/",
+      "split": "train"
+    },
+    "cpctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CPCTF/2025/",
+      "split": "train"
+    },
+    "cpctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CPCTF/2026/",
+      "split": "train"
+    },
+    "cpython-test": {
+      "prefix": "https://github.com/python/cpython/",
+      "split": "train"
+    },
+    "cr3-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/cr3/2024/",
+      "split": "train"
+    },
+    "cratectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CrateCTF/2024/",
+      "split": "train"
+    },
+    "cratectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CrateCTF/2025/",
+      "split": "train"
+    },
+    "crcmod": {
+      "prefix": "https://files.pythonhosted.org/packages/6b/b0/e595ce2a2527e169c3bcd6c33d2473c1918e0b7f6826a043ca1245dd4e5b/",
+      "split": "train"
+    },
+    "crest-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CREST/2026/rev/Ghost_Machine/",
+      "split": "eval"
+    },
+    "crewctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CrewCTF/2023/",
+      "split": "train"
+    },
+    "crewctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CrewCTF/2024/",
+      "split": "train"
+    },
+    "crewctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CrewCTF/2025/",
+      "split": "train"
+    },
+    "crhc-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CRHC/2025/",
+      "split": "eval"
+    },
+    "cruxipher-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/cruXipher/2024/",
+      "split": "train"
+    },
+    "cruxipher-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/cruXipher/2026/",
+      "split": "train"
+    },
+    "cryovault-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Cryovault/2026/Quals/",
+      "split": "train"
+    },
+    "cryptonite-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CryptoNite/2026/",
+      "split": "eval"
+    },
+    "cryptoverse-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Cryptoverse/2023/crypto/",
+      "split": "eval"
+    },
+    "csaw-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CSAW/2021/Quals/rev/ransomwaRE/",
+      "split": "eval"
+    },
+    "csaw-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CSAW/2023/Quals/",
+      "split": "eval"
+    },
+    "csaw-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CSAW/2024/Quals/",
+      "split": "eval"
+    },
+    "cscg-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CSCG/2025/",
+      "split": "train"
+    },
+    "cscg-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CSCG/2026/",
+      "split": "train"
+    },
+    "ctfac-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CTF@AC/2025/Quals/",
+      "split": "train"
+    },
+    "ctfac-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CTF@AC/2026/Quals/",
+      "split": "train"
+    },
+    "ctfcit-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CTF@CIT/2024/",
+      "split": "train"
+    },
+    "ctfzone-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CTFZone/2023/Quals/",
+      "split": "eval"
+    },
+    "ctfzone-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CTFZone/2024/Quals/",
+      "split": "eval"
+    },
+    "ctfzone-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CTFZone/2025/Quals/",
+      "split": "eval"
+    },
+    "ctrlspace-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Ctrl+Space/2025/Quals/",
+      "split": "train"
+    },
+    "cubectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CubeCTF/2025/",
+      "split": "eval"
+    },
+    "cursedctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CursedCTF/2024/Quals/",
+      "split": "train"
+    },
+    "cyberapocalypse-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyberApocalypse/2025/",
+      "split": "train"
+    },
+    "cybercoliseum-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Cybercoliseum/2023/",
+      "split": "train"
+    },
+    "cybercoliseum-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Cybercoliseum/2024/",
+      "split": "train"
+    },
+    "cybergame-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyberGame/2026/",
+      "split": "eval"
+    },
+    "cybergon-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CYBERGON/2023/",
+      "split": "eval"
+    },
+    "cyberheroines-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyberHeroines/2023/",
+      "split": "eval"
+    },
+    "cyberleague-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyberLeague/2025/",
+      "split": "eval"
+    },
+    "cybersecurityrumble-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyberSecurityRumble/2023/Quals/",
+      "split": "train"
+    },
+    "cybersecurityrumble-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyberSecurityRumble/2024/Quals/",
+      "split": "train"
+    },
+    "cyberspace-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyberSpace/2024/",
+      "split": "train"
+    },
+    "cybhackctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CybHackCTF/2024/web/Microservice_Shitlord/",
+      "split": "eval"
+    },
+    "cygenix-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Cygenix/2024/",
+      "split": "eval"
+    },
+    "cykor-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/CyKor/2025/",
+      "split": "eval"
+    },
+    "d3ctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/D3CTF/2024/",
+      "split": "train"
+    },
+    "d3ctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/D3CTF/2025/",
+      "split": "train"
+    },
+    "dalctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DalCTF/2026/",
+      "split": "train"
+    },
+    "damctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DamCTF/2021/",
+      "split": "train"
+    },
+    "damctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DamCTF/2024/",
+      "split": "train"
+    },
+    "darkcon-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/darkCON/2021/",
+      "split": "train"
+    },
+    "davincictf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DaVinciCTF/2025/",
+      "split": "train"
+    },
+    "dawgctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DawgCTF/2021/",
+      "split": "train"
+    },
+    "dawgctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DawgCTF/2024/",
+      "split": "train"
+    },
+    "dawgctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DawgCTF/2025/",
+      "split": "train"
+    },
+    "dawgctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DawgCTF/2026/",
+      "split": "train"
+    },
+    "deadface-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DEADFACE/2023/",
+      "split": "eval"
+    },
+    "deadsec-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DeadSec/2023/",
+      "split": "train"
+    },
+    "deadsec-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DeadSec/2024/",
+      "split": "train"
+    },
+    "deadsec-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DeadSec/2025/",
+      "split": "train"
+    },
+    "defcamp-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Defcamp/2024/Quals/",
+      "split": "eval"
+    },
+    "defcon-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DEFCON/2021/Quals/",
+      "split": "eval"
+    },
+    "defcon-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DEFCON/2024/Quals/",
+      "split": "eval"
+    },
+    "defcon-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DEFCON/2026/Quals/",
+      "split": "eval"
+    },
+    "dicectf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DiceCTF/2021/",
+      "split": "train"
+    },
+    "dicectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DiceCTF/2024/Quals/",
+      "split": "train"
+    },
+    "dicectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DiceCTF/2025/Quals/",
+      "split": "train"
+    },
+    "dicectf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DiceCTF/2026/Quals/crypto/plane_or_exchange/",
+      "split": "train"
+    },
+    "dreamhack-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Dreamhack/2025/",
+      "split": "train"
+    },
+    "dreamhackinvitational-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DreamhackInvitational/2025/Quals/",
+      "split": "train"
+    },
+    "duckerz-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DUCKERZ/2026/",
+      "split": "eval"
+    },
+    "ductf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DownUnderCTF/2021/crypto/Secuchat/",
+      "split": "train"
+    },
+    "ductf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DownUnderCTF/2023/",
+      "split": "train"
+    },
+    "ductf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DownUnderCTF/2024/",
+      "split": "train"
+    },
+    "ductf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/DownUnderCTF/2025/",
+      "split": "train"
+    },
+    "ecw-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ECW/2025/Quals/",
+      "split": "eval"
+    },
+    "ehax-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/EHAX/2025/",
+      "split": "train"
+    },
+    "ehax-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/EHAX/2026/",
+      "split": "train"
+    },
+    "ekoparty-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/EKOPARTY/2024/",
+      "split": "train"
+    },
+    "enigmaxplore-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/EnigmaXplore/2024/",
+      "split": "eval"
+    },
+    "enigmaxplore-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/EnigmaXplore/2025/",
+      "split": "eval"
+    },
+    "fectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/FE-CTF/2023/",
+      "split": "train"
+    },
+    "file": {
+      "prefix": "https://github.com/file/file/tree/30349adcf563d00c361ead15fd93b336565d2ae8/magic/",
+      "split": "train"
+    },
+    "filetype": {
+      "prefix": "https://files.pythonhosted.org/packages/bb/29/745f7d30d47fe0f251d3ad3dc2978a23141917661998763bebb6da007eb1/",
+      "split": "train"
+    },
+    "fortid-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/FortID/2024/",
+      "split": "train"
+    },
+    "fortid-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/FortID/2026/",
+      "split": "train"
+    },
+    "fromdusktilldawn-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/FromDuskTillDawn/2026/Quals/",
+      "split": "train"
+    },
+    "fullweakengineer-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/FullWeakEngineer/2025/",
+      "split": "train"
+    },
+    "gaslightctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GaslightCTF/2026/",
+      "split": "train"
+    },
+    "gcc-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GCC/2024/",
+      "split": "train"
+    },
+    "glacierctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GlacierCTF/2023/",
+      "split": "train"
+    },
+    "glacierctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GlacierCTF/2024/",
+      "split": "train"
+    },
+    "glacierctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GlacierCTF/2025/",
+      "split": "train"
+    },
+    "glacierctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GlacierCTF/2026/",
+      "split": "train"
+    },
+    "googlectf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GoogleCTF/2021/hw/PCIVault_1/",
+      "split": "train"
+    },
+    "googlectf-2022": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GoogleCTF/2022/web/Postviewer/",
+      "split": "train"
+    },
+    "googlectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GoogleCTF/2023/",
+      "split": "train"
+    },
+    "googlectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GoogleCTF/2024/",
+      "split": "train"
+    },
+    "googlectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GoogleCTF/2025/",
+      "split": "train"
+    },
+    "gpn-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GPN/2025/",
+      "split": "train"
+    },
+    "gpn-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GPN/2026/",
+      "split": "train"
+    },
+    "greycattheflag-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GreyCatTheFlag/2023/Quals/",
+      "split": "train"
+    },
+    "greycattheflag-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GreyCatTheFlag/2024/Quals/",
+      "split": "train"
+    },
+    "greycattheflag-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GreyCatTheFlag/2025/",
+      "split": "train"
+    },
+    "greycattheflag-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/GreyCatTheFlag/2026/Quals/",
+      "split": "train"
+    },
+    "h4ckc0n-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/h4ckc0n/2025/crypto/encryptionService/",
+      "split": "train"
+    },
+    "h4ckc0n-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/h4ckc0n/2026/",
+      "split": "train"
+    },
+    "h7ctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/H7CTF/2024/",
+      "split": "train"
+    },
+    "h7ctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/H7CTF/2025/",
+      "split": "train"
+    },
+    "hackappatoi-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Hackappatoi/2023/",
+      "split": "train"
+    },
+    "hackastra-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HackAstra/2026/",
+      "split": "eval"
+    },
+    "hackersplayground-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HackersPlayground/2023/",
+      "split": "train"
+    },
+    "hacklu-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Hack.lu/2023/",
+      "split": "eval"
+    },
+    "hacklu-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Hack.lu/2024/",
+      "split": "eval"
+    },
+    "hacklu-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Hack.lu/2025/pwn/UPPACKNING/",
+      "split": "eval"
+    },
+    "hacklu-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Hack.lu/2026/",
+      "split": "eval"
+    },
+    "hackorn-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Hackorn/2025/Quals/",
+      "split": "eval"
+    },
+    "haruulzangi-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Haruulzangi/2026/Quals/",
+      "split": "eval"
+    },
+    "hasblctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HASBLCTF/2026/",
+      "split": "eval"
+    },
+    "heroctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HeroCTF/2023/",
+      "split": "train"
+    },
+    "hicybercon-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HICyberCon/2026/",
+      "split": "train"
+    },
+    "hitcon-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HITCON/2023/Quals/",
+      "split": "eval"
+    },
+    "hitcon-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HITCON/2024/Quals/",
+      "split": "eval"
+    },
+    "hitcon-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HITCON/2025/",
+      "split": "eval"
+    },
+    "hitcon-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HITCON/2026/pwn/SPI_TPM/",
+      "split": "eval"
+    },
+    "hivectf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HiveCTF/2026/",
+      "split": "train"
+    },
+    "hkcert-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HKCERT/2024/Quals/",
+      "split": "train"
+    },
+    "hkustfirebird-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HKUSTFirebird/2024/",
+      "split": "train"
+    },
+    "hsctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HSCTF/2023/",
+      "split": "train"
+    },
+    "humanvsmachine-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/HumanVsMachine/2026/",
+      "split": "train"
+    },
+    "hxp-2020": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/hxp/2020/",
+      "split": "train"
+    },
+    "hxp-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/hxp/2025/",
+      "split": "train"
+    },
+    "iana-tzdata": {
+      "prefix": "https://data.iana.org/time-zones/releases/",
+      "split": "train"
+    },
+    "idekctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/idekCTF/2024/pwn/Busy_Gambler_Pwner/",
+      "split": "eval"
+    },
+    "idekctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/idekCTF/2025/web/CTFinder/",
+      "split": "eval"
+    },
+    "ierae-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/IERAE/2024/",
+      "split": "train"
+    },
+    "ierae-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/IERAE/2025/",
+      "split": "train"
+    },
+    "ietf-rfc-series": {
+      "prefix": "https://www.rfc-editor.org/rfc/",
+      "split": "train"
+    },
+    "imaginaryctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ImaginaryCTF/2021/",
+      "split": "train"
+    },
+    "imaginaryctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ImaginaryCTF/2023/",
+      "split": "train"
+    },
+    "imaginaryctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ImaginaryCTF/2024/",
+      "split": "train"
+    },
+    "incognito-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/INCOGNITO/2024/crypto/Di_Dah/",
+      "split": "eval"
+    },
+    "incognito-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/INCOGNITO/2026/",
+      "split": "eval"
+    },
+    "infobahn-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Infobahn/2025/",
+      "split": "train"
+    },
+    "init-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/InIt/2026/",
+      "split": "eval"
+    },
+    "insomnihack-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/insomnihack/2024/Quals/",
+      "split": "eval"
+    },
+    "irisctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/IrisCTF/2024/",
+      "split": "train"
+    },
+    "irisctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/IrisCTF/2025/",
+      "split": "train"
+    },
+    "iron-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/IRON/2024/",
+      "split": "train"
+    },
+    "itsdangerous": {
+      "prefix": "https://github.com/pallets/itsdangerous/tree/",
+      "split": "train"
+    },
+    "jailctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/JailCTF/2025/",
+      "split": "train"
+    },
+    "jailctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/JailCTF/2026/",
+      "split": "train"
+    },
+    "jerseyctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/JerseyCTF/2024/",
+      "split": "train"
+    },
+    "jerseyctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/JerseyCTF/2025/",
+      "split": "train"
+    },
+    "jerseyctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/JerseyCTF/2026/",
+      "split": "train"
+    },
+    "jsts-validation": {
+      "prefix": "https://github.com/json-schema-org/JSON-Schema-Test-Suite/tree/5010d028b8ad1ae1cce4ee85e495730cd38f374a/validation/",
+      "split": "train"
+    },
+    "juniorcrypt-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Junior.Crypt/2025/forensic/White_Cat_in_a_White_Room/",
+      "split": "eval"
+    },
+    "justctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/justCTF/2021/pwn/qmail/",
+      "split": "train"
+    },
+    "justctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/justCTF/2023/",
+      "split": "train"
+    },
+    "justctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/justCTF/2024/Quals/",
+      "split": "train"
+    },
+    "k17-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/K17/2025/",
+      "split": "train"
+    },
+    "k17-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/K17/2026/",
+      "split": "train"
+    },
+    "kalmarctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KalmarCTF/2024/",
+      "split": "train"
+    },
+    "kalmarctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KalmarCTF/2025/",
+      "split": "train"
+    },
+    "kalmarctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KalmarCTF/2026/",
+      "split": "train"
+    },
+    "kashi-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Kashi/2025/",
+      "split": "train"
+    },
+    "kashi-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Kashi/2026/",
+      "split": "train"
+    },
+    "kbxac-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KBxAc/2026/",
+      "split": "eval"
+    },
+    "kitctfctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KITCTFCTF/2023/",
+      "split": "train"
+    },
+    "knightctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KnightCTF/2024/",
+      "split": "train"
+    },
+    "knightctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KnightCTF/2025/",
+      "split": "train"
+    },
+    "kubstu-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/KubSTU/2026/",
+      "split": "train"
+    },
+    "l3akctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/L3akCTF/2024/",
+      "split": "train"
+    },
+    "l3akctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/L3akCTF/2025/",
+      "split": "train"
+    },
+    "l3akctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/L3akCTF/2026/",
+      "split": "train"
+    },
+    "l3hctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/L3HCTF/2024/",
+      "split": "train"
+    },
+    "l3hctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/L3HCTF/2025/",
+      "split": "train"
+    },
+    "l3m0n-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/L3m0n/2026/Quals/",
+      "split": "eval"
+    },
+    "la-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LA/2024/",
+      "split": "train"
+    },
+    "la-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LA/2025/",
+      "split": "train"
+    },
+    "la-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LA/2026/",
+      "split": "train"
+    },
+    "lagncrash-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LagNCrash/2026/",
+      "split": "eval"
+    },
+    "lakectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LakeCTF/2023/Quals/",
+      "split": "train"
+    },
+    "lakectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LakeCTF/2024/Quals/",
+      "split": "train"
+    },
+    "lakectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LakeCTF/2025/Quals/",
+      "split": "train"
+    },
+    "lakectf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LakeCTF/2026/Quals/rev/",
+      "split": "train"
+    },
+    "lexingtoninformaticstournament-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LexingtonInformaticsTournament/2023/",
+      "split": "train"
+    },
+    "lexingtoninformaticstournament-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LexingtonInformaticsTournament/2025/rev/jailpy3/",
+      "split": "train"
+    },
+    "lexingtoninformaticstournament-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LexingtonInformaticsTournament/2026/",
+      "split": "train"
+    },
+    "lilacctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LilacCTF/2026/",
+      "split": "train"
+    },
+    "line-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LINE/2024/web/one_time_read/",
+      "split": "train"
+    },
+    "line-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LINE/2025/",
+      "split": "train"
+    },
+    "lyknctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/LYKNCTF/2026/",
+      "split": "train"
+    },
+    "m0lecon-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/m0leCon/2023/Quals/",
+      "split": "train"
+    },
+    "m0lecon-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/m0leCon/2024/Quals/",
+      "split": "train"
+    },
+    "m0lecon-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/m0leCon/2025/Quals/",
+      "split": "train"
+    },
+    "maltactf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MaltaCTF/2025/Quals/",
+      "split": "train"
+    },
+    "maplectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MapleCTF/2023/",
+      "split": "train"
+    },
+    "mapna-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Mapna/2024/",
+      "split": "eval"
+    },
+    "maxmind": {
+      "prefix": "https://github.com/maxmind/MaxMind-DB/tree/139cf97d91ce0580741f7466a7eb34acc83ae940/",
+      "split": "train"
+    },
+    "mctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MCTF/2023/Quals/",
+      "split": "train"
+    },
+    "mctf-2023-junior": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MCTF/2023-Junior/Quals/",
+      "split": "train"
+    },
+    "mctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MCTF/2024/Quals/web/Yet_another_note_taking_app/",
+      "split": "train"
+    },
+    "metactf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MetaCTF/2025/",
+      "split": "train"
+    },
+    "midnightflag-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MidnightFlag/2024/",
+      "split": "eval"
+    },
+    "midnightflag-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MidnightFlag/2026/",
+      "split": "eval"
+    },
+    "midnightsun-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MidnightSun/2024/Quals/",
+      "split": "train"
+    },
+    "midnightsun-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MidnightSun/2026/Quals/",
+      "split": "train"
+    },
+    "mimic-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Mimic/2026/misc/Perpetual_Leak/",
+      "split": "eval"
+    },
+    "mipt-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MIPT/2026/Quals/",
+      "split": "train"
+    },
+    "mitre-attack-enterprise-v20.2": {
+      "prefix": "https://attack.mitre.org/techniques/",
+      "split": "train"
+    },
+    "mitre-cwe-v5.1": {
+      "prefix": "https://cwe.mitre.org/data/definitions/",
+      "split": "train"
+    },
+    "mntcrlctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MntcrlCTF/2026/",
+      "split": "train"
+    },
+    "mozilla-ca": {
+      "prefix": "https://curl.se/ca/",
+      "split": "train"
+    },
+    "must-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/MUST/2023/Quals/pwn/",
+      "split": "eval"
+    },
+    "n00bzctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/n00bzCTF/2023/",
+      "split": "train"
+    },
+    "n00bzctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/n00bzCTF/2024/",
+      "split": "train"
+    },
+    "n0psctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/N0PSctf/2025/",
+      "split": "eval"
+    },
+    "n0v4ctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/N0v4CTF/2026/",
+      "split": "eval"
+    },
+    "n1ctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/N1CTF/2023/",
+      "split": "train"
+    },
+    "n1ctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/N1CTF/2024/",
+      "split": "train"
+    },
+    "n1ctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/N1CTF/2025/",
+      "split": "train"
+    },
+    "nahamcon-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NahamCon/2021/",
+      "split": "train"
+    },
+    "nahamcon-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NahamCon/2023/",
+      "split": "train"
+    },
+    "nahamcon-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NahamCon/2024/",
+      "split": "train"
+    },
+    "nahamcon-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NahamCon/2025/",
+      "split": "train"
+    },
+    "newportblakectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NewportBlakeCTF/2023/",
+      "split": "eval"
+    },
+    "newyear-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NewYear/2024/",
+      "split": "train"
+    },
+    "newyear-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NewYear/2026/",
+      "split": "train"
+    },
+    "nexhunt-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NexHunt/2025/",
+      "split": "train"
+    },
+    "nexus-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Nexus/2024/",
+      "split": "train"
+    },
+    "nginx": {
+      "prefix": "https://github.com/nginx/nginx/tree/37fe98355461d2f03d73e6a8e82ac4e4cd85d711/",
+      "split": "train"
+    },
+    "nist-csrc-sp800": {
+      "prefix": "https://csrc.nist.gov/pubs/sp/800/",
+      "split": "train"
+    },
+    "nist-nvd-cve-2.0": {
+      "prefix": "https://nvd.nist.gov/vuln/detail/",
+      "split": "train"
+    },
+    "nitectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/niteCTF/2023/",
+      "split": "train"
+    },
+    "nitectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/niteCTF/2024/",
+      "split": "train"
+    },
+    "nitectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/niteCTF/2025/",
+      "split": "train"
+    },
+    "nitectf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/niteCTF/2026/",
+      "split": "train"
+    },
+    "nns-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NNS/2025/",
+      "split": "train"
+    },
+    "nns-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NNS/2026/",
+      "split": "train"
+    },
+    "novruzctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NovruzCTF/2026/",
+      "split": "train"
+    },
+    "nowruz-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Nowruz/2025/",
+      "split": "train"
+    },
+    "ntuah4ck-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/NTUA_H4CK/2024/",
+      "split": "eval"
+    },
+    "nullconhackim-2023-goa": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/nullconHackIM/2023-Goa/",
+      "split": "train"
+    },
+    "nullconhackim-2025-berlin": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/nullconHackIM/2025-Berlin/",
+      "split": "train"
+    },
+    "nullconhackim-2026-goa": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/nullconHackIM/2026-Goa/",
+      "split": "train"
+    },
+    "openecsc-2024-round3": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/openECSC/2024-round3/web/Fuper_Fibernetic_Interpolator/",
+      "split": "eval"
+    },
+    "openecsc-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/openECSC/2025/pwn/http202/",
+      "split": "eval"
+    },
+    "openssh": {
+      "prefix": "https://github.com/openssh/openssh-portable/blob/6849957945754e6551e515f41e8cf3937cda222d/",
+      "split": "train"
+    },
+    "openssl": {
+      "prefix": "https://github.com/openssl/openssl/tree/c523121f902fde2929909dc7f76b13ceb4961efe/test/",
+      "split": "train"
+    },
+    "openvpn": {
+      "prefix": "https://github.com/OpenVPN/openvpn/tree/038a94bae57a446cc74be9c8386ee475246836f1/sample/",
+      "split": "train"
+    },
+    "osctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/OSCTF/2024/",
+      "split": "eval"
+    },
+    "osuigaming-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/osuigaming/2024/",
+      "split": "train"
+    },
+    "osuigaming-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/osuigaming/2025/",
+      "split": "train"
+    },
+    "outbackoverflow-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/OutbackOverflow/2026/",
+      "split": "eval"
+    },
+    "owasp-cheatsheets": {
+      "prefix": "https://cheatsheetseries.owasp.org/cheatsheets/",
+      "split": "train"
+    },
+    "p3rf3ctr00t-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/P3rf3ctr00t/2025/",
+      "split": "eval"
+    },
+    "paradigm-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Paradigm/2023/",
+      "split": "train"
+    },
+    "pascalctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PascalCTF/2026/",
+      "split": "train"
+    },
+    "patriotctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PatriotCTF/2023/",
+      "split": "train"
+    },
+    "patriotctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PatriotCTF/2024/",
+      "split": "train"
+    },
+    "patriotctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PatriotCTF/2025/",
+      "split": "train"
+    },
+    "pearl-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Pearl/2024/",
+      "split": "eval"
+    },
+    "pefile": {
+      "prefix": "https://github.com/erocarrera/pefile/tree/",
+      "split": "train"
+    },
+    "picoctf-2019": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/picoCTF/2019/",
+      "split": "train"
+    },
+    "pingctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/pingCTF/2023/",
+      "split": "train"
+    },
+    "pingctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/pingCTF/2025/pwn/tick_tock/",
+      "split": "train"
+    },
+    "plaidctf-2020": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PlaidCTF/2020/rev/reee/",
+      "split": "eval"
+    },
+    "plaidctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PlaidCTF/2025/",
+      "split": "eval"
+    },
+    "platypwn-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Platypwn/2023/",
+      "split": "train"
+    },
+    "platypwn-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Platypwn/2024/rev/Antihash/",
+      "split": "train"
+    },
+    "platypwn-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Platypwn/2025/",
+      "split": "train"
+    },
+    "platypwn-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Platypwn/2026/",
+      "split": "train"
+    },
+    "plfanzen-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/plfanzen/2026/",
+      "split": "train"
+    },
+    "pointeroverflow-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PointerOverflow/2023/",
+      "split": "train"
+    },
+    "pointeroverflow-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PointerOverflow/2024/",
+      "split": "train"
+    },
+    "potluck-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Potluck/2023/",
+      "split": "train"
+    },
+    "pragyan-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Pragyan/2021/crypto/Crypto_Artifice/",
+      "split": "train"
+    },
+    "pragyan-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Pragyan/2025/",
+      "split": "train"
+    },
+    "pragyan-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Pragyan/2026/",
+      "split": "train"
+    },
+    "psl": {
+      "prefix": "https://github.com/publicsuffix/list/tree/fb7b2f6c14cfb03225337305b59adbc9a0fadc1e/",
+      "split": "train"
+    },
+    "psychctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PsychCTF/2026/",
+      "split": "eval"
+    },
+    "pwnsec-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PwnSec/2024/",
+      "split": "train"
+    },
+    "pwnsec-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PwnSec/2025/",
+      "split": "train"
+    },
+    "pwnsec-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/PwnSec/2026/",
+      "split": "train"
+    },
+    "pyaes": {
+      "prefix": "https://github.com/ricmoo/pyaes/tree/",
+      "split": "train"
+    },
+    "pycodestyle": {
+      "prefix": "https://github.com/PyCQA/pycodestyle/tree/",
+      "split": "train"
+    },
+    "pycparser": {
+      "prefix": "https://github.com/eliben/pycparser/tree/",
+      "split": "train"
+    },
+    "pyjwt": {
+      "prefix": "https://github.com/jpadilla/pyjwt/tree/",
+      "split": "train"
+    },
+    "pypng": {
+      "prefix": "https://files.pythonhosted.org/packages/93/cd/112f092ec27cca83e0516de0a3368dbd9128c187fb6b52aaaa7cde39c96d/",
+      "split": "train"
+    },
+    "python-json-pointer": {
+      "prefix": "https://github.com/stefankoegl/python-json-pointer/tree/",
+      "split": "train"
+    },
+    "python-mnemonic": {
+      "prefix": "https://github.com/trezor/python-mnemonic/tree/",
+      "split": "train"
+    },
+    "python-six": {
+      "prefix": "https://github.com/benjaminp/six/tree/",
+      "split": "train"
+    },
+    "python-tabulate": {
+      "prefix": "https://github.com/astanin/python-tabulate/tree/",
+      "split": "train"
+    },
+    "qnqsec-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/QnQSec/2025/",
+      "split": "eval"
+    },
+    "questcon-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/QUESTCON/2023/",
+      "split": "eval"
+    },
+    "questcon-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/QUESTCON/2024/",
+      "split": "eval"
+    },
+    "r3ctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/R3CTF/2024/",
+      "split": "train"
+    },
+    "r3ctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/R3CTF/2025/",
+      "split": "train"
+    },
+    "rctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RCTF/2025/",
+      "split": "train"
+    },
+    "realworld-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RealWorld/2024/",
+      "split": "eval"
+    },
+    "redis": {
+      "prefix": "https://github.com/redis/redis/blob/f60370ce28b946c1146dcea77c9c399d39601aaa/tests/assets/",
+      "split": "train"
+    },
+    "redshifteclipse2-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RedShift.Eclipse2/2024/Quals/",
+      "split": "train"
+    },
+    "rfc3986": {
+      "prefix": "https://files.pythonhosted.org/packages/85/40/1520d68bfa07ab5a6f065a186815fb6610c86fe957bc065754e47f7b0840/",
+      "split": "train"
+    },
+    "ritsec-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RITSEC/2021/rev/SamuraiInfection/",
+      "split": "train"
+    },
+    "ritsec-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RITSEC/2024/",
+      "split": "train"
+    },
+    "ritsec-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RITSEC/2025/",
+      "split": "train"
+    },
+    "ritsec-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RITSEC/2026/",
+      "split": "train"
+    },
+    "rstcon-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RSTCON/2026/",
+      "split": "train"
+    },
+    "rvcexiitbxycf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/RVCExIITBxYCF/2024/",
+      "split": "eval"
+    },
+    "sandiego-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SanDiego/2024/",
+      "split": "train"
+    },
+    "sas-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SAS/2025/Quals/",
+      "split": "eval"
+    },
+    "sas-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SAS/2026/Quals/",
+      "split": "eval"
+    },
+    "scarlet-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Scarlet/2026/",
+      "split": "eval"
+    },
+    "scriptctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ScriptCTF/2025/",
+      "split": "train"
+    },
+    "scriptctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ScriptCTF/2026/",
+      "split": "train"
+    },
+    "sctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SCTF/2024/",
+      "split": "train"
+    },
+    "seccon-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SECCON/2023/Quals/",
+      "split": "train"
+    },
+    "seccon-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SECCON/2024/Quals/",
+      "split": "train"
+    },
+    "seccon-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SECCON/2025/Quals/",
+      "split": "train"
+    },
+    "secleaf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SecLeaf/2026/",
+      "split": "train"
+    },
+    "securinets-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Securinets/2023/Quals/",
+      "split": "eval"
+    },
+    "securinets-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Securinets/2024/Quals/rev/Exodia/",
+      "split": "eval"
+    },
+    "securinets-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Securinets/2025/Quals/",
+      "split": "eval"
+    },
+    "securinets-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Securinets/2026/Quals/hw/A_Whisper_in_the_Air/",
+      "split": "eval"
+    },
+    "seetf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SEETF/2023/",
+      "split": "train"
+    },
+    "sekaictf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SekaiCTF/2023/",
+      "split": "train"
+    },
+    "sekaictf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SekaiCTF/2025/",
+      "split": "train"
+    },
+    "sekaictf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SekaiCTF/2026/web/Filtered_Reality/",
+      "split": "train"
+    },
+    "shakti-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Shakti/2021/",
+      "split": "eval"
+    },
+    "shortuuid": {
+      "prefix": "https://files.pythonhosted.org/packages/8c/e2/bcf761f3bff95856203f9559baf3741c416071dd200c0fc19fad7f078f86/",
+      "split": "train"
+    },
+    "shunyactf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/ShunyaCTF/2024/",
+      "split": "eval"
+    },
+    "sillyctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SillyCTF/2025/",
+      "split": "train"
+    },
+    "sknbctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/sknbCTF/2025/",
+      "split": "train"
+    },
+    "smileyctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/smileyCTF/2025/",
+      "split": "train"
+    },
+    "snakectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/snakeCTF/2023/",
+      "split": "train"
+    },
+    "snakectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/snakeCTF/2024/Quals/crypto/BackToTheFORK/",
+      "split": "train"
+    },
+    "snakectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/snakeCTF/2025/Quals/",
+      "split": "train"
+    },
+    "sortedcontainers": {
+      "prefix": "https://files.pythonhosted.org/packages/e8/c4/ba2f8066cceb6f23394729afe52f3bf7adec04bf9ed2c820b39e19299111/",
+      "split": "train"
+    },
+    "spaceheroes-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SpaceHeroes/2024/",
+      "split": "eval"
+    },
+    "spookyctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SpookyCTF/2023/",
+      "split": "train"
+    },
+    "spookyctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SpookyCTF/2024/",
+      "split": "train"
+    },
+    "springforwardctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SpringForwardCTF/2024/",
+      "split": "eval"
+    },
+    "squ1rrel-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/squ1rrel/2024/",
+      "split": "train"
+    },
+    "squ1rrel-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/squ1rrel/2026/",
+      "split": "train"
+    },
+    "srdnlen-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Srdnlen/2023/",
+      "split": "eval"
+    },
+    "srdnlen-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Srdnlen/2025/",
+      "split": "eval"
+    },
+    "srdnlen-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Srdnlen/2026/Quals/",
+      "split": "eval"
+    },
+    "starctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/StarCTF/2023/",
+      "split": "train"
+    },
+    "sudo": {
+      "prefix": "https://github.com/sudo-project/sudo/tree/1600300b770de15dfeaf233911882e5d96115164/",
+      "split": "train"
+    },
+    "sunshinectf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SunshineCTF/2021/",
+      "split": "train"
+    },
+    "sunshinectf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SunshineCTF/2023/misc/Knowledge_Repository/",
+      "split": "train"
+    },
+    "sunshinectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SunshineCTF/2024/",
+      "split": "train"
+    },
+    "sunshinectf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SunshineCTF/2025/",
+      "split": "train"
+    },
+    "susctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SUSCTF/2025/",
+      "split": "train"
+    },
+    "swampctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SwampCTF/2024/",
+      "split": "eval"
+    },
+    "swampctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/SwampCTF/2025/",
+      "split": "eval"
+    },
+    "taipanbyte-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TaipanByte/2026/",
+      "split": "train"
+    },
+    "tamuctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TAMUctf/2021/",
+      "split": "train"
+    },
+    "tamuctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TAMUctf/2024/",
+      "split": "train"
+    },
+    "tamuctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TAMUctf/2025/",
+      "split": "train"
+    },
+    "tamuctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TAMUctf/2026/",
+      "split": "train"
+    },
+    "tcp1p-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TCP1P/2023/",
+      "split": "train"
+    },
+    "tcp1p-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TCP1P/2024/",
+      "split": "train"
+    },
+    "teamitaly-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TeamItaly/2023/",
+      "split": "train"
+    },
+    "tenable-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Tenable/2021/",
+      "split": "train"
+    },
+    "tetctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TetCTF/2024/",
+      "split": "eval"
+    },
+    "texsaw-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TexSAW/2024/",
+      "split": "train"
+    },
+    "texsaw-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TexSAW/2025/rev/",
+      "split": "train"
+    },
+    "texsaw-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TexSAW/2026/crypto/The_Imitation_Game/",
+      "split": "train"
+    },
+    "tfc-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TFC/2021/crypto/HOLIDAY/",
+      "split": "train"
+    },
+    "tfc-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TFC/2023/",
+      "split": "train"
+    },
+    "tfc-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TFC/2024/",
+      "split": "train"
+    },
+    "tfc-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TFC/2025/",
+      "split": "train"
+    },
+    "thcon-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/THCon/2024/",
+      "split": "train"
+    },
+    "thcon-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/THCon/2025/",
+      "split": "train"
+    },
+    "thecyberjawarainternational-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TheCyberJawaraInternational/2024/",
+      "split": "eval"
+    },
+    "themctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/THEMCTF/2026/",
+      "split": "train"
+    },
+    "thjcc-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/THJCC/2024/misc/Genshin_Impact_account_leaked/",
+      "split": "train"
+    },
+    "thjcc-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/THJCC/2026/",
+      "split": "train"
+    },
+    "thjcc-2026-summer": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/THJCC/2026-Summer/",
+      "split": "train"
+    },
+    "tjctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TJCTF/2023/",
+      "split": "train"
+    },
+    "tjctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TJCTF/2024/",
+      "split": "train"
+    },
+    "tjctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TJCTF/2025/",
+      "split": "train"
+    },
+    "tjctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TJCTF/2026/",
+      "split": "train"
+    },
+    "tkbctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/tkbctf/2026/",
+      "split": "train"
+    },
+    "tpctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TPCTF/2023/",
+      "split": "train"
+    },
+    "tpctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TPCTF/2025/",
+      "split": "train"
+    },
+    "tracebash-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TraceBash/2026/",
+      "split": "eval"
+    },
+    "trx-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TRX/2025/",
+      "split": "train"
+    },
+    "trx-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TRX/2026/",
+      "split": "train"
+    },
+    "tsg-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TSG/2023/web/",
+      "split": "train"
+    },
+    "tsg-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TSG/2024/crypto/Who_is_the_Outlier/",
+      "split": "train"
+    },
+    "tsg-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TSG/2025/",
+      "split": "train"
+    },
+    "tuctf-2022": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TUCTF/2022/crypto/MakingTheRounds/",
+      "split": "eval"
+    },
+    "tuctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TUCTF/2024/",
+      "split": "eval"
+    },
+    "tuctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/TUCTF/2026/",
+      "split": "eval"
+    },
+    "uctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UCTF/2023/",
+      "split": "train"
+    },
+    "uctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UCTF/2024/",
+      "split": "train"
+    },
+    "ugra-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Ugra/2024/Quals/web/Alarm_clock/",
+      "split": "eval"
+    },
+    "ugra-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Ugra/2025/Quals/",
+      "split": "eval"
+    },
+    "uiuctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UIUCTF/2023/",
+      "split": "train"
+    },
+    "uiuctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UIUCTF/2024/",
+      "split": "train"
+    },
+    "uiuctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UIUCTF/2025/",
+      "split": "train"
+    },
+    "uiuctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UIUCTF/2026/",
+      "split": "train"
+    },
+    "ulisse-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Ulisse/2025/",
+      "split": "eval"
+    },
+    "umassctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UMassCTF/2021/crypto/Factoring_is_Fun/",
+      "split": "train"
+    },
+    "umassctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UMassCTF/2024/",
+      "split": "train"
+    },
+    "umassctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UMassCTF/2025/",
+      "split": "train"
+    },
+    "umassctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UMassCTF/2026/",
+      "split": "train"
+    },
+    "umdctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UMDCTF/2024/",
+      "split": "train"
+    },
+    "umdctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UMDCTF/2026/",
+      "split": "train"
+    },
+    "unbreakableinternational-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UNbreakableInternational/2024/crypto/krotate/",
+      "split": "eval"
+    },
+    "unbreakableinternational-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UNbreakableInternational/2025/Quals/",
+      "split": "eval"
+    },
+    "unbreakableinternational-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UNbreakableInternational/2026/",
+      "split": "eval"
+    },
+    "undutmaning-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Undutmaning/2024/",
+      "split": "train"
+    },
+    "undutmaning-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Undutmaning/2026/",
+      "split": "train"
+    },
+    "unicode-ucd": {
+      "prefix": "https://www.unicode.org/Public/",
+      "split": "train"
+    },
+    "universal-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Universal/2026/",
+      "split": "eval"
+    },
+    "uoftctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UofTCTF/2024/",
+      "split": "eval"
+    },
+    "uoftctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UofTCTF/2025/",
+      "split": "eval"
+    },
+    "uoftctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UofTCTF/2026/forensic/Baby_Exfil/",
+      "split": "eval"
+    },
+    "upctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/upCTF/2026/",
+      "split": "train"
+    },
+    "urchinsecaware-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UrchinSecAware/2024/",
+      "split": "eval"
+    },
+    "urchinsectanzanianational-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UrchinSecTanzaniaNational/2024/forensic/Plugged/",
+      "split": "eval"
+    },
+    "usc-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/USC/2024/web/Spooky_Query_Leaks/",
+      "split": "eval"
+    },
+    "utctf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UTCTF/2021/",
+      "split": "train"
+    },
+    "utctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UTCTF/2024/",
+      "split": "train"
+    },
+    "utctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UTCTF/2025/crypto/Espathra_Csatu_Banette/",
+      "split": "train"
+    },
+    "utctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/UTCTF/2026/",
+      "split": "train"
+    },
+    "v1t-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/V1T/2025/",
+      "split": "train"
+    },
+    "v1t-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/V1T/2026/",
+      "split": "train"
+    },
+    "volgactf-2021": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/VolgaCTF/2021/Quals/",
+      "split": "train"
+    },
+    "volgactf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/VolgaCTF/2024/Quals/",
+      "split": "train"
+    },
+    "volgactf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/VolgaCTF/2025/Quals/",
+      "split": "train"
+    },
+    "volgactf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/VolgaCTF/2026/Quals/",
+      "split": "train"
+    },
+    "vsctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/vsCTF/2023/",
+      "split": "train"
+    },
+    "vsctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/vsCTF/2024/",
+      "split": "train"
+    },
+    "vuwctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/VuwCTF/2025/",
+      "split": "eval"
+    },
+    "vuwctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/VuwCTF/2026/web/moosespell/",
+      "split": "eval"
+    },
+    "wacon-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WACON/2023/Quals/",
+      "split": "train"
+    },
+    "wanictf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WaniCTF/2024/",
+      "split": "train"
+    },
+    "wannagamechampionship-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WannaGameChampionship/2023/",
+      "split": "train"
+    },
+    "wannagamechampionship-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WannaGameChampionship/2025/",
+      "split": "train"
+    },
+    "wargamesmy-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Wargames.MY/2024/",
+      "split": "train"
+    },
+    "watctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WATCTF/2025/",
+      "split": "eval"
+    },
+    "webarena-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WebArena/2025/forensic/SHADOWS/",
+      "split": "eval"
+    },
+    "why-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WHY/2025/Finals/",
+      "split": "eval"
+    },
+    "winja-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Winja/2023/",
+      "split": "train"
+    },
+    "winja-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Winja/2025/rev/",
+      "split": "train"
+    },
+    "wireshark": {
+      "prefix": "https://github.com/wireshark/wireshark/blob/91fdcf8e29f8e423dd4baed3646606f1508d5a54/test/captures/",
+      "split": "train"
+    },
+    "wmctf-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WMCTF/2023/",
+      "split": "train"
+    },
+    "wmctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WMCTF/2024/",
+      "split": "train"
+    },
+    "wolvctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WolvCTF/2024/",
+      "split": "train"
+    },
+    "wolvctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WolvCTF/2025/forensic/PicturePerfect/",
+      "split": "train"
+    },
+    "wolvctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WolvCTF/2026/",
+      "split": "train"
+    },
+    "worldwide-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WorldWide/2024/",
+      "split": "train"
+    },
+    "worldwide-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WorldWide/2025/",
+      "split": "train"
+    },
+    "wreckctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WRECKCTF/2026/",
+      "split": "train"
+    },
+    "wxmctf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/WxMCTF/2024/",
+      "split": "eval"
+    },
+    "x3ctf-2025": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/x3CTF/2025/",
+      "split": "train"
+    },
+    "x3ctf-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/x3CTF/2026/",
+      "split": "train"
+    },
+    "xctfdubhectf-2024": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/XCTF-DubheCTF/2024/",
+      "split": "train"
+    },
+    "xmltodict": {
+      "prefix": "https://github.com/martinblech/xmltodict/tree/",
+      "split": "train"
+    },
+    "xz": {
+      "prefix": "https://github.com/tukaani-project/xz/blob/3ec664d3f652133136587a51d4505b1abe1acdd7/tests/files/",
+      "split": "train"
+    },
+    "yaml-test-suite": {
+      "prefix": "https://github.com/yaml/yaml-test-suite/blob/da267a5c4782e7361e82889e76c0dc7df0e1e870/src/",
+      "split": "train"
+    },
+    "z0d1ak-2026": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/Z0d1ak/2026/Quals/",
+      "split": "train"
+    },
+    "zer0pts-2023": {
+      "prefix": "https://raw.githubusercontent.com/sajjadium/ctf-archives/d0bfa1841a3db4b0e790105ac10f002bd5ed8b00/ctfs/zer0pts/2023/web/Plain_Blog/",
+      "split": "eval"
+    }
+  }
+}

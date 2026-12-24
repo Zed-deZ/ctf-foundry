@@ -1,0 +1,40 @@
+#!/usr/bin/python3
+"""Toy vault helper: derive a mask stream from the unlock code and reveal the payload."""
+import hashlib
+import sys
+from pathlib import Path
+
+VAULT_FILE = "__VAULT_FILE__"
+MAGIC = b"__VAULT_MAGIC__\n"
+
+
+def stream(code, size):
+    out = bytearray()
+    counter = 0
+    while len(out) < size:
+        out.extend(hashlib.sha256(("%s:%d" % (code, counter)).encode("utf-8")).digest())
+        counter += 1
+    return bytes(out[:size])
+
+
+def unmask(code, data):
+    keys = stream(code, len(data))
+    return bytes(a ^ b for a, b in zip(data, keys))
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("usage: toyvault.py <code>", file=sys.stderr)
+        return 2
+    code = sys.argv[1].strip()
+    data = (Path(__file__).resolve().parent / VAULT_FILE).read_bytes()
+    plain = unmask(code, data)
+    if not plain.startswith(MAGIC):
+        print("locked", file=sys.stderr)
+        return 1
+    sys.stdout.buffer.write(plain[len(MAGIC):])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

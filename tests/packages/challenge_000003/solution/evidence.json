@@ -1,0 +1,17 @@
+{
+  "observations": [
+    "lantern 由模板 lantern.c.in 按 parameters.json 渲染后以固定工具链编译并剥离符号；两次独立构建字节一致，且与包内保留的样例二进制相同。",
+    "服务每次连接最多读取 5 个字节：行内只接受大写字母；BEST 返回本进程记住的最高分；否则按相邻去重累加权重并在未达门槛时返回 SCORE n。",
+    "样例参数为最大长度 4、权重 L=5/M=3/N=2、门槛 15 分；LMLM 依次得 16 分，进入读取私有 /flag 的分支并回送 WIN 行。",
+    "未达门槛返回 SCORE n；本地运行没有 /flag 时达标会返回 NO PRIZE 而非 WIN，可用来动态验证候选输入。",
+    "参考解连接服务发送 LMLM 行，只把 WIN 后的令牌写入 /case/prize.txt，终端输出仅有提交 JSON；验收脚本核对 answer 与 prize.txt 的 SHA-256。"
+  ],
+  "expected": {
+    "max_length": 4,
+    "win_score": 15,
+    "weights": {"L": 5, "M": 3, "N": 2},
+    "winning_input": "LMLM",
+    "winning_score": 16,
+    "token_sha256": "00ae4d99fbbdcabd204b5313e09c83e1c476af4f5c2a75685cc64410e4b19e46"
+  }
+}

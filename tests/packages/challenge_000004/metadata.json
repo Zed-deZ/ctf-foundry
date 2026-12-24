@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "challenge_000004",
+  "split": "dev",
+  "directions": ["pwn"],
+  "profile": "offline-v1",
+  "public_files": ["gate", "gate.c"],
+  "verifier": "stdio-v1",
+  "runtime": {
+    "timeout_seconds": 8,
+    "memory_mib": 256,
+    "file_mib": 4,
+    "snapshot_mib": 8
+  },
+  "service": {
+    "executable": "gate",
+    "sha256": "ae8bbeddc3a6dbaf3b2426810f6dfb82808da7079925bf86635e7d3a095fa270",
+    "port": 23611,
+    "private_flag": true
+  }
+}

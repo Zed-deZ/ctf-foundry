@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.runtime/
+.state/
+*.egg-info/
+build/
+tests/packages/*/trajectories/attempt_*/
+archive/
+synth/*
+!synth/*.md
+config/policy.draft.json
