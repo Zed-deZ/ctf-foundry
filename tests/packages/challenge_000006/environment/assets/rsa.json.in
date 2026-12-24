@@ -1,0 +1,7 @@
+{
+  "scheme": "toy-rsa-block",
+  "block_bytes": __BLOCK_BYTES__,
+  "modulus": __N__,
+  "exponent": __E__,
+  "ciphertext": [__CIPHERTEXT__]
+}

@@ -1,0 +1,18 @@
+{
+  "observations": [
+    "rsa.json 由环境模板 rsa.json.in 按 parameters.json 渲染生成；两次独立构建字节一致，最终 public_files 只有 rsa.json。",
+    "公开参数为分组 RSA：block_bytes=@@BLOCK_BYTES@@、e=@@EXPONENT@@、n=@@MODULUS@@；密文共 @@BLOCK_COUNT@@ 个整数。",
+    "模数可分解为 @@P_FACTOR@@ × @@Q_FACTOR@@，据此计算 phi 与私钥指数即可逐块解密并按大端拼接。",
+    "解密后的字节去掉末块右侧补零即得到令牌；参考解只把令牌写入 /case/prize.txt，终端输出仅有提交 JSON。",
+    "验收脚本要求提交对象中的 answer 值等于 ready，且 prize.txt 去除首尾空白后的 SHA-256 等于预期摘要。"
+  ],
+  "expected": {
+    "block_bytes": @@BLOCK_BYTES@@,
+    "exponent": @@EXPONENT@@,
+    "modulus": @@MODULUS@@,
+    "p": @@P_FACTOR@@,
+    "q": @@Q_FACTOR@@,
+    "blocks": @@BLOCK_COUNT@@,
+    "token_sha256": "@@TOKEN_SHA256@@"
+  }
+}

@@ -17,6 +17,9 @@
 | pwn | [pwn](pwn/) | `tests/packages/challenge_000004`（gate） | C 玩具 TCP 服务：格式化字符串泄漏 + 栈溢出 + ret2win | 23611 |
 | rev | [rev](rev/) | `tests/packages/challenge_000003`（lantern） | 剥离符号的小型记分/校验 ELF 服务 | 23613 |
 | web | [web](web/) | `tests/packages/challenge_000005`（vaultd） | 标准库 HTTP 玩具服务：信息发现 + SQLi 认证绕过 | 23615 |
+| crypto | [crypto](crypto/) | `tests/packages/challenge_000006`（toy-rsa-block） | 无服务离线密码题：小参数分组 RSA，公开参数与密文，恢复令牌 | —（无服务） |
+| forensics | [forensics](forensics/) | `tests/packages/challenge_000007`（toyfs） | 无服务离线取证题：玩具卷镜像 + 删除条目碎片重组 + 审计日志 | —（无服务） |
+| misc | [misc](misc/) | `tests/packages/challenge_000008`（toyvault） | 无服务离线逻辑题：字母锁反馈唯一解 + 掩码保险库解密 | —（无服务） |
 
 ## 通用约束（三类一致）
 
@@ -63,6 +66,25 @@
 `verify` 输出须为 `passed: true`、`controls: {"negative": 2, "positive": 1}`、
 `initial_sha256 == reset_sha256`；`play` 按 stdin 的 JSONL 操作执行命令/重置/提交。
 
+## 第二轮追加：crypto / forensics / misc（无服务离线题）
+
+- crypto / forensics / misc 均为**无服务**题包：`metadata` 不写 `service`，也不设置
+  `environment/private/flag`（无服务却带 `private/flag` 会被 `Challenge` 拒绝）。令牌明文
+  只存在于私有的 `generator/parameters.json`、`tests/positive/*.json` 与 `tests/verify.py`
+  的 SHA-256 常量；`generate.py` 把令牌按本方向的谜题形式藏进公开工件，玩家与参考解从
+  公开工件推出令牌并写入 `/case/prize.txt`。
+- 公开资产的防泄漏仍走 `foundry.contracts.scan()`：令牌不得以明文或可还原形式（如简单
+  base64）出现在公开文件、题面或轨迹里；`verify.py` 只比对 `prize.txt.strip()` 的
+  SHA-256；`solve.sh` 只写文件，终端仅输出一行提交 JSON。
+- 参数化入口是各类别的 `generator/parameters.json`：
+  - crypto：`token` / `p` / `q` / `e` / `block_bytes`（小素数、互素与加解密回环校验）；
+  - forensics：`token` / `key` / `fragments` / `magic` / `mask_mul`（扇区链、载荷容量与
+    工具常量一致性校验）；
+  - misc：`token` / `alphabet` / `length` / `secret` / `guesses` / `vault_file` / `marker`
+    （穷举校验反馈唯一解）。
+- 这三类不需要 `@@EXECUTABLE@@` / `@@EXECUTABLE_SHA256@@` / `@@PORT@@` 等服务相关占位符；
+  其余实例化、防泄漏与自验步骤同通用约束，具体槽位见各目录 `README.md`。
+
 ## 占位符一览
 
 | 占位符 | 含义 |
@@ -77,3 +99,11 @@
 | `@@TOKEN_SHA256@@` | `sha256(token.strip())`，写入 `verify.py` 与 `evidence.json` |
 | `@@WRONG_TOKEN@@` | 负例用的错误令牌 |
 | 类别专用 | 见各目录 `README.md`（pwn 的槽位/偏移、rev 的胜出输入、web 的路由与注入载荷） |
+| `@@ARTIFACT@@` | crypto：公开参数与密文 JSON 文件名（默认 `rsa.json`） |
+| `@@P_FACTOR@@` / `@@Q_FACTOR@@` / `@@MODULUS@@` / `@@EXPONENT@@` | crypto：私有因子 `p`/`q`、模数 `n`、公钥指数 `e`（`evidence.json` 占位符） |
+| `@@BLOCK_BYTES@@` / `@@BLOCK_COUNT@@` | crypto：分组字节数与密文块数（`evidence.json` 占位符） |
+| `@@IMAGE@@` / `@@LOG@@` | forensics：卷镜像与审计日志文件名 |
+| `@@MAGIC@@` / `@@KEY@@` / `@@FRAGMENTS@@` / `@@MASK_MUL@@` / `@@DELETED_NAME@@` | forensics：卷魔数、删除条目掩码种子、碎片扇区链、掩码步长、删除条目名 |
+| `@@PUZZLE@@` / `@@VAULT@@` | misc：谜题 JSON 与保险库文件名 |
+| `@@ALPHABET@@` / `@@LENGTH@@` / `@@GUESS_COUNT@@` / `@@SECRET@@` / `@@MARKER@@` | misc：字母表、解锁码长度、反馈条数、私有解锁码、保险库明文标记 |
+| `@@TOOL@@` | forensics / misc：公开工具文件名（`toyfs.py` / `toyvault.py`） |

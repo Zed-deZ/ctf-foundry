@@ -34,6 +34,17 @@ class Challenge:
         require(docker == DOCKERFILE, "unsupported offline-v1 Dockerfile")
         self.assets = {k[7:]: v for k, v in env.items() if k.startswith("assets/")}
         directory(path / "environment" / "assets")
+        self._env_initial = None
+        if self.meta["profile"] == "env-v1":
+            env_meta = self.meta["env"]
+            injected = {rel: f for rel, f in self.assets.items() if rel.startswith("_env/")}
+            require(len(injected) == env_meta["injected_count"], "injected _env file count mismatch")
+            # Zero-byte assets (e.g. py.typed markers) are legitimate real files;
+            # their digest is pinned by the manifest like any other injected asset.
+            manifest = {rel[len("_env/"):]: sha(f.data) for rel, f in injected.items()}
+            require(sha(encode(manifest)) == env_meta["manifest_sha256"],
+                    "injected _env manifest mismatch")
+            self._env_initial = {rel: sha(f.data) for rel, f in injected.items()}
         self.setup = env["setup.sh"]
         self.reset_script = env["reset.sh"]
         gen = snapshot(path / "generator")
@@ -74,6 +85,10 @@ class Challenge:
         files, _ = run(files, PYTHON + ["/payload/generate.py"], payload=self.generator)
         files, _ = run(files, ["/bin/bash", "-eu", "/payload/reset.sh"],
                        payload={"reset.sh": self.reset_script})
+        if self._env_initial is not None:
+            final_env = {k: sha(v.data) for k, v in files.items() if k.startswith("_env/")}
+            require(final_env == self._env_initial,
+                    "generator/reset modified _env/** (injected assets are immutable)")
         require(set(files) == self.public, "unexpected public file set")
         public_scan(files)
         if self.service:

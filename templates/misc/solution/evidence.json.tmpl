@@ -1,0 +1,18 @@
+{
+  "observations": [
+    "puzzle.json、toyvault.py 与 vault.bin 由 environment/assets/toyvault.py.in 与 generator/parameters.json 确定性生成；两次独立构建字节一致，最终 public_files 为 [\"@@PUZZLE@@\", \"@@TOOL@@\", \"@@VAULT@@\"]。",
+    "puzzle.json 给出字母表 @@ALPHABET@@、长度 @@LENGTH@@ 与 @@GUESS_COUNT@@ 条 exact/misplaced 反馈；穷举字母表的不重复排列后恰有一个解锁码满足全部反馈。",
+    "vault.bin 的明文为 marker 行加令牌行，用 sha256(\"<解锁码>:<计数器>\") 连接成掩码流后逐字节异或；toyvault.py 的源码给出同一派生规则。",
+    "参考解穷举约束得到唯一解锁码，派生掩码流还原 vault.bin 并取出令牌，只写入 /case/prize.txt，终端输出仅有提交 JSON。",
+    "验收脚本要求提交对象中的 answer 值等于 ready，且 prize.txt 去除首尾空白后的 SHA-256 等于预期摘要。"
+  ],
+  "expected": {
+    "alphabet": "@@ALPHABET@@",
+    "length": @@LENGTH@@,
+    "guesses": @@GUESS_COUNT@@,
+    "unlock_code": "@@SECRET@@",
+    "marker": "@@MARKER@@",
+    "vault_file": "@@VAULT@@",
+    "token_sha256": "@@TOKEN_SHA256@@"
+  }
+}

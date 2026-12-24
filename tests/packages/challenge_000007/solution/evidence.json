@@ -1,0 +1,19 @@
+{
+  "observations": [
+    "evidence.img 由 environment/assets/toyfs.py.in 与 generator/parameters.json 生成；两次独立构建字节一致，最终 public_files 为 [\"evidence.img\", \"audit.log\", \"toyfs.py\"]。",
+    "卷头魔数为 TOYIMG1，扇区 128 字节；目录共有 3 个条目，其中 sealed.bin 标志为已删除且扇区链为 [8, 6, 9]。",
+    "公开工具 toyfs.py 的源码给出条目结构、按 (key + 17*i) & 0xff 的逐字节掩码与 zlib 压缩层；cat 子命令只拒绝已删除条目。",
+    "按目录给出的扇区链拼接待恢复条目的存储载荷、去掩码并解压，得到记录文本，第二行即令牌。",
+    "参考解导入公开工具的解码函数恢复令牌并写入 /case/prize.txt，终端只输出提交 JSON；验收脚本比对 prize.txt 去除首尾空白后的 SHA-256。"
+  ],
+  "expected": {
+    "magic": "TOYIMG1",
+    "sector_size": 128,
+    "deleted_entry": "sealed.bin",
+    "deleted_sectors": [8, 6, 9],
+    "key": 90,
+    "mask_mul": 17,
+    "entries": 3,
+    "token_sha256": "9f6d3b3bf19d95861c40be11e563ed4e90921073333ede8be4ce5ae8d4e00d95"
+  }
+}

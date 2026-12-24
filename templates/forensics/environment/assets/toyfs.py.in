@@ -1,0 +1,82 @@
+#!/usr/bin/python3
+"""Read-only directory lister and live-file reader for toyfs v1 images."""
+import struct
+import sys
+import zlib
+from pathlib import Path
+
+MAGIC = b"__MAGIC__"
+SECTOR = 128
+ENTRY = 32
+MASK_MUL = __MASK_MUL__
+HEADER = struct.Struct("<8sHHHHHH")
+RECORD = struct.Struct("<12sBBHBB6H2x")
+
+
+def load(path):
+    data = Path(path).read_bytes()
+    if len(data) < 2 * SECTOR or len(data) % SECTOR:
+        raise SystemExit("bad image size")
+    magic, version, sector_size, sector_count, entry_count, dir_sector, data_start = \
+        HEADER.unpack_from(data, 0)
+    if magic != MAGIC.ljust(8, b"\x00") or version != 1 or sector_size != SECTOR:
+        raise SystemExit("unrecognized volume header")
+    if sector_count * SECTOR != len(data) or dir_sector >= sector_count:
+        raise SystemExit("bad volume geometry")
+    entries = []
+    base = dir_sector * SECTOR
+    for index in range(entry_count):
+        raw = data[base + index * ENTRY:base + (index + 1) * ENTRY]
+        if len(raw) != ENTRY:
+            raise SystemExit("truncated directory")
+        name, flags, key, size, count, reserved, *sectors = RECORD.unpack(raw)
+        if not 1 <= count <= 6 or any(s >= sector_count for s in sectors[:count]):
+            raise SystemExit("bad directory entry")
+        entries.append({
+            "name": name.split(b"\x00", 1)[0].decode("ascii", "replace"),
+            "flags": flags,
+            "key": key,
+            "size": size,
+            "sectors": sectors[:count],
+        })
+    return data, entries
+
+
+def payload(data, entry):
+    if entry["size"] > SECTOR * len(entry["sectors"]):
+        raise SystemExit("oversized payload")
+    blob = b"".join(
+        data[s * SECTOR:(s + 1) * SECTOR] for s in entry["sectors"]
+    )[:entry["size"]]
+    plain = bytes(b ^ ((entry["key"] + MASK_MUL * i) & 0xFF)
+                  for i, b in enumerate(blob))
+    return zlib.decompress(plain)
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "list":
+        _, entries = load(args[1])
+        for entry in entries:
+            state = "deleted" if entry["flags"] & 2 else "live"
+            joined = ",".join(str(s) for s in entry["sectors"])
+            print("%s %-12s size=%d sectors=%s"
+                  % (state, entry["name"], entry["size"], joined))
+        return 0
+    if len(args) == 3 and args[0] == "cat":
+        data, entries = load(args[1])
+        for entry in entries:
+            if entry["name"] == args[2]:
+                if entry["flags"] & 2:
+                    print("refusing deleted entry", file=sys.stderr)
+                    return 2
+                sys.stdout.buffer.write(payload(data, entry))
+                return 0
+        print("entry not found", file=sys.stderr)
+        return 1
+    print("usage: toyfs.py list <image> | cat <image> <name>", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

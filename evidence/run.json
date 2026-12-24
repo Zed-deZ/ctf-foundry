@@ -175,6 +175,81 @@
       },
       "baseline_match": true,
       "events": 11
+    },
+    "challenge_000006": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "d0597014a4a914a7cfd0ff577a8d19fc378ed1e95372537fb3310383a3070096",
+      "limits": {
+        "file_mib": 4,
+        "memory_mib": 256,
+        "snapshot_mib": 8,
+        "timeout_seconds": 8
+      },
+      "reset_sha256": "d0597014a4a914a7cfd0ff577a8d19fc378ed1e95372537fb3310383a3070096",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "trace": "evidence/challenge_000006.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "baseline_match": true,
+      "events": 11
+    },
+    "challenge_000007": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "9c453420f232ace64bdd60d068bc3a59941bb2308e68cb6c7c89374545fbd869",
+      "limits": {
+        "file_mib": 4,
+        "memory_mib": 256,
+        "snapshot_mib": 8,
+        "timeout_seconds": 8
+      },
+      "reset_sha256": "9c453420f232ace64bdd60d068bc3a59941bb2308e68cb6c7c89374545fbd869",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "trace": "evidence/challenge_000007.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "baseline_match": true,
+      "events": 11
+    },
+    "challenge_000008": {
+      "controls": {
+        "negative": 2,
+        "positive": 1
+      },
+      "independent_builds": 2,
+      "initial_sha256": "b3dd8a0386f583e6c03ec11bd208b343929cdf2308d7a757ce2373ace9dbaec1",
+      "limits": {
+        "file_mib": 4,
+        "memory_mib": 256,
+        "snapshot_mib": 8,
+        "timeout_seconds": 8
+      },
+      "reset_sha256": "b3dd8a0386f583e6c03ec11bd208b343929cdf2308d7a757ce2373ace9dbaec1",
+      "runtime_sha256": "b8ee0bd58152d6b2c5656b14ff975d073ac7da06a0935790a7d61d6adf2b811f",
+      "trace": "evidence/challenge_000008.jsonl",
+      "verdict": {
+        "code": "ok",
+        "passed": true,
+        "schema_version": 1,
+        "score": 1
+      },
+      "baseline_match": true,
+      "events": 11
     }
   },
   "infrastructure": "evidence/infrastructure.json",

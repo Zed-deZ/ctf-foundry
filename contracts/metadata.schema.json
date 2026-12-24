@@ -44,8 +44,11 @@
       }
     },
     "profile": {
-      "const": "offline-v1",
-      "type": "string"
+      "type": "string",
+      "enum": [
+        "offline-v1",
+        "env-v1"
+      ]
     },
     "public_files": {
       "type": "array",
@@ -122,6 +125,112 @@
           "type": "boolean"
         }
       }
+    },
+    "env": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry_id",
+        "pool_split",
+        "kind",
+        "asset_root",
+        "manifest_sha256",
+        "injected_count"
+      ],
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "pool_split": {
+          "type": "string",
+          "enum": [
+            "train",
+            "eval",
+            "dev"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "software",
+            "material"
+          ]
+        },
+        "asset_root": {
+          "const": "_env",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "injected_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed_id",
+        "exemplar_id",
+        "mechanism_family",
+        "design_sha256",
+        "pipeline_version"
+      ],
+      "properties": {
+        "seed_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "exemplar_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "mechanism_family": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{2,47}$"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "pipeline_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "env-v1"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "required": [
+          "env",
+          "provenance"
+        ]
+      }
+    }
+  ]
 }

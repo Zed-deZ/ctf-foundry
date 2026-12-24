@@ -129,30 +129,40 @@ class Registry:
                           [(entry["id"], k, v.data) for k, v in candidate.assets.items()])
         return {"id": entry["id"], "split": entry["split"], "receipt": receipt}
 
-    def sample(self, split, config, seed):
+    def sample(self, split, config, seed, *, strict_directions=False):
         """Atomic least-used-first scheduling, stable tie-break within a database state."""
         require(split in SPLITS, "unknown split")
         validate("sampling", config)
         tags = set(config["directions"])
+        if strict_directions:
+            require(tags, "strict sampling requires directions")
         result = {}
         with self.transaction() as c:
             for pool in POOLS:
-                candidates = []
+                matched = []
+                fallback = []
                 for raw, proof, uses in c.execute(
                     "SELECT entry,receipt,uses FROM entries WHERE split=? AND pool=?",
                     (split, pool)
                 ):
                     item = parse(raw)
                     if tags and not tags.intersection(item["directions"]):
+                        if strict_directions and pool in ("seed", "exemplar"):
+                            fallback.append((uses, sha(encode([seed, item["id"]])), item))
                         continue
                     if pool == "environment":
                         item["verification"] = parse(proof)
                         validate("registered-environment", item)
                         require(item["verification"]["entry_id"] == item["id"], "receipt mismatch")
-                    candidates.append((uses, sha(encode([seed, item["id"]])), item))
+                    matched.append((uses, sha(encode([seed, item["id"]])), item))
                 count = config["counts"][pool]
-                require(len(candidates) >= count, f"insufficient {pool} entries in split")
-                result[pool] = [v for _, _, v in sorted(candidates)[:count]]
+                if strict_directions and pool in ("seed", "exemplar") and len(matched) < count:
+                    chosen = (sorted(matched) +
+                              sorted(fallback)[:count - len(matched)])
+                else:
+                    require(len(matched) >= count, f"insufficient {pool} entries in split")
+                    chosen = sorted(matched)[:count]
+                result[pool] = [v for _, _, v in chosen]
                 c.executemany("UPDATE entries SET uses=uses+1 WHERE id=?",
                               [(item["id"],) for item in result[pool]])
         return {"split": split, "pools": result}

@@ -6,3 +6,7 @@ __pycache__/
 *.egg-info/
 build/
 tests/packages/*/trajectories/attempt_*/
+archive/
+synth/*
+!synth/*.md
+config/policy.draft.json

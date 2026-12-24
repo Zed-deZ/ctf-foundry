@@ -5,6 +5,27 @@ test_nondeterministic_builder_fails (tests.test_challenge.PackageTests) ... ok
 test_solver_protocol_and_private_grader (tests.test_challenge.PackageTests) ... ok
 test_two_full_loops_and_complete_private_traces (tests.test_challenge.PackageTests) ... ok
 test_verifier_errors_fail_closed (tests.test_challenge.PackageTests) ... ok
+test_agent_tool_loop_repair_and_redaction (tests.test_env_v1.AgentLoopTests) ... ok
+test_max_steps_and_max_repairs_converge_to_failed (tests.test_env_v1.AgentLoopTests) ... ok
+test_env_v1_build_succeeds_and_keeps_offline_profile_unchanged (tests.test_env_v1.ChallengeEnvV1Tests) ... ok
+test_env_v1_manifest_and_count_mismatches_are_rejected (tests.test_env_v1.ChallengeEnvV1Tests) ... ok
+test_generator_or_reset_modifying_env_is_rejected (tests.test_env_v1.ChallengeEnvV1Tests) ... ok
+test_cli_resume_reruns_failed_and_force (tests.test_env_v1.CliTests) ... ok
+test_cli_scripted_end_to_end_writes_results_and_artifacts (tests.test_env_v1.CliTests) ... ok
+test_cli_skips_pwn_environment_gap_and_resumes (tests.test_env_v1.CliTests) ... ok
+test_offline_env_package_end_to_end (tests.test_env_v1.EndToEndPackages) ... ok
+test_service_env_package_end_to_end (tests.test_env_v1.EndToEndPackages) ... ok
+test_public_scan_rejects_leaks_in_content_and_names (tests.test_env_v1.PublicContractTests) ... ok
+test_assemble_rejects_forbidden_paths_and_missing_slots (tests.test_env_v1.PureHelperTests) ... ok
+test_build_env_brief_is_string_only_and_bounded (tests.test_env_v1.PureHelperTests) ... ok
+test_parse_action_protocol (tests.test_env_v1.PureHelperTests) ... ok
+test_redact_replaces_before_truncating (tests.test_env_v1.PureHelperTests) ... ok
+test_env_v1_conditionally_requires_env_and_provenance (tests.test_env_v1.SchemaTests) ... ok
+test_invalid_env_and_provenance_shapes_are_rejected (tests.test_env_v1.SchemaTests) ... ok
+test_offline_v1_remains_valid (tests.test_env_v1.SchemaTests) ... ok
+test_default_sampling_keeps_legacy_behavior (tests.test_env_v1.StrictSamplingTests) ... ok
+test_strict_requires_directions_and_matching_environment (tests.test_env_v1.StrictSamplingTests) ... ok
+test_strict_seed_and_exemplar_fall_back_to_all (tests.test_env_v1.StrictSamplingTests) ... ok
 test_all_schemas_compile (tests.test_registry.Ingestion) ... ok
 test_ambiguous_policy_scopes (tests.test_registry.Ingestion) ... ok
 test_concurrent_registry (tests.test_registry.Ingestion) ... ok
@@ -41,6 +62,6 @@ test_manifest_must_match_and_private_file_cannot_be_replaced (tests.test_service
 test_service_schema_rejects_unknown_or_ambiguous_settings (tests.test_service.ServiceStaging) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 31.106s
+Ran 62 tests in 50.619s
 
 OK
