@@ -57,8 +57,8 @@
   12. `tests/positive/ready.json`
   13. `tests/negative/missing.json`
   14. `tests/negative/wrong-token.json`
-- 可选：`solution/solve.py`；`environment/assets/` 下最多 12 个非 `_env` 的自有模板文件（路径不得以 `_env/` 开头）。
-- 禁止写入：`environment/assets/_env/**`、`environment/private/**`、`trajectories/**` 以及上述白名单之外的路径。
+- 可选：`solution/solve.py`；`environment/assets/` 下最多 12 个非 `_env` 的静态公开文件（构建期原样拷入 `/case`，不得含 `_env/**`）。中间脚本请写 `/tmp`。
+- 路径白名单之外一律拒绝（如 `solution/ref_calc.py`、`environment/assets/_env/**`、`environment/private/**`、`trajectories/**`）。
 
 ## 四、各槽位硬约束
 
@@ -72,11 +72,12 @@
 - `solution/solve.sh`（可选 `solution/solve.py` 由 `solve.sh` 调用 `python3`）：只读公开文件、`/case/_env`，service 模式经 `localhost:$port` 交互，现场计算答案；严禁写死答案、读 `/flag` 或 `/payload`、引用 `generator/`、出现 token 或 `flag{` 字面量、使用名为 `solve.py`/`exploit.py` 的中间文件（中间文件请放 `/tmp/ref_calc.py`）。结束时按题面约定组装 `answer` 对象并只打印一行提交 JSON：`{"schema_version":1,"answer":{"anchor":"<还原出的完整令牌>",...}}`；如题面要求额外文本产物，写到 `/case` 的指定路径。不得把 token 或答案字段打印到 stdout/stderr（除这一行提交 JSON 外不得有其它输出）。
 - `solution/evidence.json`：严格 JSON 对象，只允许 `observations` 与 `expected` 两个顶层键（不得有额外键、注释、尾逗号或重复键）；`observations` 必须是 1–16 条互不重复的非空字符串组成的数组（不能写成单个字符串）；`expected` 必须是 JSON 对象，其中 `expected.token_sha256` 写 `"@@TOKEN_SHA256@@"`（可同时记录其他可核对事实）。示例：`{"observations":["观察到的可核对事实"],"expected":{"token_sha256":"@@TOKEN_SHA256@@"}}`。
 - `tests/verify.py`：从标准输入读一个提交 JSON；必须包含一行常量 `EXPECTED = "@@TOKEN_SHA256@@"`（驱动会校验并替换为真实摘要）。校验内容：提交的 `schema_version == 1` 且 `answer` 是 JSON 对象；`answer["anchor"]`（可 `strip()`）的 SHA-256 必须等于 `EXPECTED`；并按题面定义校验 `answer` 其余字段和/或 `/case` 文本产物（至少一项独立于锚点的语义事实，不得只比锚点）。只读、不执行选手文件、不读 `/flag`；通过或拒绝都以 0 退出并只输出一行 verdict JSON：`{"schema_version":1,"passed":true/false,"score":1/0,"code":"ok"/"..."}`；任何异常都必须被捕获并给出拒绝 verdict，不得崩溃或输出多行。
-- 三份必填 verifier 用例 JSON（占位符由驱动展开，不再由驱动覆写；三份都必须提供）：
-  - `tests/positive/ready.json`：合法 submission，`answer` 为 JSON 对象且 `answer.anchor` 写 `@@TOKEN@@`，另含题面要求的其他字段；需要文件产物时在 `files` 中给出对应 UTF-8 文本 overlay。
-  - `tests/negative/wrong-token.json`：结构合法，`answer.anchor` 写 `@@WRONG_TOKEN@@`，其余字段/文件与正例一致；该文件内不得再出现 `@@TOKEN@@`。
-  - `tests/negative/missing.json`：`answer.anchor` 写 `@@TOKEN@@`（锚点正确），但至少一个其他必需字段错误/缺失，或必需文件缺失；展开后必须与所有正例都不相同。
-  - 可另加 `tests/positive/*.json`、`tests/negative/*.json` 额外用例（总用例数 ≤ 8）；所有用例的 `submission.answer` 必须是 JSON 对象且 `anchor` 为非空字符串。驱动会机械校验这些规则，并在预检/验收时为每份正例自动派生一份锚点负例（把 `answer.anchor` 换成错误 token）要求 verify.py 拒绝。
+- verifier 用例 JSON（必填三份 + 可选 `tests/positive/*.json`、`tests/negative/*.json`，总数 ≤ 8；占位符由驱动展开）：
+  - 严格 JSON（无注释、尾逗号、重复键）。顶层仅 `submission`、`files` 两键且都必填；`submission` 仅 `schema_version`(1)、`answer`；`answer` 须为 JSON 对象且含非空字符串 `anchor`；`files` 为“相对路径→UTF-8 文本”对象，无文件写 `{}`，不得放进 `submission`。骨架：`{"submission":{"schema_version":1,"answer":{"anchor":"@@TOKEN@@","<题面字段>":...}},"files":{}}`
+  - `tests/positive/ready.json`：`answer.anchor` 写 `@@TOKEN@@`，含题面要求的其他字段/文件，须通过 verify.py。
+  - `tests/negative/wrong-token.json`：结构合法，`answer.anchor` 写 `@@WRONG_TOKEN@@`，其余同正例；全文不得出现 `@@TOKEN@@`。
+  - `tests/negative/missing.json`：`answer.anchor` 写 `@@TOKEN@@`，但至少一个其他必需字段错误/缺失或必需文件缺失；展开后须与所有正例不同。
+  - 驱动会为每份正例自动派生锚点负例（仅将 `answer.anchor` 换成错误 token），verify.py 须拒绝。
 
 ## 五、占位符与 token
 
