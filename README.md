@@ -50,6 +50,43 @@ make test
 
 最后一条命令读取 JSONL。按行输入 `{"command":"ls /case"}`、`{"reset":true}` 或 `{"submit":{"schema_version":1,"answer":0}}`。交给采集方时分发已冻结的 [collector-kit-v1.zip](collector-kit-v1.zip)。安装和验收都不会重新打包。
 
+## env-v1 自适应命题
+
+新批次默认采用四角色方案。Author 出题，工程验收后 Trial Solver 试解，Reviewer 独立评审，题包冻结后 Final Solver 正式盲解。四个角色共用 `--model` 指定的同一模型，各自使用独立会话和环境副本。以下命令使用已配置的本地三池和模型接口，会产生模型调用费用。
+
+```bash
+.venv/bin/python scripts/synth_env.py --categories misc --per-category 1
+```
+
+| 参数 | 新批次默认值 | 作用 |
+|---|---:|---|
+| `--max-evolutions` | 3 | Reviewer 判定 EVOLVE 后最多再改几轮，可选 0 到 3。设为 0 沿用原线性流程（无试解和评审，默认也关闭盲解） |
+| `--max-steps` | 100 | 单题出题会话（Author）总调用上限，含探索、交付和修复 |
+| `--max-repairs` | 5 | 工程验收失败与 Reviewer 判定 REPAIR 共享的修复上限，独立于演化轮数 |
+| `--blind-steps` | 20 | Trial Solver 和 Final Solver 各自的调用上限。自适应流程必须至少为 1 |
+
+**Author**　沿用 RUN/FILE 协议，通过 FILE 分批提交 14 个必填槽位；凑齐后驱动自动装配、占位符展开与预检。工程验收失败计入修复次数并把脱敏错误回给出题模型；重复提交与已评审版本完全相同的设计不消耗修复或演化次数。
+
+**Trial Solver**　每个通过工程验收的候选题包都会在新的 `Attempt` 中独立试解。试解者与正式答题者拥有相同的公开题面、终端、提交权限和调用预算。它看不到出题记录、参考解、生成器或判分器。驱动将试解结果和脱敏的轨迹摘要交给 Reviewer。
+
+**Reviewer**　评审另开会话，在相同初始快照的独立副本上核对试解证据。评审材料包含公开题面、环境信息、试解记录、参考解、生成器和 `tests/verify.py` 的脱敏源码，不提供作者历史、私有参数、答案或控制用例。评审可在自己的公开终端执行最多 6 条核对命令，不能提交答案或修改候选包。评审按 [env_review.txt](prompts/env_review.txt) 的六项检查输出 `accept`、`evolve`、`repair` 或 `recheck` 及具体依据。连续 3 次无效则本题失败。每次复核都重新启动试解和评审会话。
+
+**演化与修复**　初稿记为第 0 轮。[演化状态机](scripts/evolution.py) 区分修复级缺陷（`discoverable`、`sound`）与演化级缺陷（`grounded`、`no_recipe`、`no_shortcut`、`dependency`）。`repair` 修复当前候选、不消耗演化轮次；`evolve` 把反馈回给出题模型并开启下一轮，最多三轮；`recheck` 仅在盲解未通过且六项检查全部为真时可用于再复核一次（`MAX_RECHECKS=1`），复核后按缺陷优先级收敛为 repair、evolve 或 accept。候选按修复级缺陷数、演化级缺陷数、总缺陷数排序，平局保留较早版本；达到轮数上限或 `accept` 后，仅在最佳候选无修复级缺陷时冻结到本次运行目录的 `<题号>` 子目录。盲解未通过不会自动判为合格，评审失败、额度耗尽或修复超限都不会冻结题包。
+
+| 停止原因 | 处理方式 |
+|---|---|
+| `accepted` | Reviewer 判定 ACCEPT，候选通过全部六项检查并冻结 |
+| `limit` | 达到演化轮数上限，选用缺陷最少的可用候选冻结 |
+| `unusable` | 无可用候选、修复超限或评审失败，停止构建且不冻结 |
+
+**Final Solver**　题包冻结后，驱动重建并比对快照，再在新的 `Attempt` 中只给正式 Solver 公开题面和终端。最终盲解与试解和评审隔离，避免评审参与迭代带来的选择偏差；一次提交即结束，结果不回传给出题模型。工程验收看 `status`，最终评测看 `blind.status`；最终盲解被拒或超时不会改写已通过的工程验收。盲解未通过可能源于任务歧义、模型能力或调用预算，不能单独证明题目难度。
+
+**角色记录**　`logs/<题号>.json` 保存出题步骤、各版本试解和评审记录。题包内的 `trajectories/` 用 `trial_solver`、`reviewer`、`solver` 分别标记试解、评审和最终盲解。`reference` 仍是工程验收的参考解。每题的 `tokens`、`trial_solver_tokens`、`reviewer_tokens`、`blind.tokens` 分别统计四个角色的用量。`summary.json` 按角色汇总。历史三角色记录的 `reviewer_tokens` 已包含试解用量，保持原值。
+
+**续跑**　续跑同一批次时沿用原命令和 `--out`，方案参数由 `plan.json` 恢复，旧计划缺少字段时按线性流程 `(0, 0)` 继续；显式参数与计划冲突会拒绝启动。更换方案请用新目录。
+
+加上 `--retry-failed` 会重试出题失败的任务。已冻结的题包仅在最终盲解遇到 `error` 或 `quota_exhausted` 时单独重试盲解，保留原题包与 Author 日志，历史评估保存在 `blind_history` 中，汇总用量包含重试。提交错误（`rejected`）、用尽步数（`budget`）和主动跳过（`skipped`）均保留首次结果。
+
 ## 入库和调度
 
 ```bash

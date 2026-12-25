@@ -884,6 +884,26 @@ class PureHelperTests(unittest.TestCase):
                 with self.subTest(pattern=pattern), self.assertRaisesRegex(Rejected, pattern):
                     assemble(cases, i)
 
+    def test_file_batch_problem_whitelist_and_limits(self):
+        ok = {"metadata.json": "{}", "environment/assets/data.txt": "x"}
+        self.assertIsNone(synth_env._file_batch_problem(ok, set(), "stdio-v2"))
+        self.assertIsNone(synth_env._file_batch_problem(
+            {"tests/positive/extra.json": "{}"}, set(), "stdio-v2"))
+        self.assertIn("未知的文件路径: meta_data.json",
+                      synth_env._file_batch_problem({"meta_data.json": "{}"}, set(), "stdio-v2"))
+        self.assertIn("未知的文件路径: tests/positive/extra.json",
+                      synth_env._file_batch_problem(
+                          {"tests/positive/extra.json": "{}"}, set(), "stdio-v1"))
+        self.assertIn("environment/assets/_env",
+                      synth_env._file_batch_problem(
+                          {"environment/assets/_env/x.txt": "x"}, set(), "stdio-v2"))
+        templates = {f"environment/assets/t{i}.txt": "x" for i in range(12)}
+        self.assertIn("模板最多", synth_env._file_batch_problem(
+            {"environment/assets/t12.txt": "x"}, templates, "stdio-v2"))
+        cases = {f"tests/positive/p{i}.json": "{}" for i in range(8)}
+        self.assertIn("用例最多", synth_env._file_batch_problem(
+            {"tests/positive/p8.json": "{}"}, cases, "stdio-v2"))
+
     def test_parse_action_protocol(self):
         parsed = synth_env.parse_action("===RUN===\necho hi\n===END===")
         self.assertEqual(parsed, {"kind": "run", "command": "echo hi"})
@@ -1219,6 +1239,7 @@ class AgentLoopTests(unittest.TestCase):
         self.ctx_base = {
             "run_dir": self.run_dir,
             "policy": AGENT_POLICY,
+            "max_evolutions": 0,  # Original two-action protocol, including its exact result schema.
             "max_steps": 10,
             "max_repairs": 3,
             "tool_timeout": 1,
@@ -1301,18 +1322,39 @@ raise SystemExit(1)
         final_messages = api.calls[-1]
         joined = "\n".join(m["content"] for m in final_messages
                            if m["role"] == "user")
-        self.assertIn("===RESULT exit=0===", joined)
+        self.assertIn("===RESULT step=1/10 exit=0===", joined)
         self.assertIn("records.csv", joined)
         self.assertIn("(3, 15)", joined)
-        self.assertIn("===RESULT exit=-1===", joined)
+        self.assertIn("===RESULT step=2/10 exit=0===", joined)
+        self.assertIn("===RESULT step=3/10 exit=-1===", joined)
         self.assertIn("sandbox error", joined)
         self.assertIn("终端已更换", joined)
-        self.assertIn("===RESULT exit=127===", joined)
+        self.assertIn("===RESULT step=4/10 exit=127===", joined)
         self.assertIn("===PACKAGE-REJECTED===", joined)
         self.assertIn("leaked ***", joined)
         self.assertNotIn(KNOWN_TOKEN, joined)
         self.assertTrue(any("===RUN===" in m["content"] for m in final_messages
                             if m["role"] == "assistant"))
+
+    def test_unknown_file_path_rejected_before_storage(self):
+        good = offline_model_files()
+        replies = [
+            file_blocks({"meta_data.json": "{}\n"}),
+            file_blocks(good),
+        ]
+        api = ScriptedAPI(replies)
+        registry = StubRegistry(AGENT_ASSETS)
+        with patch.object(synth_env, "new_token", return_value=KNOWN_TOKEN):
+            result = synth_env.run_job(self.job, self.ctx(api, registry))
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["steps"], 2)
+        self.assertEqual(result["repairs"], 0)
+        log = parse((self.run_dir / "logs" / f"{self.job['id']}.json")
+                    .read_text().encode("utf-8"))
+        self.assertEqual(log["steps"][0]["action"], "file")
+        self.assertIn("未知的文件路径: meta_data.json", log["steps"][0]["path_error"])
+        self.assertIn("该批文件块未保存", log["steps"][0]["path_error"])
+        self.assertTrue((self.run_dir / self.job["id"] / "metadata.json").is_file())
 
     def test_max_steps_and_max_repairs_converge_to_failed(self):
         registry = StubRegistry(AGENT_ASSETS)
@@ -1505,7 +1547,7 @@ class CliTests(unittest.TestCase):
         registry = StubRegistry(AGENT_ASSETS)
         args = self.base_args(out, categories="crypto", per_category=1,
                               start_id=900020, max_steps=5, max_repairs=2,
-                              tool_timeout=1)
+                              tool_timeout=1, max_evolutions=0)
         buffer = io.StringIO()
         with patch.object(synth_env, "ApiClient", lambda *a, **k: api), \
                 patch.object(synth_env, "Registry", lambda *a, **k: registry), \

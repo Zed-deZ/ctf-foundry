@@ -110,7 +110,7 @@ def acceptance(challenge):
         report["reset_sha256"] = attempt.reset()
         clean = attempt.command('test "$PWD" = /case && test -z "${DIRTY-}" && test ! -e .reset-test')
         require(clean["exit"] == 0, "dirty reset")
-        run = attempt.command(challenge.reference)
+        run = attempt.command("(\n" + challenge.reference + "\n)")
         require(run["exit"] == 0, "reference command failed")
         report["verdict"] = attempt.submit(parse(run["output"].encode(), 65536))
         require(report["verdict"]["passed"], "reference rejected")

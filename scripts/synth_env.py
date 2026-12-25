@@ -1,9 +1,10 @@
 """env-v1 真环境出题驱动。
 
 每题：三池抽样（environment 严格方向）→ 模型在仅含本题 `_env` 真实资产的
-一次性沙箱里用 `===RUN===` 调研 → 输出 `===FILE===` 题包文件块 → 装配时注入
-原始 `_env` 字节、替换占位符、写 token/port 与 metadata.env/provenance →
-沙箱预检 + `python -m foundry verify` → 失败回 `===PACKAGE-REJECTED===` 反馈。
+一次性沙箱里用 `===RUN===` 调研并提交 FILE → 凑齐槽位后自动装配、注入原始 `_env`
+字节、替换占位符、沙箱预检与 `python -m foundry verify` → Trial Solver 独立试解
+→ Reviewer 在另一副本核对试解轨迹、参考解、生成器与判分器 → Author 按反馈修改。
+候选版本写入 versions/，选中版本冻结到正式目录后才由 Final Solver 盲解。
 """
 import argparse
 import concurrent.futures
@@ -17,6 +18,7 @@ import string
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,20 +28,35 @@ for _entry in (str(ROOT), str(SCRIPTS)):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
+from evolution import (  # noqa: E402
+    Evolution, MAX_EVOLUTIONS, MAX_RECHECKS, load_review_body, looks_like_review,
+    parse_review, resolve_recheck,
+)
+from foundry.challenge import Challenge  # noqa: E402
 from foundry.contracts import Rejected, encode, parse, require, sha, validate, validator  # noqa: E402
 from foundry.files import File, read_file, safe_path  # noqa: E402
 from foundry.limits import Limits  # noqa: E402
 from foundry.registry import Registry  # noqa: E402
 from foundry.sandbox import Sandbox  # noqa: E402
+from foundry.session import Attempt  # noqa: E402
 from synth_client import ApiClient, QuotaExhausted, parse_file_blocks, FILE_HEAD  # noqa: E402
 
-PYTHON = ["/usr/bin/python3", "-ISB"]
+# 不使用 -I/-E：它们会忽略 PYTHONHASHSEED，使 collect/frozenset 常量的编译结果随哈希种子变化。
+PYTHON = ["/usr/bin/python3", "-SB"]
 DOCKERFILE = ["FROM scratch", "COPY assets/ /case/"]
 PLACEHOLDER_RE = re.compile(r"@@[A-Z][A-Z0-9_]*@@")
 MECH_RE = re.compile(r"^[a-z][a-z0-9_-]{2,47}$")
 EXPECTED_SLOT = re.compile(r"""^EXPECTED\s*=\s*['"]@@TOKEN_SHA256@@['"]\s*$""", re.MULTILINE)
 V2_CASE_RE = re.compile(r"^tests/(positive|negative)/[A-Za-z0-9][A-Za-z0-9._-]*\.json$")
 MAX_VERIFIER_CASES = 8
+DEFAULT_BLIND_STEPS = 20
+REVIEW_COMMAND_LIMIT = 6
+REVIEW_MAX_INVALID = 3
+REVIEW_PHASE_RETRIES = 2
+
+
+class ReviewFormatError(RuntimeError):
+    """Reviewer exhausted its turns without a parseable verdict."""
 
 REQUIRED_SLOTS = [
     "metadata.json", "instruction.md",
@@ -243,6 +260,44 @@ def _normalize_v2_case(raw):
     raw["files"] = submission.pop("files") if isinstance(submission, dict) and \
         "files" in submission else {}
     return raw, True
+
+
+def _file_path_problem(path, verifier):
+    if not isinstance(path, str) or not path:
+        return "文件块路径必须是非空字符串"
+    try:
+        safe_path(path)
+    except Rejected as exc:
+        return f"非法文件路径: {path}（{exc}）"
+    if path.startswith("environment/assets/"):
+        rel = path[len("environment/assets/"):]
+        if not rel or rel == "_env" or rel.startswith("_env/"):
+            return f"禁止写入 environment/assets/_env/**（{path}）"
+        return None
+    if path in REQUIRED_SLOTS or path in OPTIONAL_SLOTS:
+        return None
+    if verifier == "stdio-v2" and V2_CASE_RE.fullmatch(path):
+        return None
+    return (f"未知的文件路径: {path}（只允许 14 个必填槽位、可选 solution/solve.py、"
+            "tests/positive|negative/*.json（stdio-v2 总≤8）与 environment/assets/ 下非 _env 模板（≤12）；"
+            "中间脚本请放 /tmp）")
+
+
+def _file_batch_problem(files, existing, verifier):
+    for path in sorted(files, key=str):
+        problem = _file_path_problem(path, verifier)
+        if problem:
+            return problem + "。该批文件块未保存，请修正路径后重新提交。"
+    merged = set(existing) | set(files)
+    templates = [p for p in merged if p.startswith("environment/assets/")]
+    if len(templates) > MAX_TEMPLATES:
+        return (f"environment/assets 自有模板最多 {MAX_TEMPLATES} 个，本次提交后会达到 "
+                f"{len(templates)} 个；该批文件块未保存，请精简后重新提交。")
+    cases = [p for p in merged if V2_CASE_RE.fullmatch(p)]
+    if verifier == "stdio-v2" and len(cases) > MAX_VERIFIER_CASES:
+        return (f"verifier 用例最多 {MAX_VERIFIER_CASES} 个，本次提交后会达到 "
+                f"{len(cases)} 个；该批文件块未保存，请精简后重新提交。")
+    return None
 
 
 def _validate_v2_cases(normalized, texts):
@@ -693,6 +748,10 @@ def _run_marker(line):
     return bool(MARKER_RUN.match(_clean_marker(line)))
 
 
+def _design_marker(line):
+    return _clean_marker(line) == "===DESIGN==="
+
+
 def _end_marker(line):
     value = _clean_marker(line)
     return bool(MARKER_END.match(value) or DSML_CLOSE_LINE.match(value))
@@ -817,7 +876,7 @@ def _parse_dsml_action(text):
 
 
 def parse_action(text):
-    """提取唯一动作：一个 RUN 块或一组 FILE 块；忽略块外少量说明文字。"""
+    """提取唯一动作：一个 RUN、一个 DESIGN 或一组 FILE 块。"""
     if not isinstance(text, str) or not text.strip():
         raise ValueError("空回复")
     normalized = text.replace("\r\n", "\n")
@@ -835,7 +894,8 @@ def parse_action(text):
     while index < len(lines):
         current = lines[index].strip()
         path = _file_marker(current)
-        if _run_marker(current):
+        if _run_marker(current) or _design_marker(current):
+            kind = "design" if _design_marker(current) else "run"
             body = []
             index += 1
             closed = False
@@ -844,15 +904,15 @@ def parse_action(text):
                     closed = True
                     index += 1
                     break
-                if _run_marker(lines[index]) or _file_marker(lines[index]):
-                    raise ValueError("一轮只能包含一个 RUN 或 FILE 动作")
+                if _run_marker(lines[index]) or _file_marker(lines[index]) or _design_marker(lines[index]):
+                    raise ValueError("一轮只能包含一个动作")
                 body.append(lines[index])
                 index += 1
             if not closed:
-                raise ValueError("RUN 块未闭合（需要 ===END===）")
+                raise ValueError(f"{kind.upper()} 块未闭合（需要 ===END===）")
             if not "\n".join(body).strip():
-                raise ValueError("RUN 命令为空")
-            blocks.append(("run", None, body))
+                raise ValueError(f"{kind.upper()} 块为空")
+            blocks.append((kind, None, body))
             continue
         if path:
             body = []
@@ -875,10 +935,14 @@ def parse_action(text):
             action = _parse_dsml_action(normalized)
             if action is not None:
                 return action
-        raise ValueError("未找到动作块（需要 ===RUN=== 或 ===FILE 路径=== 块）")
+        raise ValueError("未找到动作块")
     kinds = {block[0] for block in blocks}
     if len(kinds) > 1:
-        raise ValueError("一轮只能包含一个动作，不能混合 RUN 与 FILE")
+        raise ValueError("一轮只能包含一个动作，不能混合不同类型的块")
+    if kinds == {"design"}:
+        if len(blocks) != 1:
+            raise ValueError("一次只能提交一个 DESIGN")
+        return {"kind": "design", "body": "\n".join(blocks[0][2])}
     if kinds == {"run"}:
         if len(blocks) > 1:
             raise ValueError("一轮只能包含一个 RUN 或 FILE 动作")
@@ -929,6 +993,474 @@ def _accumulate_usage(tokens, usage):
             tokens[key] += value
 
 
+def _empty_solve_report():
+    return {"status": "budget", "steps": 0, "tool_calls": 0,
+            "tokens": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}}
+
+
+def _clip_text(value, limit):
+    text = "" if value is None else str(value)
+    if len(text) > limit:
+        return text[:limit] + "…[截断]"
+    return text
+
+
+def _trial_transcript(log_file, token, output_cap=1200, total_cap=24000):
+    """Only hand off Trial Solver evidence. Mask private values before clipping."""
+    entries = []
+    path = Path(log_file)
+    if path.is_file():
+        for raw in path.read_bytes().splitlines():
+            try:
+                row = json.loads(raw)
+            except ValueError:
+                continue
+            require(row.get("actor") == "trial_solver", "expected a Trial Solver trajectory")
+            event = row.get("event")
+            if event not in ("command", "submission", "verdict", "error"):
+                continue
+            data = row.get("data") if isinstance(row.get("data"), dict) else {}
+            data = _redact_data(data, token)
+            if event == "command":
+                entries.append({
+                    "event": "command",
+                    "command": _clip_text(data.get("command"), 4000),
+                    "exit": data.get("exit"),
+                    "output": _clip_text(data.get("output"), output_cap),
+                })
+            elif event == "submission":
+                submission = data.get("submission")
+                encoded = json.dumps(submission, ensure_ascii=False)
+                if len(encoded) > 4000:
+                    entries.append({"event": "submission",
+                                    "submission_truncated": encoded[:4000] + "…[截断]"})
+                else:
+                    entries.append({"event": "submission", "submission": submission})
+            elif event == "verdict":
+                entries.append({"event": "verdict", "verdict": data.get("verdict")})
+            elif event == "error":
+                item = {"event": "error", "phase": data.get("phase")}
+                if isinstance(data.get("command"), str):
+                    item["command"] = _clip_text(data["command"], 500)
+                entries.append(item)
+
+    def size():
+        return len(json.dumps(entries, ensure_ascii=False))
+
+    if size() > total_cap:
+        for item in entries:
+            if item.get("event") == "command":
+                item["output"] = _clip_text(item.get("output"), 400)
+    dropped = 0
+    while entries and size() > total_cap:
+        entries.pop(0)
+        dropped += 1
+    if dropped:
+        entries.insert(0, {"event": "note",
+                           "text": f"更早的 {dropped} 条解题记录已省略"})
+    return entries
+
+
+def _solve_attempt(challenge, api, budget, output_chars, actor):
+    """Trial and final solvers get the same public interface, never the review context."""
+    require(actor in ("trial_solver", "solver"), "invalid solve role")
+    report = _empty_solve_report()
+    try:
+        protocol = (ROOT / "prompts/env_blind.txt").read_text(encoding="utf-8")
+        with Attempt(challenge, actor=actor) as attempt:
+            report["attempt"] = attempt.name
+            messages = [{"role": "system", "content": protocol},
+                        {"role": "user", "content": attempt.prompt}]
+            for step in range(1, budget + 1):
+                report["steps"] = step
+                reply = api.call(messages)
+                _accumulate_usage(report["tokens"], reply.get("usage"))
+                content = (reply.get("content") or "").strip()
+                if content.startswith(("```json\n", "```\n")) and content.endswith("\n```"):
+                    content = content.split("\n", 1)[1][:-4]
+                try:
+                    require(reply.get("finish_reason") != "length", "truncated")
+                    action = parse(content.encode(), 65536)
+                    require(isinstance(action, dict) and len(action) == 1, "invalid action")
+                    if "submit" in action:
+                        validate("submission", action["submit"])
+                    elif "command" in action:
+                        require(isinstance(action["command"], str) and action["command"].strip()
+                                and "\x00" not in action["command"], "invalid command")
+                    else:
+                        require(action.get("skip") is True, "invalid action")
+                except Rejected:
+                    messages.append({"role": "user",
+                                     "content": "请按协议返回一个完整的 JSON 动作。"})
+                    continue
+                if "submit" in action:
+                    verdict = attempt.submit(action["submit"])
+                    report["status"] = "passed" if verdict["passed"] else "rejected"
+                    break
+                if "skip" in action:
+                    report["status"] = "skipped"
+                    break
+                report["tool_calls"] += 1
+                reset_note = ""
+                try:
+                    observation = attempt.command(action["command"])
+                except Exception as exc:
+                    detail = str(exc)[:300]
+                    output = "sandbox error: " + detail
+                    if "output limit" in detail:
+                        output += ("（单条命令输出超过 256 KiB 上限；"
+                                   "请用 head/tail/sed/grep/wc 等缩小输出）")
+                    observation = {"exit": -1, "output": output}
+                    try:
+                        attempt.reset()
+                        reset_note = "\n（终端已重置，/case 已恢复初始状态）"
+                    except Exception:
+                        reset_note = "\n（终端重置失败）"
+                observation["output"] = observation["output"][:output_chars]
+                messages.extend([{"role": "assistant", "content": content},
+                                 {"role": "user",
+                                  "content": encode(observation).decode() + reset_note}])
+    except QuotaExhausted:
+        report["status"] = "quota_exhausted"
+    except Exception as exc:
+        # Provider errors may contain the submission. Keep them out of public summaries.
+        report.update(status="error", error_type=type(exc).__name__)
+    return report
+
+
+def _trial_solve(challenge, api, budget, output_chars, trial_solver_tokens):
+    """Finish the public-only trial before assembling any private review material."""
+    report = _solve_attempt(challenge, api, budget, output_chars, "trial_solver")
+    _accumulate_usage(trial_solver_tokens, report["tokens"])
+    if report["status"] == "quota_exhausted":
+        raise QuotaExhausted("Trial Solver 试解阶段额度耗尽")
+    if report["status"] == "error":
+        raise RuntimeError("Trial Solver 试解阶段异常: " + str(report.get("error_type")))
+    return report
+
+
+def _blind_evaluation(pkg_dir, initial_sha256, api, budget, output_chars):
+    """Final Solver after freeze. Keep the existing solver actor for published traces."""
+    try:
+        challenge = Challenge(pkg_dir)
+        require(challenge.build()["initial_sha256"] == initial_sha256,
+                "blind snapshot mismatch")
+    except Exception as exc:
+        report = _empty_solve_report()
+        report.update(status="error", error_type=type(exc).__name__)
+        return report
+    return _solve_attempt(challenge, api, budget, output_chars, "solver")
+
+
+def _redact_review(review, token):
+    if not token:
+        return review
+    return {
+        "decision": review["decision"],
+        "checks": dict(review["checks"]),
+        "reasons": {key: redact(text, token) for key, text in review["reasons"].items()},
+        "feedback": redact(review["feedback"], token),
+    }
+
+
+def _strip_fence(text):
+    content = text.strip()
+    if content.startswith(("```json\n", "```\n")) and content.endswith("\n```"):
+        content = content.split("\n", 1)[1][:-4]
+    return content
+
+
+def _redact_data(value, token):
+    if not token:
+        return value
+    if isinstance(value, str):
+        return redact(value, token)
+    if isinstance(value, list):
+        return [_redact_data(item, token) for item in value]
+    if isinstance(value, dict):
+        return {redact(key, token): _redact_data(item, token) for key, item in value.items()}
+    return value
+
+
+def _review_payload(challenge, brief, category, service, solve_report,
+                    review_round, max_evolutions, step_limit, token):
+    """Hand off the trial evidence and selected source files, never private test cases."""
+    pkg_dir = Path(challenge.path)
+    trial_log = pkg_dir / "trajectories" / solve_report["attempt"] / "events.jsonl"
+    transcript = _trial_transcript(trial_log, token)
+    if solve_report["status"] == "skipped":
+        transcript.append({"event": "skip"})
+    meta = challenge.meta
+    instruction = redact(challenge.instruction, token)
+    solution_files = {}
+    for rel in ("solution/solve.sh", "solution/solve.py"):
+        path = pkg_dir / rel
+        if path.is_file():
+            solution_files[rel] = redact(path.read_text(encoding="utf-8"), token)
+    generator_logic = {}
+    for rel in ("generator/generate.py", "generator/validate.py"):
+        path = pkg_dir / rel
+        if path.is_file():
+            generator_logic[rel] = redact(path.read_text(encoding="utf-8"), token)
+    verifier = challenge.verifier.data.decode("utf-8")
+    if token:
+        verifier = verifier.replace(sha(token.encode("utf-8")), "@@TOKEN_SHA256@@")
+    identity = brief.get("identity", {}) if isinstance(brief, dict) else {}
+    env_files = brief.get("files", []) if isinstance(brief, dict) else []
+    context = {
+        "category": category,
+        "mode": "service" if service else "offline",
+        "software": identity.get("software"),
+        "directions": identity.get("directions"),
+        "source_uri": identity.get("source_uri"),
+        "asset_count": identity.get("asset_count"),
+        "total_bytes": identity.get("total_bytes"),
+        "env_files": env_files[:60],
+        "public_files": meta.get("public_files", []),
+    }
+    if len(env_files) > 60:
+        context["env_files_note"] = f"仅列出前 60 个环境资产，共 {len(env_files)} 个"
+    return _redact_data({
+        "phase": "评审",
+        "task_context": context,
+        "review_round": review_round,
+        "max_evolutions": max_evolutions,
+        "instruction": instruction,
+        "solve_report": {
+            "status": solve_report["status"],
+            "steps": solve_report["steps"],
+            "tool_calls": solve_report["tool_calls"],
+            "step_limit": step_limit,
+        },
+        "solve_trajectory": transcript,
+        "reference_solution": {
+            "verified_by_foundry_verify": True,
+            "files": solution_files,
+        },
+        "generator_logic": generator_logic,
+        "verifier_logic": {"tests/verify.py": verifier},
+        "request": ("核对 Trial Solver 的试解轨迹、参考解、生成器与判分器，"
+                    "逐项给出评审依据和最终决策。"),
+    }, token)
+
+
+def _evaluate_review(challenge, payload, api, output_chars, solve_passed, token,
+                     reviewer_tokens):
+    """Independent Reviewer with a clean terminal and no submission action."""
+    protocol = (ROOT / "prompts/env_review.txt").read_text(encoding="utf-8")
+    usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
+    commands = 0
+    invalid = 0
+    problem = None
+    max_turns = REVIEW_COMMAND_LIMIT + REVIEW_MAX_INVALID + 3
+    with Attempt(challenge, actor="reviewer",
+                 prompt=ROOT / "prompts/env_review.txt") as attempt:
+        messages = [
+            {"role": "system", "content": protocol},
+            {"role": "user",
+             "content": json.dumps(payload, ensure_ascii=False, indent=2)},
+        ]
+        for _ in range(max_turns):
+            reply = api.call(messages)
+            if not isinstance(reply, dict):
+                reply = {}
+            _accumulate_usage(usage, reply.get("usage"))
+            _accumulate_usage(reviewer_tokens, reply.get("usage"))
+            content = reply.get("content") if isinstance(reply.get("content"), str) else ""
+            if not content.strip() or reply.get("finish_reason") == "length":
+                problem = "回复被截断或为空"
+                invalid += 1
+                if invalid >= REVIEW_MAX_INVALID:
+                    raise ReviewFormatError("评审代理未返回合法结果: " + problem)
+                messages.append({"role": "user", "content":
+                                 "上次输出无效（被截断或为空）。请继续用 "
+                                 "{\"command\":\"...\"} 检查，或直接输出最终评审："
+                                 "第一行是 {\"decision\":\"...\",\"checks\":{六项布尔值}}，"
+                                 "空一行后逐行写 grounded:、discoverable:、sound:、"
+                                 "no_recipe:、no_shortcut:、dependency: 的依据"
+                                 "（每项≤500字），最后写 feedback: 反馈（≤2000字）。"})
+                continue
+            body = _strip_fence(content)
+            parsed = None
+            parse_problem = None
+            try:
+                parsed = load_review_body(
+                    body, 65536, preferred=("decision", "command"),
+                    accept=lambda value: (
+                        set(value) == {"command"} or looks_like_review(value)))
+            except Rejected as exc:
+                parse_problem = str(exc)
+            if isinstance(parsed, dict) and set(parsed) == {"command"}:
+                command = parsed.get("command")
+                if not (isinstance(command, str) and command.strip()
+                        and "\x00" not in command
+                        and len(command.encode("utf-8")) <= 65536):
+                    problem = "command 必须是非空 Bash 命令文本（≤64 KiB）"
+                    invalid += 1
+                    if invalid >= REVIEW_MAX_INVALID:
+                        raise ReviewFormatError("评审代理未返回合法结果: " + problem)
+                    messages.append({"role": "assistant", "content": content})
+                    messages.append({"role": "user", "content": redact(
+                        f"上次输出不合法：{problem}。请修正后重试。", token, 2000)})
+                    continue
+                if commands >= REVIEW_COMMAND_LIMIT:
+                    messages.append({"role": "assistant", "content": content})
+                    messages.append({"role": "user", "content":
+                                     "检查命令预算已用尽，请根据现有材料直接输出最终评审："
+                                     "第一行 {\"decision\":\"...\",\"checks\":{六项布尔值}}，"
+                                     "空一行后逐行写六项依据和 feedback: 反馈。"})
+                    continue
+                commands += 1
+                reset_note = ""
+                try:
+                    observation = attempt.command(command)
+                except Exception as exc:
+                    detail = str(exc)[:300]
+                    output = "sandbox error: " + detail
+                    if "output limit" in detail:
+                        output += ("（单条命令输出超过 256 KiB 上限；"
+                                   "请用 head/tail/sed/grep/wc 等缩小输出）")
+                    observation = {"exit": -1, "output": output}
+                    try:
+                        attempt.reset()
+                        reset_note = "\n（评审终端已重置，/case 已恢复初始状态）"
+                    except Exception:
+                        reset_note = "\n（评审终端重置失败）"
+                observation["output"] = redact(observation["output"], token, output_chars)
+                messages.extend([
+                    {"role": "assistant", "content": content},
+                    {"role": "user",
+                     "content": encode(observation).decode() + reset_note},
+                ])
+                continue
+            try:
+                if parse_problem is not None:
+                    raise Rejected(parse_problem)
+                review = parse_review(body, solve_passed=solve_passed,
+                                      preparsed=parsed)
+                review = _redact_review(review, token)
+                return {"review": review, "attempts": invalid + 1, "usage": usage,
+                        "commands": commands, "review_attempt": attempt.name}
+            except Rejected as exc:
+                problem = redact(str(exc), token, 2000)
+                invalid += 1
+                if invalid >= REVIEW_MAX_INVALID:
+                    head = redact(body[:400], token, 400)
+                    tail = (redact(body[-200:], token, 200)
+                            if len(body) > 400 else "")
+                    detail = ""
+                    if head.strip():
+                        detail = "；最后输出片段: " + head
+                        if tail.strip():
+                            detail += " ... " + tail
+                    raise ReviewFormatError(
+                        "评审代理未返回合法结果: " + problem + detail)
+                messages.append({"role": "assistant", "content": content})
+                hint = redact(
+                    f"上次输出不合法：{problem}。你可以继续用 {{\"command\":\"...\"}} 检查；"
+                    "若已完成检查，请输出最终评审：第一行是 "
+                    "{\"decision\":\"...\",\"checks\":{六项布尔值}}，空一行后逐行写 "
+                    "grounded:、discoverable:、sound:、no_recipe:、no_shortcut:、"
+                    "dependency: 的依据（每项≤500字），最后写 feedback: 反馈（≤2000字）。",
+                    token, 2000)
+                messages.append({"role": "user", "content": hint})
+                continue
+    raise ReviewFormatError("评审代理未在步数上限内提交结果")
+
+
+def _trial_and_review_candidate(pkg_dir, initial_sha256, brief, category, service, api,
+                                blind_steps, output_chars, evolution, token,
+                                trial_solver_tokens, reviewer_tokens):
+    """Each pass gives Trial Solver and Reviewer separate Attempts from the same snapshot."""
+    challenge = Challenge(pkg_dir)
+    require(challenge.build()["initial_sha256"] == initial_sha256,
+            "reviewer snapshot mismatch")
+    passes = []
+    rechecks = 0
+    while True:
+        report = _trial_solve(challenge, api, blind_steps, output_chars, trial_solver_tokens)
+        solve_passed = report["status"] == "passed"
+        payload = _review_payload(
+            challenge, brief, category, service, report,
+            evolution.round, evolution.limit, blind_steps, token)
+        phase_retries = 0
+        while True:
+            try:
+                evaluation = _evaluate_review(
+                    challenge, payload, api, output_chars, solve_passed, token,
+                    reviewer_tokens)
+                break
+            except ReviewFormatError:
+                # Retry only the Review phase with the same snapshot and Trial
+                # report; Author work and the Trial Solver run stay intact.
+                if phase_retries >= REVIEW_PHASE_RETRIES:
+                    raise
+                phase_retries += 1
+        review = evaluation["review"]
+        passes.append({
+            "solve": report,
+            "review": review,
+            "attempts": evaluation["attempts"],
+            "commands": evaluation["commands"],
+            "review_attempt": evaluation["review_attempt"],
+            "phase_retries": phase_retries,
+            "usage": evaluation["usage"],
+        })
+        if review["decision"] == "recheck":
+            if rechecks < MAX_RECHECKS:
+                rechecks += 1
+                continue
+            resolved = resolve_recheck(review)
+            passes[-1]["resolved_decision"] = resolved["decision"]
+            review = resolved
+        break
+    return {
+        "round": evolution.round,
+        "solve": passes[-1]["solve"],
+        "review": review,
+        "review_passes": passes,
+        "rechecks": rechecks,
+    }
+
+
+def _freeze_package(source, target):
+    source = Path(source)
+    target = Path(target)
+    require(source.is_dir() and (source / "metadata.json").is_file(),
+            "冻结源题包不完整")
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(source, target)
+    return target
+
+
+def _candidate_log(item, rid):
+    entry = {key: value for key, value in item.items() if key != "pkg_dir"}
+    entry["version_dir"] = f"versions/{rid}/v{item['version']:02d}"
+    return entry
+
+
+def _retry_blind(job, ctx, previous):
+    """Keep a verified package and its author history across evaluation outages."""
+    started = time.monotonic()
+    root = Path(ctx["run_dir"])
+    rid = job["id"]
+    history = [*previous.get("blind_history", []), previous["blind"]]
+    blind = _blind_evaluation(root / rid, previous["initial_sha256"], ctx["api"],
+                              ctx["blind_steps"], ctx["tool_output_chars"])
+    result = dict(previous, blind=blind, blind_history=history,
+                  elapsed_s=round(previous["elapsed_s"] + time.monotonic() - started, 3))
+    log_path = root / "logs" / f"{rid}.json"
+    if log_path.is_file():
+        try:
+            log = json.loads(log_path.read_text(encoding="utf-8"))
+            log.update(blind=blind, blind_history=history)
+            _atomic_write_json(log_path, log)
+        except (OSError, ValueError, AttributeError):
+            print(f"[{rid}] could not update evaluation log", file=sys.stderr)
+    return result
+
+
 def _result_template(job):
     return {
         "id": job["id"],
@@ -962,6 +1494,12 @@ def run_job(job, ctx):
     package_split = ctx.get("package_split") or seed_split
     max_steps = int(ctx.get("max_steps", 100))
     max_repairs = int(ctx.get("max_repairs", 5))
+    limit = ctx.get("max_evolutions", MAX_EVOLUTIONS)
+    evolution = Evolution(limit) if limit else None
+    blind_steps = ctx.get("blind_steps")
+    if blind_steps is None:
+        blind_steps = DEFAULT_BLIND_STEPS if evolution else 0
+    blind_steps = int(blind_steps)
     tool_timeout = float(ctx.get("tool_timeout", 20))
     tool_output_chars = int(ctx.get("tool_output_chars", 8000))
     run_dir = Path(ctx["run_dir"])
@@ -974,10 +1512,16 @@ def run_job(job, ctx):
     api = ctx["api"]
 
     result = _result_template(job)
+    if evolution:
+        result["trial_solver_tokens"] = dict(result["tokens"])
+        result["reviewer_tokens"] = dict(result["tokens"])
     log = {"id": rid, "category": category, "service": service, "seed": seed,
            "port": port, "sample": None, "steps": [], "status": "failed", "error": None}
     token = None
     terminal = None
+    pkg_dir = None
+    candidate_logs = []
+    versions_dir = run_dir / "versions" / rid
     try:
         try:
             sample = registry.sample(
@@ -1010,9 +1554,20 @@ def run_job(job, ctx):
         log["sample"] = {"env_entry_id": env_entry["id"], "seed_id": seed_entry["id"],
                          "exemplar_id": exemplar_entry["id"]}
 
+        if evolution:
+            # The canonical package directory only appears after a candidate is frozen.
+            shutil.rmtree(versions_dir, ignore_errors=True)
+            shutil.rmtree(run_dir / rid, ignore_errors=True)
+
         template_text = (ROOT / "prompts/env_agent.txt").read_text(encoding="utf-8")
+        author_protocol = "每次只发一条 RUN 或一组 FILE。"
+        if evolution:
+            protocol = (ROOT / "prompts/env_design.txt").read_text(encoding="utf-8")
+            author_protocol = string.Template(protocol).substitute(limit=limit)
         system_prompt = string.Template(template_text).substitute(
             rid=rid, category=category,
+            author_protocol=author_protocol,
+            max_steps=str(max_steps),
             service_mode="service" if service else "offline",
             port=str(port),
             env_brief_json=json.dumps(brief, ensure_ascii=False, indent=2),
@@ -1024,6 +1579,8 @@ def run_job(job, ctx):
                     {"role": "user", "content": "开始调研并完成本题包。"}]
         terminal = open_research_terminal(assets, timeout_seconds=tool_timeout)
         model_files = {}
+        verifier = ctx.get("verifier") or "stdio-v1"
+        next_version = 1
         while result["steps"] < max_steps:
             result["steps"] += 1
             step_no = result["steps"]
@@ -1043,7 +1600,8 @@ def run_job(job, ctx):
             finish_reason = reply.get("finish_reason")
             entry_log = {"step": step_no, "usage": usage, "finish_reason": finish_reason}
             if not content.strip() or finish_reason == "length":
-                feedback = "回复被截断或为空，请重发一个完整的动作块（===RUN=== 或 ===FILE 路径===）。"
+                feedback = ("回复被截断或为空，请重发一个完整的动作块"
+                            "（===RUN=== 或 ===FILE 路径===）。")
                 messages.append({"role": "user", "content": feedback})
                 entry_log.update({"action": "truncated_or_empty", "feedback": feedback})
                 log["steps"].append(entry_log)
@@ -1051,12 +1609,13 @@ def run_job(job, ctx):
             messages.append({"role": "assistant", "content": content})
             try:
                 action = parse_action(content)
+                if action["kind"] == "design":
+                    raise ValueError("当前流程不接受 DESIGN，请用 ===RUN=== 调研，"
+                                     "凑齐 14 个必填槽位后用 ===FILE 路径=== 提交")
             except ValueError as exc:
                 feedback = redact(
-                    f"格式错误：{exc}。请输出一个完整动作块：===RUN=== ... ===END=== "
-                    "或 ===FILE 相对路径=== ... ===END===（块外可省略说明文字；"
-                    "多个 FILE 块可放在同一条回复中）。",
-                    token, 2000)
+                    f"格式错误：{exc}。当前可用动作 ===RUN=== 或 ===FILE 路径===，"
+                    "用 ===END=== 结束。", token, 2000)
                 messages.append({"role": "user", "content": feedback})
                 entry_log.update({"action": "invalid", "feedback": feedback,
                                   "content_preview": redact(content, token, 400)})
@@ -1083,8 +1642,9 @@ def run_job(job, ctx):
                     out = out[:tool_output_chars] + "\n...[truncated]"
                 if replaced["flag"]:
                     out += "\n[提示] 终端已更换，/case 与 /tmp 中的草稿已丢失（/case/_env 仍为原始资产副本）。"
-                out += "\n[提示] 同一条回复中可一次发送多个 ===FILE 路径=== 块。"
-                feedback = f"===RESULT exit={res['exit']}===\n{out}\n===END==="
+                hint = ("同一条回复中可一次发送多个 ===FILE 路径=== 块；"
+                        "凑齐 14 个必填槽位后自动装配并验收。")
+                feedback = f"===RESULT step={step_no}/{max_steps} exit={res['exit']}===\n{out}\n[提示] {hint}\n===END==="
                 messages.append({"role": "user", "content": feedback})
                 entry_log.update({
                     "action": "run",
@@ -1096,10 +1656,18 @@ def run_job(job, ctx):
                 log["steps"].append(entry_log)
                 continue
 
-            # FILE 动作
+            # FILE 动作：先累积槽位，凑齐 14 个后装配与工程验收
             if token is None:
                 token = new_token()
             files = action["files"]
+            problem = _file_batch_problem(files, model_files, verifier)
+            if problem:
+                feedback = redact(problem, token, 2000)
+                messages.append({"role": "user", "content": feedback})
+                entry_log.update({"action": "file", "files": sorted(files),
+                                  "path_error": feedback})
+                log["steps"].append(entry_log)
+                continue
             model_files.update(files)
             missing = [slot for slot in REQUIRED_SLOTS if slot not in model_files]
             if missing:
@@ -1112,22 +1680,70 @@ def run_job(job, ctx):
                                   "missing": missing, "feedback": feedback})
                 log["steps"].append(entry_log)
                 continue
-            job_full = dict(job, package_split=package_split,
-                            pkg_dir=str(run_dir / rid))
-            pkg_dir = Path(job_full["pkg_dir"])
+
+            if evolution is None:
+                # 线性流程（max_evolutions=0）：直接装配到正式目录，无 Reviewer。
+                job_full = dict(job, package_split=package_split,
+                                pkg_dir=str(run_dir / rid))
+                pkg_dir = Path(job_full["pkg_dir"])
+                try:
+                    assembled = assemble_package(model_files, job_full, env_entry, assets,
+                                                 seed_entry, exemplar_entry, token, port,
+                                                 verifier=verifier)
+                    pkg_dir = Path(assembled["pkg_dir"])
+                    pre = preflight_and_wire(pkg_dir, service, port)
+                except Exception as exc:
+                    shutil.rmtree(pkg_dir, ignore_errors=True)
+                    pkg_dir = None
+                    result["repairs"] += 1
+                    err = redact(str(exc) or type(exc).__name__, token, 2000)
+                    entry_log.update({"action": "file", "files": sorted(files),
+                                      "repairs": result["repairs"], "rejected": err})
+                    if result["repairs"] > max_repairs:
+                        result["error"] = err
+                        log["steps"].append(entry_log)
+                        break
+                    feedback = f"===PACKAGE-REJECTED===\n{err}"
+                    messages.append({"role": "user", "content": feedback})
+                    entry_log["feedback"] = feedback
+                    log["steps"].append(entry_log)
+                    continue
+                result["status"] = "passed"
+                result["initial_sha256"] = pre["initial_sha256"]
+                result["controls"] = pre["controls"]
+                result["mechanism_family"] = assembled["mechanism_family"]
+                result["design_sha256"] = assembled["design_sha256"]
+                result["error"] = None
+                entry_log.update({
+                    "action": "file", "files": sorted(files),
+                    "passed": True, "initial_sha256": pre["initial_sha256"],
+                    "controls": pre["controls"],
+                    "public_files": pre["public_files"],
+                    "service_sha256": pre["service_sha256"],
+                    "mechanism_family": assembled["mechanism_family"],
+                    "design_sha256": assembled["design_sha256"],
+                })
+                log["steps"].append(entry_log)
+                break
+
+            # 自适应流程：候选装配到 versions/<rid>/vNN，工程验收后再试解、评审。
+            version = next_version
+            pkg_dir = versions_dir / f"v{version:02d}"
+            job_full = dict(job, package_split=package_split, pkg_dir=str(pkg_dir))
             try:
                 assembled = assemble_package(model_files, job_full, env_entry, assets,
                                              seed_entry, exemplar_entry, token, port,
-                                             verifier=ctx.get("verifier") or "stdio-v1")
+                                             verifier=verifier)
                 pkg_dir = Path(assembled["pkg_dir"])
-                pre = preflight_and_wire(pkg_dir, service, port)
             except Exception as exc:
                 shutil.rmtree(pkg_dir, ignore_errors=True)
+                pkg_dir = None
                 result["repairs"] += 1
                 err = redact(str(exc) or type(exc).__name__, token, 2000)
                 entry_log.update({"action": "file", "files": sorted(files),
                                   "repairs": result["repairs"], "rejected": err})
                 if result["repairs"] > max_repairs:
+                    evolution.mark_unusable()
                     result["error"] = err
                     log["steps"].append(entry_log)
                     break
@@ -1136,23 +1752,133 @@ def run_job(job, ctx):
                 entry_log["feedback"] = feedback
                 log["steps"].append(entry_log)
                 continue
-            result["status"] = "passed"
-            result["initial_sha256"] = pre["initial_sha256"]
-            result["controls"] = pre["controls"]
-            result["mechanism_family"] = assembled["mechanism_family"]
-            result["design_sha256"] = assembled["design_sha256"]
-            result["error"] = None
+            if evolution.duplicate(assembled["design_sha256"]):
+                shutil.rmtree(pkg_dir, ignore_errors=True)
+                pkg_dir = None
+                feedback = redact(
+                    "重复提交：该设计与已评审版本完全相同，未消耗演化或修复次数。"
+                    "请做出实质修改后重发受影响的文件块。", token, 2000)
+                messages.append({"role": "user", "content": feedback})
+                entry_log.update({"action": "file", "files": sorted(files),
+                                  "duplicate": True,
+                                  "design_sha256": assembled["design_sha256"],
+                                  "feedback": feedback})
+                log["steps"].append(entry_log)
+                continue
+            try:
+                pre = preflight_and_wire(pkg_dir, service, port)
+            except Exception as exc:
+                shutil.rmtree(pkg_dir, ignore_errors=True)
+                pkg_dir = None
+                result["repairs"] += 1
+                err = redact(str(exc) or type(exc).__name__, token, 2000)
+                entry_log.update({"action": "file", "files": sorted(files),
+                                  "repairs": result["repairs"], "rejected": err})
+                if result["repairs"] > max_repairs:
+                    evolution.mark_unusable()
+                    result["error"] = err
+                    log["steps"].append(entry_log)
+                    break
+                feedback = f"===PACKAGE-REJECTED===\n{err}"
+                messages.append({"role": "user", "content": feedback})
+                entry_log["feedback"] = feedback
+                log["steps"].append(entry_log)
+                continue
+
+            candidate = {
+                "round": evolution.round,
+                "version": version,
+                "design_sha256": assembled["design_sha256"],
+                "pkg_dir": str(pkg_dir),
+                "solve": None,
+                "rechecks": 0,
+                "review_runs": [],
+                "initial_sha256": pre["initial_sha256"],
+                "controls": pre["controls"],
+                "mechanism_family": assembled["mechanism_family"],
+            }
+            try:
+                reviewed = _trial_and_review_candidate(
+                    pkg_dir, pre["initial_sha256"], brief, category, service, api,
+                    blind_steps, tool_output_chars, evolution, token,
+                    result["trial_solver_tokens"], result["reviewer_tokens"])
+            except Exception as exc:
+                entry_log.update({
+                    "action": "file", "files": sorted(files),
+                    "version": version,
+                    "design_sha256": assembled["design_sha256"],
+                    "review_error": redact(
+                        str(exc) or type(exc).__name__, token, 2000),
+                })
+                log["steps"].append(entry_log)
+                raise
+            review_runs = reviewed["review_passes"]
+            candidate["solve"] = reviewed["solve"]
+            candidate["rechecks"] = reviewed["rechecks"]
+            candidate["review_runs"] = review_runs
+            item = evolution.review(candidate, reviewed["review"])
+            candidate_logs.append(_candidate_log(item, rid))
+            log["candidates"] = candidate_logs
+            next_version += 1
             entry_log.update({
                 "action": "file", "files": sorted(files),
-                "passed": True, "initial_sha256": pre["initial_sha256"],
-                "controls": pre["controls"],
-                "public_files": pre["public_files"],
-                "service_sha256": pre["service_sha256"],
-                "mechanism_family": assembled["mechanism_family"],
+                "version": version,
                 "design_sha256": assembled["design_sha256"],
+                "solve": reviewed["solve"],
+                "review": reviewed["review"],
+                "rechecks": reviewed["rechecks"],
+                "review_runs": review_runs,
+                "decision": item["decision"], "gaps": item["gaps"],
             })
+            if evolution.stop:
+                selected = evolution.selected()
+                if selected is None:
+                    if not result["error"]:
+                        result["error"] = "演化结束，仍无满足工程验收与评审要求的候选题包"
+                    log["steps"].append(entry_log)
+                    break
+                try:
+                    pkg_dir = _freeze_package(selected["pkg_dir"], run_dir / rid)
+                except Exception as exc:
+                    pkg_dir = None
+                    evolution.mark_unusable()
+                    result["error"] = redact(f"冻结候选题包失败: {exc}", token, 2000)
+                    log["steps"].append(entry_log)
+                    break
+                result["status"] = "passed"
+                result["initial_sha256"] = selected["initial_sha256"]
+                result["controls"] = selected["controls"]
+                result["mechanism_family"] = selected["mechanism_family"]
+                result["design_sha256"] = selected["design_sha256"]
+                result["error"] = None
+                entry_log.update({
+                    "passed": True,
+                    "selected_round": selected["round"],
+                    "selected_version": selected["version"],
+                    "initial_sha256": selected["initial_sha256"],
+                    "controls": selected["controls"],
+                    "mechanism_family": selected["mechanism_family"],
+                })
+                log["steps"].append(entry_log)
+                break
+            if item["decision"] == "repair":
+                result["repairs"] += 1
+                if result["repairs"] > max_repairs:
+                    evolution.mark_unusable()
+                    result["error"] = redact(
+                        f"超出最大修复次数 ({max_repairs})：{item['feedback']}",
+                        token, 2000)
+                    log["steps"].append(entry_log)
+                    break
+                feedback = redact(
+                    evolution.feedback(item, result["repairs"], max_repairs), token)
+            else:
+                feedback = redact(evolution.feedback(item), token)
+            messages.append({"role": "user", "content": feedback})
+            entry_log["feedback"] = feedback
             log["steps"].append(entry_log)
-            break
+            continue
+
         if result["status"] != "passed" and not result["error"]:
             result["error"] = redact(f"超过最大步数 ({max_steps})", token, 2000)
     except QuotaExhausted as exc:
@@ -1162,11 +1888,20 @@ def run_job(job, ctx):
         result["status"] = "failed"
         result["error"] = redact(str(exc) or type(exc).__name__, token, 2000)
     finally:
+        if evolution:
+            log["evolution"] = result["evolution"] = evolution.summary()
+            log["trial_solver_tokens"] = result["trial_solver_tokens"]
+            log["reviewer_tokens"] = result["reviewer_tokens"]
+            log["candidates"] = candidate_logs
         if terminal is not None:
             try:
                 terminal.close()
             except Exception:
                 pass
+        if result["status"] == "passed" and blind_steps and pkg_dir is not None:
+            result["blind"] = _blind_evaluation(
+                pkg_dir, result["initial_sha256"], api, blind_steps, tool_output_chars)
+            log["blind"] = result["blind"]
         result["elapsed_s"] = round(time.monotonic() - started, 3)
         log["status"] = result["status"]
         log["error"] = result["error"]
@@ -1217,6 +1952,12 @@ def _summary(results, args, jobs, todo, out, package_split, api):
                                                        "skipped_no_environment": 0})
             if status in bucket:
                 bucket[status] += 1
+    reviews = [r["evolution"] for r in results.values() if r.get("evolution")]
+    blind = [r["blind"] for r in results.values() if r.get("blind")]
+    previous_blind = [b for r in results.values() for b in r.get("blind_history", [])]
+    decisions = Counter()
+    for review in reviews:
+        decisions.update(review.get("decisions", {}))
     return {
         "run_dir": str(out),
         "model": args.model,
@@ -1227,6 +1968,30 @@ def _summary(results, args, jobs, todo, out, package_split, api):
         "todo": len(todo),
         "counts": counts,
         "by_category": by_category,
+        "evolution": {
+            "limit": args.max_evolutions,
+            "rounds": sum(r["rounds"] for r in reviews),
+            "candidates": sum(r.get("candidates", 0) for r in reviews),
+            "stops": dict(Counter(r["stop"] for r in reviews if r["stop"])),
+            "selected_rounds": dict(Counter(str(r["selected_round"]) for r in reviews
+                                            if r["selected_round"] is not None and r["stop"])),
+            "selected_versions": dict(Counter(str(r["selected_version"]) for r in reviews
+                                              if r.get("selected_version") is not None
+                                              and r["stop"])),
+            "decisions": dict(decisions),
+            "rechecks": sum(r.get("rechecks", 0) for r in reviews),
+        },
+        "blind": {
+            "step_limit": args.blind_steps,
+            "counts": dict(Counter(r["status"] for r in blind)),
+            "retries": len(previous_blind),
+            "total_tokens": sum(r["tokens"]["total_tokens"] for r in blind + previous_blind),
+        },
+        "author_tokens": sum(r.get("tokens", {}).get("total_tokens", 0) for r in results.values()),
+        "trial_solver_tokens": sum(r.get("trial_solver_tokens", {}).get("total_tokens", 0)
+                                   for r in results.values()),
+        "reviewer_tokens": sum(r.get("reviewer_tokens", {}).get("total_tokens", 0)
+                               for r in results.values()),
         "keys_alive": _keys_alive(api) if api is not None else 0,
     }
 
@@ -1234,7 +1999,8 @@ def _summary(results, args, jobs, todo, out, package_split, api):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="synth_env.py",
-        description="CTF Foundry env-v1 真环境出题驱动（三池抽样 → 沙箱调研 → 题包装配预检）")
+        description="CTF Foundry env-v1（Author 出题 → 工程验收 → Trial Solver 试解 → "
+                    "Reviewer 评审与演化 → 冻结 → Final Solver 盲解）")
     parser.add_argument("--out", type=Path, default=None,
                         help="输出目录，默认 synth/run-env-v1-<UTC时间戳>")
     parser.add_argument("--categories", default="crypto,forensics,web,misc")
@@ -1244,6 +2010,11 @@ def main(argv=None):
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--max-steps", type=int, default=100)
     parser.add_argument("--max-repairs", type=int, default=5)
+    parser.add_argument("--max-evolutions", type=int, choices=range(MAX_EVOLUTIONS + 1),
+                        help="Reviewer 驱动的演化轮数上限，默认 3，0 沿用无评审的线性流程")
+    parser.add_argument("--blind-steps", type=int,
+                        help="盲解调用上限（Trial Solver 和 Final Solver 各自独立计数）；"
+                             "演化模式默认 20 且至少为 1，线性模式默认 0")
     parser.add_argument("--tool-timeout", type=float, default=20)
     parser.add_argument("--tool-output-chars", type=int, default=8000)
     parser.add_argument("--max-tokens", type=int, default=32768)
@@ -1259,6 +2030,8 @@ def main(argv=None):
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--retry-failed", action="store_true")
     args = parser.parse_args(argv)
+    if args.blind_steps is not None and args.blind_steps < 0:
+        parser.error("--blind-steps must be non-negative")
 
     categories = [c.strip() for c in args.categories.split(",") if c.strip()]
     service_categories = {c.strip() for c in args.service_categories.split(",") if c.strip()}
@@ -1299,13 +2072,36 @@ def main(argv=None):
             index += 1
 
     plan_path = out / "plan.json"
-    if not plan_path.exists():
+    # Old plans predate post-build Reviewer and resume in the linear protocol (0, 0).
+    if plan_path.exists():
+        plan = parse(plan_path.read_bytes())
+        for key in ("max_evolutions", "blind_steps"):
+            saved = plan.get(key, 0)
+            if type(saved) is not int or saved < 0 or (key == "max_evolutions" and saved > MAX_EVOLUTIONS):
+                print(f"invalid {key} in plan.json", file=sys.stderr)
+                return 2
+            if getattr(args, key) not in (None, saved):
+                print(f"{key} conflicts with plan.json, use a separate --out", file=sys.stderr)
+                return 2
+            setattr(args, key, saved)
+        new_plan = False
+    else:
+        if args.max_evolutions is None:
+            args.max_evolutions = MAX_EVOLUTIONS
+        if args.blind_steps is None:
+            args.blind_steps = DEFAULT_BLIND_STEPS if args.max_evolutions else 0
+        new_plan = True
+    if args.max_evolutions > 0 and args.blind_steps < 1:
+        print("blind_steps must be at least 1 when max_evolutions > 0", file=sys.stderr)
+        return 2
+    if new_plan:
         _atomic_write_json(plan_path, {
             "out": str(out), "model": args.model, "base_url": args.base_url,
             "seed_split": args.seed_split, "package_split": package_split,
             "categories": categories, "service_categories": sorted(service_categories),
             "per_category": args.per_category, "start_id": args.start_id,
             "verifier": args.verifier,
+            "max_evolutions": args.max_evolutions, "blind_steps": args.blind_steps,
             "jobs": jobs,
         })
 
@@ -1322,6 +2118,7 @@ def main(argv=None):
     plan_ids = {job["id"] for job in jobs}
     results = {rid: item for rid, item in existing.items() if rid not in plan_ids}
     todo = []
+    retry_blind = set()
     for job in jobs:
         rid = job["id"]
         prev = existing.get(rid)
@@ -1330,6 +2127,10 @@ def main(argv=None):
             pkg_ok = (out / rid / "metadata.json").is_file()
             if status == "passed" and pkg_ok:
                 results[rid] = prev
+                if (args.retry_failed and args.blind_steps
+                        and prev.get("blind", {}).get("status") in ("error", "quota_exhausted")):
+                    retry_blind.add(rid)
+                    todo.append(job)
                 continue
             if status == "failed" and not args.retry_failed:
                 results[rid] = prev
@@ -1348,8 +2149,9 @@ def main(argv=None):
             print("no API keys available; provide --keys", file=sys.stderr)
             return 2
         api = ApiClient(args.base_url, args.model, keys, max_tokens=args.max_tokens)
-        registry = Registry(_resolve_path(args.db))
-        policy = parse(_resolve_path(args.policy).read_bytes())
+        if len(retry_blind) != len(todo):
+            registry = Registry(_resolve_path(args.db))
+            policy = parse(_resolve_path(args.policy).read_bytes())
 
     ctx = {
         "registry": registry,
@@ -1358,6 +2160,8 @@ def main(argv=None):
         "run_dir": out,
         "max_steps": args.max_steps,
         "max_repairs": args.max_repairs,
+        "max_evolutions": args.max_evolutions,
+        "blind_steps": args.blind_steps,
         "tool_timeout": args.tool_timeout,
         "tool_output_chars": args.tool_output_chars,
         "seed_split": args.seed_split,
@@ -1369,7 +2173,14 @@ def main(argv=None):
     quota_hit = False
     if todo:
         with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-            futures = {pool.submit(run_job, job, ctx): job for job in todo}
+            futures = {}
+            for job in todo:
+                rid = job["id"]
+                if rid in retry_blind:
+                    future = pool.submit(_retry_blind, job, ctx, existing[rid])
+                else:
+                    future = pool.submit(run_job, job, ctx)
+                futures[future] = job
             for future in concurrent.futures.as_completed(futures):
                 job = futures[future]
                 try:
@@ -1384,10 +2195,13 @@ def main(argv=None):
                 summary = _summary(results, args, jobs, todo, out, package_split, api)
                 _atomic_write_json(summary_path, summary)
                 print(f"[{job['id']}] status={res.get('status')} steps={res.get('steps')} "
-                      f"tool_calls={res.get('tool_calls')} repairs={res.get('repairs')}",
+                      f"tool_calls={res.get('tool_calls')} repairs={res.get('repairs')} "
+                      f"evolutions={res.get('evolution', {}).get('rounds', 0)} "
+                      f"blind={res.get('blind', {}).get('status', '-')}",
                       flush=True)
-                if res.get("status") == "failed" and \
-                        str(res.get("error") or "").startswith("额度耗尽"):
+                if (res.get("blind", {}).get("status") == "quota_exhausted" or
+                        (res.get("status") == "failed"
+                         and str(res.get("error") or "").startswith("额度耗尽"))):
                     quota_hit = True
                     for pending in futures:
                         pending.cancel()

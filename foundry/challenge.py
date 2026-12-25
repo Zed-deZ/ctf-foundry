@@ -9,7 +9,8 @@ from .limits import Limits
 from .sandbox import Sandbox
 from .service import Service
 
-PYTHON = ["/usr/bin/python3", "-ISB"]
+# 不使用 -I/-E：它们会忽略 PYTHONHASHSEED，使 collect/frozenset 常量的编译结果随哈希种子变化。
+PYTHON = ["/usr/bin/python3", "-SB"]
 DOCKERFILE = ["FROM scratch", "COPY assets/ /case/"]
 
 

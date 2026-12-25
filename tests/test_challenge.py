@@ -35,6 +35,18 @@ class PackageTests(unittest.TestCase):
                                  ["build", "reset", "start", "command", "reset", "start",
                                   "command", "command", "submission", "verdict", "destroy"])
 
+    def test_reference_exit_and_exec_do_not_close_terminal(self):
+        exit_path = self.package(1)
+        solve = exit_path / "solution/solve.sh"
+        solve.write_text(solve.read_text() + "\nexit 0\n")
+        exec_path = self.package(1)
+        solve = exec_path / "solution/solve.sh"
+        solve.write_text("exec /bin/bash <<'REF_EOF'\n" + solve.read_text().rstrip("\n")
+                         + "\nREF_EOF\n")
+        for path in (exit_path, exec_path):
+            with self.subTest(path=path.name):
+                self.assertEqual(acceptance(Challenge(path))["verdict"]["score"], 1)
+
     def test_live_reset_removes_processes_and_restores_files(self):
         c = Challenge(self.package())
         c.build()
@@ -82,6 +94,20 @@ echo 'print(0)' > verify.py"""},
             c.build()
         with self.assertRaises(Rejected):
             c.initial()
+
+    def test_script_python_flags_keep_hashseed_determinism(self):
+        from foundry.challenge import PYTHON
+        from foundry.sandbox import Sandbox
+        flags = "".join(PYTHON[1:])
+        self.assertIn("S", flags)
+        self.assertIn("B", flags)
+        self.assertNotIn("I", flags)
+        self.assertNotIn("E", flags)
+        code = ("import hashlib, marshal\n"
+                "src = 'VALUES = {\"0.0.0.0\", \"::1\", \"localhost\", \"127.0.0.1\"}\\n'\n"
+                "print(hashlib.sha256(marshal.dumps(compile(src, 'x.py', 'exec'))).hexdigest())\n")
+        outputs = {Sandbox().run({}, PYTHON + ["-c", code])[1] for _ in range(4)}
+        self.assertEqual(len(outputs), 1, outputs)
 
     def test_dockerfile_and_public_leak_checks(self):
         path = self.package()

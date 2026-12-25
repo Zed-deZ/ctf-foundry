@@ -43,6 +43,8 @@
       "type": "string",
       "enum": [
         "reference",
+        "trial_solver",
+        "reviewer",
         "solver"
       ]
     },
