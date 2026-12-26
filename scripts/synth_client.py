@@ -4,15 +4,43 @@ Extracted verbatim from scripts/synth_batch.py so that synth_env.py and tests ca
 reuse the same retry, key-rotation and block-parsing behavior without touching
 the legacy batch driver.
 """
+import io
 import json
 import re
 import threading
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime
+from urllib.parse import urlsplit, urlunsplit
 
 
 FILE_HEAD = re.compile(r"^===FILE\s+(\S+?)\s*===$")
+
+# opencode gateway: all requests of the batch share one fixed session id so the
+# gateway routes them to the same backend and prompt-prefix cache hits stay high.
+OPENCODE_SESSION_ID = "ctf-foundry-env-v1-20261225"
+USER_AGENT = "ctf-foundry-synth/1.0"
+QUOTA_TTL = 15.0          # seconds between proactive /usage refreshes
+QUOTA_POLL = 30.0         # sleep granularity while a quota window is exhausted
+QUOTA_MARGIN = 20.0       # extra seconds after resetsAt before retrying
+QUOTA_MAX_INLINE_WAIT = 7 * 24 * 3600.0  # monthly waits raise instead of sleeping weeks
+QUOTA_HINTS = ("rate limit", "rate-limit", "rate_limit", "usage limit",
+               "usage_limit", "quota", "too many requests", "limit reached",
+               "limit exceeded", "rate_limited")
+
+
+def _parse_reset_ts(value):
+    if not isinstance(value, str) or not value:
+        return 0.0
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return 0.0
+
+
+def _utc_text(ts):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(ts))
 
 
 def parse_file_blocks(text):
@@ -76,26 +104,53 @@ class KeyPool:
 
 class ApiClient:
     def __init__(self, base_url, model, keys, max_tokens=32768, timeout=1800):
-        self.url = base_url.rstrip("/") + "/chat/completions"
+        base = base_url.rstrip("/")
+        self.url = base + "/chat/completions"
         self.model = model
         self.pool = KeyPool(keys)
         self.max_tokens = max_tokens
         self.timeout = timeout
         self.lock = threading.Lock()
         self.dead_msg = ""
+        parts = urlsplit(base)
+        host = (parts.hostname or "").lower()
+        self.opencode = host == "opencode.ai" or host.endswith(".opencode.ai")
+        self.usage_url = None
+        if self.opencode:
+            path = parts.path.rstrip("/")
+            if path.endswith("/openai/v1"):
+                path = path[:-len("/openai/v1")] + "/v1/usage"
+            elif path.endswith("/openai"):
+                path = path[:-len("/openai")] + "/v1/usage"
+            else:
+                path = path + "/usage"
+            self.usage_url = urlunsplit((parts.scheme, parts.netloc, path, "", ""))
+        self._quota_lock = threading.Lock()
+        self._quota_fetch_lock = threading.Lock()
+        self._quota_block_until = 0.0
+        self._quota_checked_at = 0.0
+
+    def _headers(self, key):
+        headers = {"Authorization": "Bearer " + key,
+                   "Content-Type": "application/json",
+                   "User-Agent": USER_AGENT}
+        if self.opencode:
+            headers["x-opencode-session"] = OPENCODE_SESSION_ID
+        return headers
 
     def _post(self, key, messages, max_tokens):
         body = {"model": self.model, "messages": messages,
                 "max_tokens": max_tokens, "stream": False}
         req = urllib.request.Request(
             self.url, data=json.dumps(body).encode(),
-            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
-            method="POST")
+            headers=self._headers(key), method="POST")
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:
             raw = resp.read()
         obj = json.loads(raw)
         if "error" in obj and "choices" not in obj:
-            raise urllib.error.HTTPError(self.url, 400, str(obj["error"])[:300], {}, None)
+            detail = json.dumps(obj["error"], ensure_ascii=False).encode()
+            raise urllib.error.HTTPError(self.url, 400, str(obj["error"])[:300],
+                                         {}, io.BytesIO(detail))
         choice = obj["choices"][0]
         msg = choice.get("message", {}) or {}
         content = msg.get("content")
@@ -106,14 +161,107 @@ class ApiClient:
             "usage": obj.get("usage", {}),
         }
 
+    def _fetch_usage(self, key):
+        if not self.usage_url:
+            return None
+        req = urllib.request.Request(
+            self.usage_url,
+            headers={"Authorization": "Bearer " + key,
+                     "User-Agent": USER_AGENT,
+                     "Accept": "application/json"},
+            method="GET")
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                obj = json.loads(resp.read())
+        except Exception:
+            return None
+        usage = obj.get("usage") if isinstance(obj, dict) else None
+        return usage if isinstance(usage, dict) else None
+
+    @staticmethod
+    def _quota_blocking(usage):
+        now = time.time()
+        blocking = []
+        for name in ("rolling", "weekly", "monthly"):
+            window = usage.get(name) if isinstance(usage, dict) else None
+            if not isinstance(window, dict):
+                continue
+            status = str(window.get("status") or "ok").strip().lower()
+            try:
+                percent = float(window.get("percent") or 0)
+            except (TypeError, ValueError):
+                percent = 0.0
+            if status != "ok" or percent >= 100.0:
+                reset_ts = _parse_reset_ts(window.get("resetsAt"))
+                if reset_ts <= now:
+                    reset_ts = now + 60.0
+                blocking.append((name, status, percent, reset_ts))
+        return blocking
+
+    def _apply_quota_state(self, usage):
+        blocking = self._quota_blocking(usage)
+        if not blocking:
+            with self._quota_lock:
+                self._quota_block_until = 0.0
+            return False
+        now = time.time()
+        reset_ts = max(item[3] for item in blocking)
+        wait = reset_ts - now
+        desc = ", ".join(f"{name}={status}@{percent:g}%"
+                         for name, status, percent, _ in blocking)
+        if wait > QUOTA_MAX_INLINE_WAIT:
+            raise QuotaExhausted(
+                f"opencode 配额恢复时间 {_utc_text(reset_ts)} 超过自动等待上限"
+                f"（{desc}），请人工处理")
+        wake = reset_ts + QUOTA_MARGIN
+        with self._quota_lock:
+            self._quota_block_until = wake
+        print(f"[quota] 限额触发（{desc}），暂停请求至 {_utc_text(wake)}"
+              f"（约 {max(0.0, wait) / 60:.1f} 分钟）", flush=True)
+        return True
+
+    def _quota_gate(self, key, force=False):
+        """Wait while an opencode quota window is exhausted. Returns True if it waited."""
+        if not self.usage_url:
+            return False
+        waited = False
+        while True:
+            now = time.time()
+            with self._quota_lock:
+                block_until = self._quota_block_until
+                checked_at = self._quota_checked_at
+            if block_until > now:
+                waited = True
+                time.sleep(min(QUOTA_POLL, block_until - now))
+                continue
+            if not force and now - checked_at < QUOTA_TTL:
+                return waited
+            with self._quota_fetch_lock:
+                now = time.time()
+                with self._quota_lock:
+                    if not force and now - self._quota_checked_at < QUOTA_TTL:
+                        return waited
+                    if self._quota_block_until > now:
+                        continue
+                usage = self._fetch_usage(key)
+                with self._quota_lock:
+                    self._quota_checked_at = time.time()
+                if not usage:
+                    return waited
+                if not self._apply_quota_state(usage):
+                    return waited
+
     def call(self, messages):
         last_err = ""
         max_tokens = self.max_tokens
-        for attempt in range(8):
+        attempts = 0
+        while attempts < 8:
             cands = self.pool.candidates()
             if not cands:
                 raise QuotaExhausted("所有 API key 均不可用: " + self.dead_msg)
             item = cands[0]
+            if self.usage_url:
+                self._quota_gate(item["key"])
             try:
                 return self._post(item["key"], messages, max_tokens)
             except urllib.error.HTTPError as e:
@@ -122,6 +270,11 @@ class ApiClient:
                 except Exception:
                     body = ""
                 low = body.lower()
+                if self.usage_url and (
+                        e.code == 429 or e.code in (402, 403)
+                        or any(k in low for k in QUOTA_HINTS)):
+                    if self._quota_gate(item["key"], force=True):
+                        continue
                 if ("arrearage" in low or "overdue" in low or "in good standing" in low
                         or "insufficient" in low or e.code in (401, 402, 403)):
                     self.dead_msg = body[:300]
@@ -129,14 +282,17 @@ class ApiClient:
                     continue
                 if e.code == 429 or e.code >= 500:
                     last_err = f"HTTP {e.code}: {body[:200]}"
-                    time.sleep(min(60, 5 * (attempt + 1)) + (attempt * 2))
+                    attempts += 1
+                    time.sleep(min(60, 5 * attempts) + (attempts * 2))
                     continue
                 if e.code == 400 and ("max_tokens" in low or "length" in low) and max_tokens > 8192:
                     max_tokens = max_tokens // 2
+                    attempts += 1
                     continue
                 raise RuntimeError(f"API HTTP {e.code}: {body[:500]}")
             except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as e:
                 last_err = repr(e)
-                time.sleep(min(60, 5 * (attempt + 1)))
+                attempts += 1
+                time.sleep(min(60, 5 * attempts))
                 continue
         raise RuntimeError(f"API 重试耗尽: {last_err}")

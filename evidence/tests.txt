@@ -2,11 +2,14 @@ test_dockerfile_and_public_leak_checks (tests.test_challenge.PackageTests) ... o
 test_extra_file_and_missing_control_fail (tests.test_challenge.PackageTests) ... ok
 test_live_reset_removes_processes_and_restores_files (tests.test_challenge.PackageTests) ... ok
 test_nondeterministic_builder_fails (tests.test_challenge.PackageTests) ... ok
+test_reference_exit_and_exec_do_not_close_terminal (tests.test_challenge.PackageTests) ... ok
+test_script_python_flags_keep_hashseed_determinism (tests.test_challenge.PackageTests) ... ok
 test_solver_protocol_and_private_grader (tests.test_challenge.PackageTests) ... ok
 test_two_full_loops_and_complete_private_traces (tests.test_challenge.PackageTests) ... ok
 test_verifier_errors_fail_closed (tests.test_challenge.PackageTests) ... ok
 test_agent_tool_loop_repair_and_redaction (tests.test_env_v1.AgentLoopTests) ... ok
 test_max_steps_and_max_repairs_converge_to_failed (tests.test_env_v1.AgentLoopTests) ... ok
+test_unknown_file_path_rejected_before_storage (tests.test_env_v1.AgentLoopTests) ... ok
 test_env_v1_build_succeeds_and_keeps_offline_profile_unchanged (tests.test_env_v1.ChallengeEnvV1Tests) ... ok
 test_env_v1_manifest_and_count_mismatches_are_rejected (tests.test_env_v1.ChallengeEnvV1Tests) ... ok
 test_generator_or_reset_modifying_env_is_rejected (tests.test_env_v1.ChallengeEnvV1Tests) ... ok
@@ -19,8 +22,10 @@ test_service_env_package_end_to_end (tests.test_env_v1.EndToEndPackages) ... ok
 test_v2_derived_anchor_negative_rejects_anchor_blind_verifier (tests.test_env_v1.EndToEndPackages) ... ok
 test_public_scan_rejects_leaks_in_content_and_names (tests.test_env_v1.PublicContractTests) ... ok
 test_assemble_rejects_forbidden_paths_and_missing_slots (tests.test_env_v1.PureHelperTests) ... ok
+test_assemble_v2_case_normalization_and_detailed_errors (tests.test_env_v1.PureHelperTests) ... ok
 test_assemble_v2_cases_validation_and_expansion (tests.test_env_v1.PureHelperTests) ... ok
 test_build_env_brief_is_string_only_and_bounded (tests.test_env_v1.PureHelperTests) ... ok
+test_file_batch_problem_whitelist_and_limits (tests.test_env_v1.PureHelperTests) ... ok
 test_parse_action_protocol (tests.test_env_v1.PureHelperTests) ... ok
 test_redact_replaces_before_truncating (tests.test_env_v1.PureHelperTests) ... ok
 test_env_v1_conditionally_requires_env_and_provenance (tests.test_env_v1.SchemaTests) ... ok
@@ -30,6 +35,31 @@ test_offline_v1_remains_valid (tests.test_env_v1.SchemaTests) ... ok
 test_default_sampling_keeps_legacy_behavior (tests.test_env_v1.StrictSamplingTests) ... ok
 test_strict_requires_directions_and_matching_environment (tests.test_env_v1.StrictSamplingTests) ... ok
 test_strict_seed_and_exemplar_fall_back_to_all (tests.test_env_v1.StrictSamplingTests) ... ok
+test_cli_blind_rejection_does_not_modify_engineering_acceptance (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_cli_four_roles_have_separate_contexts_records_and_usage (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_engineering_rejection_precedes_reviewer_and_counts_as_repair (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_evolve_feedback_deduplicates_design_and_freezes_v2 (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_final_solver_sandbox_error_resets_and_continues (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_limit_freezes_best_earlier_candidate (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_plan_requires_blind_steps_and_legacy_plan_resumes_zero (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_recheck_repeats_fresh_solve_and_resolves_after_limit (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_repair_budget_exhaustion_marks_unusable_without_freeze_or_blind (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_repair_is_not_auto_accept_and_fixes_without_new_round (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_retry_after_final_blind_outage_keeps_package_and_author_log (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_reviewer_failure_does_not_loop_back_to_author (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_reviewer_phase_retry_reuses_trial_report (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_trial_hands_off_evidence_without_sharing_terminal_state (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_trial_solver_quota_exhaustion_fails_job_and_cli_exits_three (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_trial_transcript_masks_before_clipping_and_rejects_final_solver (tests.test_evolution.AdaptiveLoopTests) ... ok
+test_default_stops_after_three_evolutions_beyond_draft (tests.test_evolution.EvolutionTests) ... ok
+test_limit_selects_best_and_ties_keep_earlier (tests.test_evolution.EvolutionTests) ... ok
+test_limits_duplicates_and_repair_does_not_advance_round (tests.test_evolution.EvolutionTests) ... ok
+test_unusable_and_missing_candidate_fields (tests.test_evolution.EvolutionTests) ... ok
+test_parse_review_accepts_header_json_with_free_text_sections (tests.test_evolution.ParseReviewTests) ... ok
+test_parse_review_accepts_valid_reviews_and_coherence (tests.test_evolution.ParseReviewTests) ... ok
+test_parse_review_rejects_bad_shapes_and_incoherent_decisions (tests.test_evolution.ParseReviewTests) ... ok
+test_parse_review_tolerates_raw_newlines_and_preamble (tests.test_evolution.ParseReviewTests) ... ok
+test_resolve_recheck_precedence (tests.test_evolution.ParseReviewTests) ... ok
 test_all_schemas_compile (tests.test_registry.Ingestion) ... ok
 test_ambiguous_policy_scopes (tests.test_registry.Ingestion) ... ok
 test_concurrent_registry (tests.test_registry.Ingestion) ... ok
@@ -66,6 +96,6 @@ test_manifest_must_match_and_private_file_cannot_be_replaced (tests.test_service
 test_service_schema_rejects_unknown_or_ambiguous_settings (tests.test_service.ServiceStaging) ... ok
 
 ----------------------------------------------------------------------
-Ran 66 tests in 59.289s
+Ran 96 tests in 138.130s
 
 OK
