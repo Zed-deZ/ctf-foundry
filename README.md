@@ -4,7 +4,7 @@
 
 CTF Foundry 面向网络安全竞赛（CTF）任务自动合成：从环境池、种子池和示例池中抽取素材，由四角色（Author → Trial Solver → Reviewer → Final Solver）完成可重建题包的出题、独立试解、评审演化与盲解；并在冻结题包上重新采样多角色求解轨迹，经校验后导出监督微调（SFT）数据。
 
-- **数据（Hugging Face 数据集仓库）**：[`zeddez/ctf-foundry`](https://huggingface.co/datasets/zeddez/ctf-foundry)（三池资源、688 个冻结题包、64K 筛选版 SFT 数据集、技术报告与配图）
+- **数据（Hugging Face 数据集仓库）**：[`galaxyKr/ctf-foundry`](https://huggingface.co/datasets/galaxyKr/ctf-foundry)（三池资源、688 个冻结题包、64K 筛选版 SFT 数据集、技术报告与配图）
 - **技术报告**：[CTF-Foundry-Technical-Report.pdf](docs/technical-report/CTF-Foundry-Technical-Report.pdf)（中文，5 页，含 5 张矢量图）
 - **历史契约文档（原 README）**：[docs/foundry-contract-v1.md](docs/foundry-contract-v1.md)
 
@@ -14,7 +14,7 @@ CTF Foundry 面向网络安全竞赛（CTF）任务自动合成：从环境池�
 
 ### Hugging Face 数据集仓库
 
-完整数据存放在 Hugging Face 数据集仓库 [`zeddez/ctf-foundry`](https://huggingface.co/datasets/zeddez/ctf-foundry)，目录结构如下：
+完整数据存放在 Hugging Face 数据集仓库 [`galaxyKr/ctf-foundry`](https://huggingface.co/datasets/galaxyKr/ctf-foundry)，目录结构如下：
 
 | 路径 | 内容 | 规模 |
 | --- | --- | --- |
