@@ -10,3 +10,5 @@ archive/
 synth/*
 !synth/*.md
 config/policy.draft.json
+sft/
+HANDOFF.md

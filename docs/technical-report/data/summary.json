@@ -1,0 +1,147 @@
+{
+  "forensics": {
+    "total": 167,
+    "reviewed": 139,
+    "ever_evolve": 86,
+    "decisions": {
+      "evolve": 113,
+      "repair": 31,
+      "accept": 128
+    },
+    "rechecks": 17,
+    "frozen": 130,
+    "reason": {
+      "accepted": 128,
+      "limit": 2
+    },
+    "limit_choices": [
+      {
+        "last": 3,
+        "selected": 0
+      },
+      {
+        "last": 3,
+        "selected": 0
+      }
+    ],
+    "last_round": [
+      53,
+      58,
+      16,
+      3
+    ],
+    "selected_round": [
+      55,
+      58,
+      16,
+      1
+    ],
+    "blind": {
+      "budget": 35,
+      "passed": 91,
+      "rejected": 4
+    }
+  },
+  "misc": {
+    "total": 167,
+    "reviewed": 103,
+    "ever_evolve": 51,
+    "decisions": {
+      "repair": 24,
+      "accept": 90,
+      "evolve": 61
+    },
+    "rechecks": 5,
+    "frozen": 90,
+    "reason": {
+      "accepted": 90
+    },
+    "limit_choices": [],
+    "last_round": [
+      52,
+      33,
+      4,
+      1
+    ],
+    "selected_round": [
+      52,
+      33,
+      4,
+      1
+    ],
+    "blind": {
+      "budget": 39,
+      "passed": 50,
+      "rejected": 1
+    }
+  },
+  "total": {
+    "total": 334,
+    "reviewed": 242,
+    "ever_evolve": 137,
+    "decisions": {
+      "evolve": 174,
+      "repair": 55,
+      "accept": 218
+    },
+    "rechecks": 22,
+    "frozen": 220,
+    "reason": {
+      "accepted": 218,
+      "limit": 2
+    },
+    "limit_choices": [
+      {
+        "last": 3,
+        "selected": 0
+      },
+      {
+        "last": 3,
+        "selected": 0
+      }
+    ],
+    "last_round": [
+      105,
+      91,
+      20,
+      4
+    ],
+    "selected_round": [
+      107,
+      91,
+      20,
+      2
+    ],
+    "blind": {
+      "budget": 74,
+      "passed": 141,
+      "rejected": 5
+    }
+  },
+  "sft_plan": {
+    "created_at": "2026-12-27T17:13:24Z",
+    "pool_size": 635,
+    "tasks": 30,
+    "attempts_k": 3,
+    "counts": {
+      "crypto": 5,
+      "forensics": 5,
+      "misc": 5,
+      "pwn": 5,
+      "rev": 5,
+      "web": 5
+    },
+    "source_blind_status": {
+      "budget": 12,
+      "passed": 17,
+      "rejected": 1
+    }
+  },
+  "inputs_sha256": {
+    "synth/run-env-v1-20261226-four-role-forensics-glm-156/plan.json": "5be57c631302e330adb9723d2445df86b74a6a4895574dedc04bf1f9cc2749a9",
+    "synth/run-env-v1-20261226-four-role-forensics-glm-156/results.json": "49e07b820fd512ac2a8898044084f4b5c4ac71e581c6784f577847e180a5246b",
+    "synth/run-env-v1-20261226-four-role-misc-167/plan.json": "99df2b9fa43d6cc0fdd78f8342beb2e3c42ec9c0e1dd771a4d31c4c1f3186db4",
+    "synth/run-env-v1-20261226-four-role-misc-167/results.json": "7e10032decd87588dba27443f459cbb64a3656bf0a90170c5c273bb9e4a944d8",
+    "sft/run-sft-20261228-pilot30/plan.json": "4841daee1f000549ded26361354ececf91d87f7ec71c99023ba8fe93468e4189"
+  }
+}

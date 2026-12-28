@@ -6,6 +6,7 @@ the legacy batch driver.
 """
 import io
 import json
+import os
 import re
 import threading
 import time
@@ -109,12 +110,28 @@ class ApiClient:
         self.model = model
         self.pool = KeyPool(keys)
         self.max_tokens = max_tokens
+        # Opt-in reasoning effort (e.g. low/high/xhigh) for OpenAI-compatible
+        # gateways such as magpie; unset keeps the request body unchanged.
+        self.reasoning_effort = (os.environ.get("SYNTH_REASONING_EFFORT") or "").strip() or None
+        # Opt-in Anthropic Messages options for GLM on z.ai. GLM-5.3 always
+        # thinks and ignores thinking.budget_tokens, so reasoning depth must be
+        # set with output_config.effort; streaming avoids long buffered waits.
+        self.anthropic_effort = (os.environ.get("SYNTH_ANTHROPIC_EFFORT") or "").strip() or None
+        self.anthropic_stream = (os.environ.get("SYNTH_ANTHROPIC_STREAM") or "").strip().lower() in ("1", "true", "yes", "on")
         self.timeout = timeout
         self.lock = threading.Lock()
         self.dead_msg = ""
         parts = urlsplit(base)
         host = (parts.hostname or "").lower()
         self.opencode = host == "opencode.ai" or host.endswith(".opencode.ai")
+        # Opt-in Anthropic Messages protocol for endpoints whose base URL ends
+        # with /anthropic (e.g. https://api.z.ai/api/anthropic). Default
+        # OpenAI-compatible behavior is unchanged when the path doesn't match.
+        self.anthropic = False
+        path = parts.path.rstrip("/")
+        if path.endswith("/anthropic") or path.endswith("/anthropic/v1"):
+            self.anthropic = True
+            self.url = base + ("/messages" if path.endswith("/v1") else "/v1/messages")
         self.usage_url = None
         if self.opencode:
             path = parts.path.rstrip("/")
@@ -131,6 +148,11 @@ class ApiClient:
         self._quota_checked_at = 0.0
 
     def _headers(self, key):
+        if self.anthropic:
+            return {"x-api-key": key,
+                    "anthropic-version": "2023-06-01",
+                    "Content-Type": "application/json",
+                    "User-Agent": USER_AGENT}
         headers = {"Authorization": "Bearer " + key,
                    "Content-Type": "application/json",
                    "User-Agent": USER_AGENT}
@@ -138,9 +160,150 @@ class ApiClient:
             headers["x-opencode-session"] = OPENCODE_SESSION_ID
         return headers
 
+    @staticmethod
+    def _anthropic_messages(messages):
+        """Convert OpenAI-style chat messages to Anthropic system + messages."""
+        system_parts = []
+        converted = []
+        for message in messages:
+            if not isinstance(message, dict):
+                continue
+            role = message.get("role")
+            content = message.get("content")
+            if not isinstance(content, str):
+                content = "" if content is None else json.dumps(content, ensure_ascii=False)
+            if role == "system":
+                if content:
+                    system_parts.append(content)
+                continue
+            if role not in ("user", "assistant"):
+                role = "user"
+            if converted and converted[-1]["role"] == role:
+                converted[-1]["content"] = converted[-1]["content"] + "\n\n" + content
+            else:
+                converted.append({"role": role, "content": content})
+        if converted and converted[0]["role"] != "user":
+            converted.insert(0, {"role": "user", "content": "."})
+        return "\n\n".join(system_parts), converted
+
+    def _post_anthropic(self, key, messages, max_tokens):
+        system_text, converted = self._anthropic_messages(messages)
+        body = {"model": self.model, "max_tokens": max_tokens, "messages": converted}
+        if system_text:
+            body["system"] = system_text
+        if self.anthropic_effort:
+            body["thinking"] = {"type": "enabled"}
+            body["output_config"] = {"effort": self.anthropic_effort}
+        if self.anthropic_stream:
+            body["stream"] = True
+            return self._post_anthropic_stream(key, body)
+        req = urllib.request.Request(
+            self.url, data=json.dumps(body).encode(),
+            headers=self._headers(key), method="POST")
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            raw = resp.read()
+        obj = json.loads(raw)
+        if obj.get("type") == "error" or ("error" in obj and "content" not in obj):
+            detail = json.dumps(obj["error"], ensure_ascii=False).encode()
+            raise urllib.error.HTTPError(self.url, 400, str(obj["error"])[:300],
+                                         {}, io.BytesIO(detail))
+        blocks = obj.get("content")
+        blocks = blocks if isinstance(blocks, list) else []
+        content = "".join(block.get("text", "") for block in blocks
+                          if isinstance(block, dict) and block.get("type") == "text"
+                          and isinstance(block.get("text"), str))
+        stop = obj.get("stop_reason")
+        finish_reason = {"end_turn": "stop", "stop_sequence": "stop",
+                         "max_tokens": "length", "tool_use": "tool_calls",
+                         "refusal": "content_filter"}.get(stop, stop)
+        raw_usage = obj.get("usage") if isinstance(obj.get("usage"), dict) else {}
+        return self._anthropic_result(content, finish_reason, raw_usage)
+
+    @staticmethod
+    def _anthropic_result(content, finish_reason, raw_usage):
+        raw_usage = raw_usage if isinstance(raw_usage, dict) else {}
+        prompt_tokens = 0
+        for field in ("input_tokens", "cache_read_input_tokens",
+                      "cache_creation_input_tokens"):
+            value = raw_usage.get(field)
+            if isinstance(value, int) and not isinstance(value, bool):
+                prompt_tokens += value
+        completion = raw_usage.get("output_tokens")
+        completion_tokens = completion if isinstance(completion, int) and not isinstance(completion, bool) else 0
+        return {
+            "content": content,
+            "content_present": bool(content),
+            "finish_reason": finish_reason,
+            "usage": {"prompt_tokens": prompt_tokens,
+                      "completion_tokens": completion_tokens,
+                      "total_tokens": prompt_tokens + completion_tokens},
+        }
+
+    def _post_anthropic_stream(self, key, body):
+        headers = self._headers(key)
+        headers["Accept"] = "text/event-stream"
+        req = urllib.request.Request(
+            self.url, data=json.dumps(body).encode(),
+            headers=headers, method="POST")
+        content_parts = []
+        usage_acc = {}
+        stop = None
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            for raw in resp:
+                line = raw.decode("utf-8", "replace").strip()
+                if not line.startswith("data:"):
+                    continue
+                payload = line[5:].strip()
+                if not payload or payload == "[DONE]":
+                    continue
+                try:
+                    event = json.loads(payload)
+                except json.JSONDecodeError:
+                    continue
+                if not isinstance(event, dict):
+                    continue
+                kind = event.get("type")
+                if kind == "error":
+                    err = event.get("error", event)
+                    detail = json.dumps(err, ensure_ascii=False).encode()
+                    err_type = str(err.get("type") if isinstance(err, dict) else "").lower()
+                    err_text = detail.decode("utf-8", "replace").lower()
+                    code = 400
+                    if "rate_limit" in err_type or "rate limit" in err_text or "1302" in err_text:
+                        code = 429
+                    elif "overloaded" in err_type or "overloaded" in err_text:
+                        code = 529
+                    raise urllib.error.HTTPError(self.url, code, str(err)[:300],
+                                                 {}, io.BytesIO(detail))
+                if kind == "message_start":
+                    message = event.get("message")
+                    if isinstance(message, dict) and isinstance(message.get("usage"), dict):
+                        usage_acc.update(message["usage"])
+                elif kind == "content_block_delta":
+                    delta = event.get("delta")
+                    if isinstance(delta, dict) and delta.get("type") == "text_delta":
+                        text = delta.get("text")
+                        if isinstance(text, str):
+                            content_parts.append(text)
+                elif kind == "message_delta":
+                    delta = event.get("delta")
+                    if isinstance(delta, dict) and delta.get("stop_reason") is not None:
+                        stop = delta.get("stop_reason")
+                    usage = event.get("usage")
+                    if isinstance(usage, dict):
+                        usage_acc.update(usage)
+        finish_reason = {"end_turn": "stop", "stop_sequence": "stop",
+                         "max_tokens": "length", "tool_use": "tool_calls",
+                         "refusal": "content_filter"}.get(stop, stop)
+        return self._anthropic_result("".join(content_parts), finish_reason, usage_acc)
+
     def _post(self, key, messages, max_tokens):
+        if self.anthropic:
+            return self._post_anthropic(key, messages, max_tokens)
         body = {"model": self.model, "messages": messages,
                 "max_tokens": max_tokens, "stream": False}
+        if self.reasoning_effort:
+            body["reasoning_effort"] = self.reasoning_effort
         req = urllib.request.Request(
             self.url, data=json.dumps(body).encode(),
             headers=self._headers(key), method="POST")
@@ -251,7 +414,7 @@ class ApiClient:
                 if not self._apply_quota_state(usage):
                     return waited
 
-    def call(self, messages):
+    def call(self, messages, *, audit=None):
         last_err = ""
         max_tokens = self.max_tokens
         attempts = 0
@@ -263,6 +426,8 @@ class ApiClient:
             if self.usage_url:
                 self._quota_gate(item["key"])
             try:
+                if audit is not None:
+                    return audit(item["idx"], lambda: self._post(item["key"], messages, max_tokens))
                 return self._post(item["key"], messages, max_tokens)
             except urllib.error.HTTPError as e:
                 try:

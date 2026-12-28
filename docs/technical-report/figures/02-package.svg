@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="752" viewBox="0 0 1060 553" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round" xml:lang="zh-CN">
+<title id="title">题包目录与运行边界</title>
+<desc id="desc">题包含 14 个必备文件。系统加入原始环境文件，独立构建两次。求解者只看到公开题面和工作区。判分器读取答案和工作区终态，系统记录作答过程。</desc>
+<rect x="0" y="0" width="1060" height="553" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<g id="package-contents">
+<rect x="14" y="37" width="712" height="493" rx="15" fill="#ffffff" stroke="#969798" stroke-width="1.15" stroke-dasharray="5 5"/>
+<rect x="30" y="7" width="294" height="51" rx="6" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<g transform="translate(59 36) scale(0.83)"><g>
+<g>
+<path d="M0-27l24 13v28L0 27l-24-13v-28Z" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M0-1l24-13v28L0 27Z" fill="#efefef" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-24-14L0-1v28" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-16-18L8-5.5v9l7-4v-9l-24-12Z" stroke-width="1.25" fill="#d3d4d4" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-17 6l9 5m-9 0 6 3" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+</g>
+</g></g>
+<text x="91" y="42.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">题包</text>
+<text x="142" y="41.98" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">challenge_&lt;id&gt;/</text>
+<rect x="540" y="23" width="158" height="28" rx="6" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="619" y="41.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">14 个必备文件</text>
+<rect x="36" y="69" width="316" height="38" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(59 88) scale(0.82)"><g stroke="#565759" stroke-width="1.75">
+<path d="M-10-13H2l8 8v18h-20Z" fill="white"/>
+<path d="M2-13v8h8" fill="#efefef"/>
+<path d="M-5-1H5M-5 4h10M-5 9h5" stroke-width="1.4" fill="none"/></g></g>
+<text x="82" y="93.64" fill="#1a1c1f" font-size="16.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">metadata.json</text>
+<text x="340" y="93.47" fill="#565759" font-size="15.4" font-weight="400" text-anchor="end">题目配置</text>
+<rect x="378" y="69" width="326" height="38" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(401 88) scale(0.82)"><g stroke="#565759" stroke-width="1.75">
+<path d="M-10-13H2l8 8v18h-20Z" fill="white"/>
+<path d="M2-13v8h8" fill="#efefef"/>
+<path d="M-5-1H5M-5 4h10M-5 9h5" stroke-width="1.4" fill="none"/></g></g>
+<text x="424" y="93.64" fill="#1a1c1f" font-size="16.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">instruction.md</text>
+<text x="692" y="93.47" fill="#565759" font-size="15.4" font-weight="400" text-anchor="end">题面</text>
+<rect x="36" y="127" width="316" height="38" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(59 146) scale(0.82)"><g stroke="#565759" stroke-width="1.75">
+<path d="M-15-9q0-2 2-2h9l4 4h13q2 0 2 2v13q0 3-3 3h-24q-3 0-3-3Z" fill="#d3d4d4"/>
+<path d="M-15-4h30v12q0 3-3 3h-24q-3 0-3-3Z" fill="white"/></g></g>
+<text x="82" y="151.64" fill="#1a1c1f" font-size="16.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">environment/</text>
+<text x="340" y="151.47" fill="#565759" font-size="15.4" font-weight="400" text-anchor="end">运行环境</text>
+<path d="M59 165V267q0 6 6 6h14" fill="none" stroke="#969798" stroke-width="1.1"/>
+<path d="M59 183h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="89" y="188.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">Dockerfile</text>
+<text x="340" y="188.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">环境定义</text>
+<path d="M59 213h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="89" y="218.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">setup.sh</text>
+<text x="340" y="218.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">初始化</text>
+<path d="M59 243h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="89" y="248.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">reset.sh</text>
+<text x="340" y="248.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">重置</text>
+<text x="89" y="278.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">assets/_env/</text>
+<text x="340" y="278.40" fill="#a15f30" font-size="15.2" font-weight="400" text-anchor="end">原始文件</text>
+<rect x="378" y="127" width="326" height="38" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(401 146) scale(0.82)"><g stroke="#565759" stroke-width="1.75">
+<path d="M-15-9q0-2 2-2h9l4 4h13q2 0 2 2v13q0 3-3 3h-24q-3 0-3-3Z" fill="#d3d4d4"/>
+<path d="M-15-4h30v12q0 3-3 3h-24q-3 0-3-3Z" fill="white"/></g></g>
+<text x="424" y="151.64" fill="#1a1c1f" font-size="16.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">generator/</text>
+<text x="692" y="151.47" fill="#565759" font-size="15.4" font-weight="400" text-anchor="end">文件生成</text>
+<path d="M401 165V267q0 6 6 6h14" fill="none" stroke="#969798" stroke-width="1.1"/>
+<path d="M401 183h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="431" y="188.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">parameters.json</text>
+<text x="692" y="188.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">固定参数</text>
+<path d="M401 228h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="431" y="233.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">generate.py</text>
+<text x="692" y="233.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">生成文件</text>
+<text x="431" y="278.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">validate.py</text>
+<text x="692" y="278.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">校验文件</text>
+<rect x="36" y="296" width="316" height="38" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(59 315) scale(0.82)"><g stroke="#565759" stroke-width="1.75">
+<path d="M-15-9q0-2 2-2h9l4 4h13q2 0 2 2v13q0 3-3 3h-24q-3 0-3-3Z" fill="#d3d4d4"/>
+<path d="M-15-4h30v12q0 3-3 3h-24q-3 0-3-3Z" fill="white"/></g></g>
+<text x="82" y="320.64" fill="#1a1c1f" font-size="16.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">solution/</text>
+<text x="340" y="320.47" fill="#565759" font-size="15.4" font-weight="400" text-anchor="end">参考解</text>
+<path d="M59 334V394q0 6 6 6h14" fill="none" stroke="#969798" stroke-width="1.1"/>
+<path d="M59 353h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="89" y="358.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">solve.sh</text>
+<text x="340" y="358.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">解题脚本</text>
+<text x="89" y="405.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">evidence.json</text>
+<text x="340" y="405.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">解题依据</text>
+<rect x="378" y="296" width="326" height="38" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(401 315) scale(0.82)"><g stroke="#565759" stroke-width="1.75">
+<path d="M-15-9q0-2 2-2h9l4 4h13q2 0 2 2v13q0 3-3 3h-24q-3 0-3-3Z" fill="#d3d4d4"/>
+<path d="M-15-4h30v12q0 3-3 3h-24q-3 0-3-3Z" fill="white"/></g></g>
+<text x="424" y="320.64" fill="#1a1c1f" font-size="16.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">tests/</text>
+<text x="692" y="320.47" fill="#565759" font-size="15.4" font-weight="400" text-anchor="end">评分与测试</text>
+<path d="M401 334V434q0 6 6 6h14" fill="none" stroke="#969798" stroke-width="1.1"/>
+<path d="M401 353h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="431" y="358.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">verify.py</text>
+<text x="692" y="358.40" fill="#565759" font-size="15.2" font-weight="400" text-anchor="end">评分程序</text>
+<path d="M401 382h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="431" y="387.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">positive/ready.json</text>
+<path d="M401 411h20" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="431" y="416.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">negative/wrong-token.json</text>
+<text x="431" y="445.47" fill="#35373a" font-size="16" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">negative/missing.json</text>
+<rect x="36" y="473" width="668" height="39" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(59 492.5) scale(0.82)"><g stroke="#565759" stroke-width="1.75">
+<path d="M-15-9q0-2 2-2h9l4 4h13q2 0 2 2v13q0 3-3 3h-24q-3 0-3-3Z" fill="#d3d4d4"/>
+<path d="M-15-4h30v12q0 3-3 3h-24q-3 0-3-3Z" fill="white"/></g></g>
+<text x="82" y="498.14" fill="#1a1c1f" font-size="16.5" font-weight="700" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">trajectories/</text>
+<text x="248" y="497.97" fill="#a15f30" font-size="15.4" font-weight="400" text-anchor="start">运行记录</text>
+<path d="M336 493H374" fill="none" stroke="#969798" stroke-width="1.1"/>
+<text x="392" y="498.14" fill="#35373a" font-size="16.5" font-weight="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">attempt_&lt;id&gt;/events.jsonl</text>
+</g>
+<g id="public-interface">
+<rect x="843" y="37" width="202" height="223" rx="10" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<g transform="translate(877 65) scale(0.8)"><g>
+<g>
+<circle cy="-14" r="8" fill="#efefef" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-16 7Q-16-5 0-5T16 7" fill="#efefef" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-19 4h38l-3 15h-32Z" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-22 20h44" stroke-width="2.6" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" />
+<circle cy="12" r="1.9" fill="#565759" />
+</g>
+</g></g>
+<text x="968" y="71.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">求解者可见</text>
+<rect x="856" y="93" width="176" height="45" rx="6" fill="#ffffff" stroke="#224464" stroke-width="1.15"/>
+<text x="944" y="121.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">公开题面</text>
+<rect x="856" y="159" width="176" height="88" rx="6" fill="#ffffff" stroke="#224464" stroke-width="1.15"/>
+<g transform="translate(944 182) scale(0.69)"><g>
+<g>
+<rect x="-23" y="-17" width="46" height="34" rx="4" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-22-8H22M-17-12h1m4 0h1m4 0h1M-13-1l6 5-6 5M-1 9h12" stroke-width="2.1" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</g></g>
+<text x="944" y="216.86" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">公开工作区</text>
+<text x="944" y="238.30" fill="#565759" font-size="15.5" font-weight="400" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">/case/</text>
+<path d="M709 88H744Q753 88 753 98V106Q753 115 763 115H846" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(850 115) rotate(0) scale(1)"/>
+<text x="801" y="101.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">展示</text>
+<path d="M709 228H747Q757 228 757 218V213Q757 203 767 203H846" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(850 203) rotate(0) scale(1)"/>
+<text x="800" y="190.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">两次构建</text>
+<text x="799" y="227.29" fill="#565759" font-size="14.9" font-weight="400" text-anchor="middle">快照一致</text>
+</g>
+<g id="private-grading">
+<path d="M944 266V326" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(944 329) rotate(90) scale(1)"/>
+<text x="932" y="302.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="end">答案与最终文件</text>
+<rect x="843" y="335" width="202" height="107" rx="10" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="944" y="365.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">只读判分</text>
+<rect x="856" y="380" width="176" height="47" rx="6" fill="#ffffff" stroke="#224464" stroke-width="1.15"/>
+<text x="944" y="409.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">校验码与任务结果</text>
+<path d="M709 353H754Q764 353 764 363V393Q764 403 774 403H846" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(850 403) rotate(0) scale(1)"/>
+<text x="805" y="388.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">调用</text>
+<path d="M944 448V472" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(944 475) rotate(90) scale(1)"/>
+<text x="944" y="499.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">判定与得分</text>
+<path d="M885 493H714" fill="none" stroke="#d97b38" stroke-width="1.6"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#d97b38" transform="translate(710 493) rotate(180) scale(1)"/>
+<text x="802" y="479.50" fill="#a15f30" font-size="15.5" font-weight="400" text-anchor="middle">保存轨迹</text>
+</g>
+</svg>

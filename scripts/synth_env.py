@@ -40,6 +40,7 @@ from foundry.registry import Registry  # noqa: E402
 from foundry.sandbox import Sandbox  # noqa: E402
 from foundry.session import Attempt  # noqa: E402
 from synth_client import ApiClient, QuotaExhausted, parse_file_blocks, FILE_HEAD  # noqa: E402
+from usage_audit import for_job, role_call  # noqa: E402
 
 # 不使用 -I/-E：它们会忽略 PYTHONHASHSEED，使 collect/frozenset 常量的编译结果随哈希种子变化。
 PYTHON = ["/usr/bin/python3", "-SB"]
@@ -1073,7 +1074,7 @@ def _solve_attempt(challenge, api, budget, output_chars, actor):
                         {"role": "user", "content": attempt.prompt}]
             for step in range(1, budget + 1):
                 report["steps"] = step
-                reply = api.call(messages)
+                reply = role_call(api, messages, "trial" if actor == "trial_solver" else "final")
                 _accumulate_usage(report["tokens"], reply.get("usage"))
                 content = (reply.get("content") or "").strip()
                 if content.startswith(("```json\n", "```\n")) and content.endswith("\n```"):
@@ -1261,7 +1262,7 @@ def _evaluate_review(challenge, payload, api, output_chars, solve_passed, token,
              "content": json.dumps(payload, ensure_ascii=False, indent=2)},
         ]
         for _ in range(max_turns):
-            reply = api.call(messages)
+            reply = role_call(api, messages, "review")
             if not isinstance(reply, dict):
                 reply = {}
             _accumulate_usage(usage, reply.get("usage"))
@@ -1446,7 +1447,7 @@ def _retry_blind(job, ctx, previous):
     root = Path(ctx["run_dir"])
     rid = job["id"]
     history = [*previous.get("blind_history", []), previous["blind"]]
-    blind = _blind_evaluation(root / rid, previous["initial_sha256"], ctx["api"],
+    blind = _blind_evaluation(root / rid, previous["initial_sha256"], for_job(ctx["api"], root, rid),
                               ctx["blind_steps"], ctx["tool_output_chars"])
     result = dict(previous, blind=blind, blind_history=history,
                   elapsed_s=round(previous["elapsed_s"] + time.monotonic() - started, 3))
@@ -1509,7 +1510,7 @@ def run_job(job, ctx):
     logs_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     registry = ctx["registry"]
     policy = ctx["policy"]
-    api = ctx["api"]
+    api = for_job(ctx["api"], run_dir, rid)
 
     result = _result_template(job)
     if evolution:
@@ -1585,7 +1586,7 @@ def run_job(job, ctx):
             result["steps"] += 1
             step_no = result["steps"]
             try:
-                reply = api.call(messages)
+                reply = role_call(api, messages, "author")
             except QuotaExhausted as exc:
                 result["error"] = redact(f"额度耗尽: {exc}", token, 2000)
                 break
@@ -2217,4 +2218,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    from workspace_temp import configure_workspace_temp
+
+    configure_workspace_temp(ROOT)
     sys.exit(main())

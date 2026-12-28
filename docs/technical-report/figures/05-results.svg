@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="468" viewBox="0 0 1060 344" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round" xml:lang="zh-CN">
+<title id="title">评审决策与冻结版本的分布</title>
+<desc id="desc">共 447 次评审决策，其中 174 次要求演化。220 个冻结题包中，113 个来自演化轮次。两图以各自的总数为分母。</desc>
+<rect x="0" y="0" width="1060" height="344" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<g id="review-decisions">
+<text x="86.0" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">0%</text>
+<path d="M144.4 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="144.4" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">10%</text>
+<path d="M202.8 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="202.8" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">20%</text>
+<path d="M261.2 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="261.2" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">30%</text>
+<path d="M319.6 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="319.6" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">40%</text>
+<path d="M378.0 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="378.0" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">50%</text>
+<path d="M86 21V246H378" fill="none" stroke="#88898b" stroke-width="1.2"/>
+<text x="71" y="64.53" fill="#1a1c1f" font-size="17" font-weight="400" text-anchor="end">接受</text>
+<rect x="86" y="49.5" width="284.81431767337807" height="18" rx="0" fill="#88898b" stroke="none" stroke-width="1.15"/>
+<rect x="378.81431767337807" y="44.5" width="126" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="381.81431767337807" y="64.71" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">218</text>
+<text x="415.81431767337807" y="64.18" fill="#35373a" font-size="16" font-weight="400" text-anchor="start">次（48.8%）</text>
+<text x="71" y="139.53" fill="#1a1c1f" font-size="17" font-weight="400" text-anchor="end">演化</text>
+<rect x="86" y="124.5" width="227.3288590604027" height="18" rx="0" fill="#d97b38" stroke="none" stroke-width="1.15"/>
+<rect x="321.3288590604027" y="119.5" width="126" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="324.3288590604027" y="139.71" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">174</text>
+<text x="358.3288590604027" y="139.18" fill="#35373a" font-size="16" font-weight="400" text-anchor="start">次（38.9%）</text>
+<text x="71" y="214.53" fill="#1a1c1f" font-size="17" font-weight="400" text-anchor="end">修复</text>
+<rect x="86" y="199.5" width="71.85682326621924" height="18" rx="0" fill="#88898b" stroke="none" stroke-width="1.15"/>
+<rect x="165.85682326621924" y="194.5" width="126" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="168.85682326621924" y="214.71" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">55</text>
+<text x="192.85682326621924" y="214.18" fill="#35373a" font-size="16" font-weight="400" text-anchor="start">次（12.3%）</text>
+<path d="M18 314H147M393 314H522" fill="none" stroke="#969798" stroke-width="1.1" stroke-dasharray="5 5"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(16 314) rotate(180) scale(0.8)"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(524 314) rotate(0) scale(0.8)"/>
+<g transform="translate(179 314) scale(0.75)"><g id="cf-reviewer">
+<rect x="-20" y="-20" width="34" height="43" rx="3.5" fill="#efefef" stroke="#565759" stroke-width="1.75" />
+<rect x="-12" y="-24" width="18" height="8" rx="2" fill="white" stroke="#565759" stroke-width="1.75" />
+<path d="M-13 -8H6M-13 0H-3M-13 8H-8M-13 16H-6" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<circle cx="9" cy="8" r="11.4" fill="#fff" stroke="#565759" stroke-width="1.95" />
+<path d="M4 8l3.5 3.5 6.5-7" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" />
+<path d="M17.5 16.5l8.2 8.2" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.35" />
+</g></g>
+<text x="296" y="320.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">评审决策（447 次）</text>
+</g>
+<g id="frozen-rounds">
+<text x="606.0" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">0%</text>
+<path d="M664.4 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="664.4" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">10%</text>
+<path d="M722.8 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="722.8" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">20%</text>
+<path d="M781.2 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="781.2" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">30%</text>
+<path d="M839.6 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="839.6" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">40%</text>
+<path d="M898.0 21V246" fill="none" stroke="#d3d4d4" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="898.0" y="270.32" fill="#565759" font-size="15" font-weight="400" text-anchor="middle">50%</text>
+<path d="M606 21V246H898" fill="none" stroke="#88898b" stroke-width="1.2"/>
+<text x="591" y="55.16" fill="#1a1c1f" font-size="17" font-weight="400" text-anchor="end">第 0 轮</text>
+<rect x="606" y="40.125" width="284.03636363636366" height="18" rx="0" fill="#88898b" stroke="none" stroke-width="1.15"/>
+<rect x="898.0363636363636" y="35.125" width="126" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="901.0363636363636" y="55.34" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">107</text>
+<text x="935.0363636363636" y="54.80" fill="#35373a" font-size="16" font-weight="400" text-anchor="start">题（48.6%）</text>
+<text x="591" y="111.41" fill="#1a1c1f" font-size="17" font-weight="400" text-anchor="end">第 1 轮</text>
+<rect x="606" y="96.375" width="241.56363636363636" height="18" rx="0" fill="#d97b38" stroke="none" stroke-width="1.15"/>
+<rect x="855.5636363636363" y="91.375" width="126" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="858.5636363636363" y="111.59" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">91</text>
+<text x="882.5636363636363" y="111.06" fill="#35373a" font-size="16" font-weight="400" text-anchor="start">题（41.4%）</text>
+<text x="591" y="167.66" fill="#1a1c1f" font-size="17" font-weight="400" text-anchor="end">第 2 轮</text>
+<rect x="606" y="152.625" width="53.09090909090909" height="18" rx="0" fill="#d97b38" stroke="none" stroke-width="1.15"/>
+<rect x="667.0909090909091" y="147.625" width="126" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="670.0909090909091" y="167.84" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">20</text>
+<text x="694.0909090909091" y="167.31" fill="#35373a" font-size="16" font-weight="400" text-anchor="start">题（9.1%）</text>
+<text x="591" y="223.91" fill="#1a1c1f" font-size="17" font-weight="400" text-anchor="end">第 3 轮</text>
+<rect x="606" y="208.875" width="5.3090909090909095" height="18" rx="0" fill="#d97b38" stroke="none" stroke-width="1.15"/>
+<rect x="619.3090909090909" y="203.875" width="126" height="28" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="622.3090909090909" y="224.09" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="start">2</text>
+<text x="636.3090909090909" y="223.56" fill="#35373a" font-size="16" font-weight="400" text-anchor="start">题（0.9%）</text>
+<path d="M538 314H667M913 314H1042" fill="none" stroke="#969798" stroke-width="1.1" stroke-dasharray="5 5"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(536 314) rotate(180) scale(0.8)"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(1044 314) rotate(0) scale(0.8)"/>
+<g transform="translate(699 314) scale(0.75)"><g>
+<g>
+<path d="M0-27l24 13v28L0 27l-24-13v-28Z" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M0-1l24-13v28L0 27Z" fill="#efefef" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-24-14L0-1v28" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-16-18L8-5.5v9l7-4v-9l-24-12Z" stroke-width="1.25" fill="#d3d4d4" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-17 6l9 5m-9 0 6 3" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+</g>
+</g></g>
+<text x="816" y="320.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">入选轮次（220 题）</text>
+</g>
+<path d="M10 296v36" fill="none" stroke="#969798" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M530 296v36" fill="none" stroke="#969798" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M1050 296v36" fill="none" stroke="#969798" stroke-width="1" stroke-dasharray="5 4"/>
+</svg>

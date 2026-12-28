@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="484" viewBox="0 0 1060 356" role="img" aria-labelledby="title desc" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round" xml:lang="zh-CN">
+<title id="title">独立评审的六项检查与决策优先级</title>
+<desc id="desc">基本条件不满足时在原轮次修复。基本条件通过而质量条件不满足时，要求演化。六项均通过时可接受。若试解失败的原因不明，可由新会话独立复核同一版本一次。</desc>
+<rect x="0" y="0" width="1060" height="356" rx="0" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<g id="review-inputs">
+<path d="M22 61.0h-2q-9 0 -9 9v90q0 9 9 9h2M144 61.0h2q9 0 9 9v90q0 9 -9 9h-2" fill="none" stroke="#969798" stroke-width="1.3"/>
+<rect x="25" y="58.0" width="116" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="83.0" y="79.86" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">试解记录</text>
+<rect x="25" y="99.0" width="116" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="83.0" y="120.86" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">脱敏源码</text>
+<rect x="25" y="140.0" width="116" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="83.0" y="161.86" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">终端观察</text>
+<path d="M163 115H191" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(194 115) rotate(0) scale(1)"/>
+<g transform="translate(224 115) scale(1.02)"><g id="cf-reviewer">
+<rect x="-20" y="-20" width="34" height="43" rx="3.5" fill="#efefef" stroke="#565759" stroke-width="1.75" />
+<rect x="-12" y="-24" width="18" height="8" rx="2" fill="white" stroke="#565759" stroke-width="1.75" />
+<path d="M-13 -8H6M-13 0H-3M-13 8H-8M-13 16H-6" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<circle cx="9" cy="8" r="11.4" fill="#fff" stroke="#565759" stroke-width="1.95" />
+<path d="M4 8l3.5 3.5 6.5-7" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" />
+<path d="M17.5 16.5l8.2 8.2" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.35" />
+</g></g>
+<text x="224" y="171.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">独立评审</text>
+<path d="M258 115H286" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(289 115) rotate(0) scale(1)"/>
+</g>
+<g id="review-criteria">
+<rect x="293" y="52.5" width="174" height="125" rx="13" fill="#ffffff" stroke="#969798" stroke-width="1.15" stroke-dasharray="5 5"/>
+<text x="380" y="79.71" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">基本条件</text>
+<rect x="304" y="92.5" width="152" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="380" y="114.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">公开线索充分</text>
+<rect x="304" y="133.5" width="152" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="380" y="155.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">环境与判分可靠</text>
+<path d="M474 115H544" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(547 115) rotate(0) scale(1)"/>
+<text x="510" y="102.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">均通过</text>
+<rect x="551" y="11.5" width="174" height="207" rx="13" fill="#ffffff" stroke="#969798" stroke-width="1.15" stroke-dasharray="5 5"/>
+<text x="638" y="38.71" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">质量条件</text>
+<rect x="562" y="51.5" width="152" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="638" y="73.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">依赖真实环境</text>
+<rect x="562" y="92.5" width="152" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="638" y="114.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">需要关联线索</text>
+<rect x="562" y="133.5" width="152" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="638" y="155.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">题面未给步骤</text>
+<rect x="562" y="174.5" width="152" height="32" rx="6" fill="#efefef" stroke="none" stroke-width="1.15"/>
+<text x="638" y="196.36" fill="#1a1c1f" font-size="16.5" font-weight="400" text-anchor="middle">无法绕过推理</text>
+<path d="M732 115H808" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<text x="765" y="102.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">均通过</text>
+</g>
+<g id="revision">
+<g transform="translate(83 247) scale(1.03)"><g>
+<g>
+<path d="M0-28l24 14v28L0 28l-24-14v-28Z" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M0 0l24-14v28L0 28Z" fill="#efefef" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-24-14L0 0v28" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+</g>
+</g></g>
+<text x="83" y="300.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">出题模型</text>
+<path d="M380 184V217Q380 230 367 230H121" fill="none" stroke="#d97b38" stroke-width="1.6"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#d97b38" transform="translate(117 230) rotate(180) scale(1)"/>
+<text x="416" y="207.50" fill="#a15f30" font-size="15.5" font-weight="400" text-anchor="middle">未通过</text>
+<rect x="192" y="216" width="97" height="28" rx="6" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="240.5" y="235.86" fill="#a15f30" font-size="16.5" font-weight="400" text-anchor="middle">本轮修复</text>
+<path d="M638 226V252Q638 265 625 265H121" fill="none" stroke="#d97b38" stroke-width="1.6"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#d97b38" transform="translate(117 265) rotate(180) scale(1)"/>
+<text x="674" y="249.50" fill="#a15f30" font-size="15.5" font-weight="400" text-anchor="middle">未通过</text>
+<rect x="277" y="251" width="175" height="28" rx="6" fill="#ffffff" stroke="none" stroke-width="1.15"/>
+<text x="364.5" y="270.86" fill="#a15f30" font-size="16.5" font-weight="400" text-anchor="middle">演化（最多 3 轮）</text>
+</g>
+<g id="accept-or-recheck">
+<circle cx="808" cy="115" r="3.25" fill="#88898b"/>
+<path d="M808 115V69Q808 56 821 56H954" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(958 56) rotate(0) scale(1)"/>
+<text x="880" y="43.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">证据充分</text>
+<g transform="translate(989 56) scale(1)"><circle r="20" fill="#efefef" stroke="#565759" stroke-width="1.75"/>
+<path d="M-10 0l7 7L11 -8" fill="none" stroke="#565759" stroke-width="2.5"/></g>
+<text x="989" y="108.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">接受</text>
+<path d="M808 115V196Q808 209 821 209H914" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(918 209) rotate(0) scale(1)"/>
+<text x="863" y="195.50" fill="#35373a" font-size="15.5" font-weight="400" text-anchor="middle">试解失败待查</text>
+<g transform="translate(945 209) scale(0.9)"><g>
+<g>
+<circle cy="-14" r="8" fill="#efefef" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-16 7Q-16-5 0-5T16 7" fill="#efefef" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-19 4h38l-3 15h-32Z" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<path d="M-22 20h44" stroke-width="2.6" fill="#ffffff" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" />
+<circle cy="12" r="1.9" fill="#565759" />
+</g>
+</g></g>
+<path d="M972 209H988" fill="none" stroke="#88898b" stroke-width="1.45"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#88898b" transform="translate(991 209) rotate(0) scale(1)"/>
+<g transform="translate(1019 209) scale(0.9)"><g id="cf-reviewer">
+<rect x="-20" y="-20" width="34" height="43" rx="3.5" fill="#efefef" stroke="#565759" stroke-width="1.75" />
+<rect x="-12" y="-24" width="18" height="8" rx="2" fill="white" stroke="#565759" stroke-width="1.75" />
+<path d="M-13 -8H6M-13 0H-3M-13 8H-8M-13 16H-6" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" />
+<circle cx="9" cy="8" r="11.4" fill="#fff" stroke="#565759" stroke-width="1.95" />
+<path d="M4 8l3.5 3.5 6.5-7" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" />
+<path d="M17.5 16.5l8.2 8.2" fill="none" stroke="#565759" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.35" />
+</g></g>
+<text x="982" y="263.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">可复核 1 次</text>
+</g>
+<path d="M10 310v36" fill="none" stroke="#969798" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M274 310v36" fill="none" stroke="#969798" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M767 310v36" fill="none" stroke="#969798" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M1050 310v36" fill="none" stroke="#969798" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="142.0" y="334.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">评审依据</text>
+<path d="M18 328H98.0M186.0 328H266" fill="none" stroke="#969798" stroke-width="1.1" stroke-dasharray="5 5"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(16 328) rotate(180) scale(0.8)"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(268 328) rotate(0) scale(0.8)"/>
+<text x="520.5" y="334.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">六项检查</text>
+<path d="M282 328H476.5M564.5 328H759" fill="none" stroke="#969798" stroke-width="1.1" stroke-dasharray="5 5"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(280 328) rotate(180) scale(0.8)"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(761 328) rotate(0) scale(0.8)"/>
+<text x="908.5" y="334.21" fill="#1a1c1f" font-size="17.5" font-weight="700" text-anchor="middle">接受或复核</text>
+<path d="M775 328H855.75M961.25 328H1042" fill="none" stroke="#969798" stroke-width="1.1" stroke-dasharray="5 5"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(773 328) rotate(180) scale(0.8)"/>
+<path d="M0 0L-8-4.5V4.5Z" fill="#969798" transform="translate(1044 328) rotate(0) scale(0.8)"/>
+</svg>

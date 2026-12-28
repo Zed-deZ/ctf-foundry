@@ -1,0 +1,171 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=70.8bp,top=78bp,bottom=76bp,footskip=28bp]{geometry}
+\usepackage{fontspec,xeCJK,graphicx,booktabs,array,amsmath,tikz,hyperref}
+\usepackage{fancyhdr}
+\setmainfont{XCharter-Roman.otf}[BoldFont=XCharter-Bold.otf,ItalicFont=XCharter-Italic.otf,BoldItalicFont=XCharter-BoldItalic.otf]
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=.84]
+\setCJKmainfont{NotoSerifCJK-Regular.ttc}[FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\setCJKmonofont{Noto Sans CJK SC}
+\xeCJKsetup{PunctStyle=kaiming}
+\definecolor{MiOrange}{HTML}{F86513}
+\definecolor{Ink}{HTML}{171512}
+\definecolor{Note}{HTML}{48403A}
+\definecolor{Rule}{HTML}{726963}
+\definecolor{Link}{HTML}{9B3B0E}
+\hypersetup{pdftitle={CTF Foundry 技术报告 | 从真实环境到可验证任务与求解轨迹},
+ pdfauthor={CTF Foundry},pdfsubject={env-v1 任务构建、四角色评审与监督微调数据采样},
+ pdfdisplaydoctitle=true,bookmarksnumbered=true,colorlinks=true,linkcolor=black,urlcolor=Link}
+\pagestyle{fancy}
+\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\fontsize{10.7bp}{12bp}\selectfont\thepage}
+\setlength\parindent{0pt}
+\setlength\parskip{5bp}
+\setlength\tabcolsep{5bp}
+\newcommand{\bodytype}{\fontsize{10.65bp}{16.3bp}\selectfont}
+\newcommand{\smalltype}{\fontsize{9.65bp}{14.6bp}\selectfont}
+\newcommand{\code}[1]{\mbox{\texttt{#1}}}
+\newcommand{\sect}[2]{\pdfbookmark[1]{#1 #2}{sec#1}\noindent{\fontsize{15.5bp}{20bp}\selectfont\bfseries #1\hspace{12bp}#2\par}\vspace{2bp}}
+\newcommand{\sub}[2]{\par\addvspace{11bp}\pdfbookmark[2]{#1 #2}{sub#1}{\fontsize{11.9bp}{16bp}\selectfont\bfseries #1\hspace{9bp}#2\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{#1}\hspace{.85em}}
+\newcommand{\fig}[3]{\par\addvspace{10bp}\noindent\makebox[\linewidth][c]{\includegraphics[width=1.10\linewidth]{figures/#1.pdf}}\par\nopagebreak{\smalltype\noindent\textbf{图 #2}\hspace{.7em}#3\par}\addvspace{9bp}}
+\newcommand{\tcap}[2]{\par\addvspace{9bp}{\smalltype\textbf{表 #1}\hspace{.7em}#2\par}\nopagebreak}
+\newcommand{\headrulefirst}{%
+  \begin{tikzpicture}[remember picture,overlay]
+     \draw[Rule,line width=.48bp] ([xshift=70.8bp,yshift=-65bp]current page.north west) -- ([xshift=-70.8bp,yshift=-65bp]current page.north east);
+     \node[anchor=south west,inner sep=0,outer sep=0,font=\sffamily\bfseries\fontsize{13bp}{14bp}\selectfont] at ([xshift=72bp,yshift=-60bp]current page.north west) {CTF Foundry};
+     \begin{scope}[shift={([xshift=-82bp,yshift=-49bp]current page.north east)},x=1bp,y=1bp]
+        \fill[MiOrange,rounded corners=5bp] (-11,-11) rectangle (11,11);
+        \draw[white,line width=1.1bp,line join=round,line cap=round] (0,7) --(6.7,3.5)--(0,0)--(-6.7,3.5)--cycle
+             (-6.7,0)--(0,-3.5)--(6.7,0) (-6.7,-3.5)--(0,-7)--(6.7,-3.5);
+     \end{scope}
+     \draw[Rule,line width=.48bp] ([xshift=70.8bp,yshift=68bp]current page.south west) -- ([xshift=-70.8bp,yshift=68bp]current page.south east);
+  \end{tikzpicture}}
+\newcommand{\pagecheck}[1]{\par\typeout{BODY-PAGE #1 length=\the\pagetotal\space goal=\the\pagegoal}}
+\newcommand{\newbody}{\newpage\bodytype}
+\raggedbottom
+\emergencystretch=1.4em
+\begin{document}
+\color{Ink}
+\bodytype
+\thispagestyle{empty}
+\pdfbookmark[1]{摘要与框架总览}{overview}
+\headrulefirst\par
+\begingroup\centering\parskip=0pt
+\vspace{11bp}
+{\fontsize{19.5bp}{24bp}\selectfont\bfseries CTF Foundry 技术报告\par}
+\vspace{5bp}
+{\fontsize{16.1bp}{22bp}\selectfont\bfseries 从真实环境到可验证任务与求解轨迹\par}
+\vspace{13bp}
+{\fontsize{10.6bp}{14bp}\selectfont env-v1\quad · \quad 2026 年 12 月 28 日\par}
+\vspace{16bp}
+{\fontsize{12.6bp}{16bp}\selectfont\bfseries 摘\hspace{.5em}要\par}
+\endgroup
+在网络安全竞赛（CTF）中，求解者需要在给定环境中查找线索、完成任务并提交可核验的结果。自动合成这类任务需要同时保证环境可以稳定重建，公开信息足以支持求解，判分程序能够区分正确与错误的提交。
+
+CTF Foundry 将题面、可重建的环境、参考解和独立判分程序封装为一个\textbf{题包}。系统先验证题包能否稳定运行，再让试解者从公开题面出发，在环境副本中独立作答。评审者对照操作记录与题包内部逻辑，判断应当修复缺陷、调整任务设计或接受当前版本。初稿之后最多演化三轮。系统选定并冻结一个版本，再用全新会话进行正式盲解。下游可从冻结题包重新采集监督微调轨迹。
+
+在两个完整批次的 334 个任务中，242 个至少完成一次评审，其中 137 个收到过演化要求。系统最终冻结 220 个题包，正式盲解通过其中 141 题。本文分别统计题包产出、评审决策和独立作答结果，并说明如何从新的求解会话构建训练样本。
+\vspace{7bp}
+\par\addvspace{10bp}
+\noindent\makebox[\linewidth][c]{\includegraphics[width=1.18\linewidth]{figures/01-overview.pdf}}\par\nopagebreak
+{\smalltype\noindent\textbf{图 1}\hspace{.7em}\textbf{CTF Foundry 框架总览。} 出题、试解、评审和正式盲解共用同一模型，会话彼此隔离。评审者核对试解记录及脱敏后的参考解、生成程序和评分程序，可申请一次独立复核。橙线表示退回修改，修复不占演化轮次。正式盲解和训练轨迹采样各用一份冻结题包副本。\par}
+\pagecheck{1}
+
+\newbody
+\sect{1}{从原始材料到可执行题包}
+\sub{1.1}{出题者的输入与交付}
+系统从三个来源各取一份材料。\textbf{环境文件}决定求解者能观察到什么，必须与任务方向匹配。\textbf{背景资料}提供主题、实体及其关系。\textbf{示例题面}为命题提供表达参考。
+
+出题者（Author）先在隔离终端中查看环境文件，再编写题面、构建程序和验收材料。系统收齐 14 个必备文件后，加入原始环境文件和该题的专属校验值，生成候选题包。通过工程验收的设计按版本保存，便于后续比较。
+
+\fig{02-package}{2}{\textbf{题包的内部结构与运行边界。} 左侧列出出题者交付的 14 个必备文件。系统在装配时加入原始文件，在作答时写入运行记录，两处以橙色标注。求解者只看到题面、公开工作区和终端。评分程序以只读方式核对提交内容和最终文件。}
+
+\sub{1.2}{同一题目如何重建}
+\lead{固定输入}初始化脚本先准备工作目录。生成程序 \code{generate.py} 读取随题保存的 \code{parameters.json}，在目录中生成本题需要的文件。重置脚本整理初始状态，校验程序检查文件是否满足约定。同一版本的每次构建都使用同一组参数。生成程序负责还原这道题的初始环境，下一道题则从重新选择材料和独立命题开始。
+
+\lead{工程验收}系统把公开文件的路径、内容和可执行权限合称为一份快照。两次独立构建必须得到相同的快照。系统还检查公开文件清单，要求判分器接受正确的对照提交、拒绝错误的对照提交，并让参考解在新副本上实际完成作答。任一检查失败，系统将问题反馈给出题者。
+
+\lead{提交与判分}当前的 \code{stdio-v2} 协议要求提交中包含本题的校验值，以及至少一项从公开环境推导出的答案。判分程序 \code{verify.py} 在隔离环境中读取提交和只读的最终文件，输出分数与通过标记。只有满分才算通过。
+\pagecheck{2}
+
+\newbody
+\sect{2}{独立试解、评审与有界演化}
+同一道题的四个角色使用同一个模型，各有独立会话。试解者与正式盲解者使用相同的公开接口和终端工具，默认各有 20 次模型调用机会，最多提交一次。出题者依据评审反馈修改版本，调研、交付和修复合计默认最多调用模型 100 次。
+
+\tcap{1}{\textbf{四个角色的输入与输出。} 工程验收与判分由程序执行，不占用模型角色。}
+{\smalltype
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l p{14em} p{14.8em}@{}}
+\toprule
+\textbf{角色} & \textbf{可见输入} & \textbf{输出及去向} \\
+\midrule
+出题者 Author & 三类材料、环境副本、修改反馈 & 候选文件，交给工程验收 \\
+试解者 Trial Solver & 公开题面、候选环境副本 & 操作轨迹和作答结果，交给评审 \\
+评审者 Reviewer & 试解记录、独立终端、脱敏源码 & 六项判定与依据，交给选版程序 \\
+盲解者 Final Solver & 公开题面、冻结环境副本 & 独立作答结果，单独留存 \\
+\bottomrule
+\end{tabular*}\par}
+\sub{2.1}{如何判断题目是否需要修改}
+试解失败可能源于线索不足，也可能只是用尽了作答预算。评审者对照试解记录与脱敏后的参考解、生成器和判分器源码，还可以在自己的环境副本中执行最多 6 条命令。它需要为每项判断提供依据，不能提交答案或改写题包。
+\fig{03-review}{3}{\textbf{评审决策的优先级。} 两项基本条件优先于四项质量条件。六项均通过但试解失败原因仍不清楚时，可让新的试解者和评审者复核同一版本一次。复核后必须给出修复、演化或接受的结论。}
+\sub{2.2}{何时停下，保留哪一版}
+\lead{轮次与版本}初稿记为第 0 轮。修复在同一轮内产生新版本，工程验收退回和评审要求的修复共用 5 次额度。演化才消耗轮次，初稿后最多再演化 3 轮。因此，版本数可以超过 4。复核只增加独立试解与评审记录。
+
+\lead{择优冻结}评审接受当前版本，或在第 3 轮仍要求演化时，系统比较历次已评审候选。先比较基本条件未通过的项数，再比较质量条件未通过的项数，最后比较总缺陷数。缺陷越少越优先，平局保留较早版本。最佳版本仍有基本缺陷、修复超限或评审始终无效时，系统停止且不冻结。
+
+\lead{独立盲解}正式答题前，系统重建所选版本并核对初始快照。盲解者看不到出题对话、试解轨迹、评审意见和私有判分材料。即使本次盲解未通过，题包仍保留原来的冻结状态。
+\pagecheck{3}
+
+\newbody
+\sect{3}{从冻结题包到监督微调数据}
+\sub{3.1}{重新采样的对象}
+监督微调（SFT）使用求解过程中的完整对话作为训练样本。采样程序收集已经冻结、题面与元数据齐全的题包，按题号去重。它复制选中的题包，重建并核对初始快照，再启动新的求解会话。正式盲解是否通过只作为来源信息保留，不影响抽样资格。
+
+\fig{04-sampling}{4}{\textbf{一次求解如何生成多条样本。} 左侧三个角色只参与下游采样。每段有效对话生成一条样本，同一次尝试的所有样本共用一个整题判定。成功集与失败集按对话合并去重，形成混合集。三套数据沿用相同的来源分组划分训练集和验证集。}
+
+\sub{3.2}{尝试、会话与样本}
+\lead{一次尝试}目标提取者从题面登记目标与约束。规划者拆分子任务，执行者在终端中完成操作、回传证据并按需提交答案。规划者据此更新计划。每题按顺序独立尝试，当前试点上限为 3 次，首次整题通过即停。此前的失败记录单独保留。
+
+\lead{一条样本}导出程序按角色和会话重建对话，将多轮规划分别切开。每段有效对话产生一条样本，包含任务标识、可用工具、消息和来源记录。系统剔除输出被截断、工具调用缺少返回值或没有有效结尾的片段。
+
+\lead{样本归类}同一次尝试产生的会话共享整题判定。成功集只取首次通过的尝试，失败集保留被拒和未提交的尝试，系统错误默认排除。同一道题可以同时贡献成功和失败样本。混合集按对话内容合并去重。
+
+\lead{划分与核验}题目只要共享同一份环境、背景资料或示例题面，就会被划入同一组。系统还会合并通过其他题目间接关联的组，减少同源材料跨集合重复。整组进入训练集或验证集，验证集以约 10\% 的样本为目标。独立核验程序检查会话、分组和来源信息，并用保存的提交与终态重新判分。
+\pagecheck{4}
+
+\newbody
+\sect{4}{运行结果与适用范围}
+\sub{4.1}{统计范围与计数单位}
+统计选取 2026 年 12 月 26 日建立的两个已结束的单类别批次。每批计划 167 个任务，计划与结果的题号逐项对应，两批题号不重叠。两批均使用四角色流程、三轮演化上限与 20 步盲解预算。未结束的合成任务和采样尝试不计入下表。
+
+\tcap{2}{\textbf{两个完整批次在各阶段的任务数。} 各列按题号计数。触发演化的任务也可能在后续阶段冻结。}
+{\smalltype
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+\textbf{任务类别} & \textbf{计划} & \textbf{完成过评审} & \textbf{触发过演化} & \textbf{冻结} & \textbf{盲解通过} & \textbf{通过数 / 冻结数} \\
+\midrule
+数字取证 & 167 & 139 & 86 & 130 & 91 & 70.0\% \\
+综合任务 & 167 & 103 & 51 & 90 & 50 & 55.6\% \\
+\midrule
+\textbf{合计} & \textbf{334} & \textbf{242} & \textbf{137} & \textbf{220} & \textbf{141} & \textbf{64.1\%}\\
+\bottomrule
+\end{tabular*}\par}
+\sub{4.2}{演化发生在多少道题上}
+242 个至少完成一次评审的任务中，137 个收到过演化要求，占 56.6\%。按候选版本计，447 次决策中有 174 次要求演化，占 38.9\%。同一道题可以多次收到演化要求。额外的 22 次复核用于确定同一版本的结论，不重复计入决策数。
+
+\fig{05-results}{5}{\textbf{评审决策与冻结版本的分布。} 左图按已评审的候选版本计数，右图按最终冻结的题包计数。橙色分别标出要求演化的决策和选自演化轮次的题包。第 0 轮包含初稿及该轮的修复版本。}
+
+\lead{选版与盲解}220 个冻结题包中，218 个通过了全部六项检查。另 2 个在第 3 轮达到上限，最终都选回了第 0 轮版本。正式盲解通过 141 题，用尽预算 74 题，提交被拒 5 题。两批的任务组成与模型配置不同，这些数值描述实际产出，无法单独说明演化对题目难度的影响。
+
+\lead{采样试点}下游计划于 12 月 28 日建立，当时可抽取的 635 题来自多个历史批次。试点按 6 类各抽 5 题，共 30 题。其中 17 题曾在正式盲解中通过，12 题用尽预算，1 题提交被拒。这些是入选题目的历史记录，采样和数据导出的最终结果尚未计入。
+
+\vspace{4bp}
+{\smalltype\color{Note}
+\textbf{资料来源}\quad CTF Foundry 的题包契约、合成与采样实现、两批计划及结果、试点计划。随附统计摘要记录输入文件指纹。报告版式参考小米团队的
+\href{https://arxiv.org/pdf/2610.11959\#page=11}{\textit{MiMo-V2.6} 技术报告（图 4、5）}。本文图形按本项目实现重新绘制。\par}
+\pagecheck{5}
+\end{document}
